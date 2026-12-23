@@ -1074,3 +1074,253 @@ a.mini-card:hover .mini-arrow{background:#14161A;color:#fff}
   .td-panel .code-block{max-height:340px}
   .td-tree-list{max-height:280px}
 }
+
+/* ============================================================
+   Motion system — fresh, per component function.
+   One easing family, fast + minimal: press 120ms, hover 180ms,
+   pill slide / panel 260-300ms, page enter 320ms, book flip 430ms.
+   Transform + opacity only (progress width/height excepted).
+   Reduced motion: the global rule at the top kills all of it.
+   ============================================================ */
+:root{
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-pop:cubic-bezier(.34,1.35,.64,1);
+  --t-press:.12s; --t-hover:.18s; --t-slide:.28s; --t-page:.32s;
+}
+
+/* theme switch — colours cross-fade only during the toggle */
+html.theme-anim body,html.theme-anim .topbar,html.theme-anim .nav-links,
+html.theme-anim .panel,html.theme-anim .mini-card,html.theme-anim .c-card,
+html.theme-anim .c-path,html.theme-anim .quiz-card,html.theme-anim .auth-card,
+html.theme-anim .lesson-card,html.theme-anim .td-panel,html.theme-anim .phone-wrap,
+html.theme-anim .book-sheet,html.theme-anim .gate,html.theme-anim .profile-head,
+html.theme-anim .profile-stats,html.theme-anim .profile-card,
+html.theme-anim .search-box,html.theme-anim .modal,html.theme-anim .slide-menu,
+html.theme-anim .pill,html.theme-anim .filter-btn,html.theme-anim .lang-toggle,
+html.theme-anim .icon-btn,html.theme-anim .search-btn,html.theme-anim .login-pill{
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+#theme-btn svg{transition:transform var(--t-hover) var(--ease)}
+#theme-btn.theme-pop svg{animation:themePop .3s var(--ease-pop)}
+@keyframes themePop{0%{transform:rotate(-70deg) scale(.6);opacity:0}
+  100%{transform:rotate(0) scale(1);opacity:1}}
+
+/* ---------- pill slide: nav glider ---------- */
+.nav-links.has-glider .nav-glider{position:absolute;top:4px;left:0;height:calc(100% - 8px);
+  border-radius:999px;background:#14161A;z-index:0;pointer-events:none;
+  transition:transform var(--t-slide) var(--ease),width var(--t-slide) var(--ease)}
+[data-theme="dark"] .nav-links.has-glider .nav-glider{background:#F0F2EE}
+.nav-links.has-glider.no-anim .nav-glider{transition:none}
+.nav-links a{position:relative;z-index:1;
+  transition:color var(--t-hover) ease,transform var(--t-press) var(--ease)}
+.nav-links.has-glider a.active{background:transparent}
+.nav-links a:active{transform:scale(.96)}
+
+/* ---------- pill slide: filter / lang / teardown tabs ---------- */
+.filter-row,.lang-toggle,.td-screen-tabs{position:relative}
+.pill-glider{position:absolute;left:0;top:0;border-radius:999px;background:#14161A;
+  box-shadow:var(--shadow);z-index:0;pointer-events:none}
+[data-theme="dark"] .pill-glider{background:#F0F2EE;box-shadow:none}
+.pill-glider.sliding{transition:transform var(--t-slide) var(--ease)}
+.filter-row .filter-btn,.lang-toggle button,.td-screen-tabs .td-tab-btn{
+  position:relative;z-index:1;
+  transition:color .2s ease .03s,border-color var(--t-hover) ease,
+    transform var(--t-press) var(--ease),background-color var(--t-hover) ease}
+.has-glider .filter-btn.active,.has-glider .td-tab-btn.active,
+.lang-toggle.has-glider button.active{
+  background:transparent;border-color:transparent;box-shadow:none}
+.filter-btn:active,.td-tab-btn:active,.lang-toggle button:active{transform:scale(.96)}
+
+/* ---------- page open: fade + rise, children lightly staggered ---------- */
+#app.page-enter>*{animation:pageIn var(--t-page) var(--ease) both}
+#app.page-enter>*:nth-child(2){animation-delay:.04s}
+#app.page-enter>*:nth-child(3){animation-delay:.08s}
+#app.page-enter>*:nth-child(4){animation-delay:.12s}
+#app.page-enter>*:nth-child(n+5){animation-delay:.15s}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}}
+/* cards stagger — only on page open / filter change (JS adds .anim-cards) */
+#app.anim-cards .mini-card,#app.anim-cards .c-card{
+  animation:cardIn .34s var(--ease) both;animation-delay:calc(var(--i,0)*35ms)}
+#app.anim-cards .phase-head{animation:pageIn .3s var(--ease) both}
+#app.anim-cards .task-row{animation:pageIn .3s var(--ease) both;
+  animation-delay:calc(var(--i,0)*45ms)}
+#app.anim-cards .stat{animation:pageIn .3s var(--ease) both;
+  animation-delay:calc(var(--i,0)*45ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}}
+
+/* ---------- buttons: hover lift, 97% press ---------- */
+.btn,.task-btn,.login-pill,.back-link,.google-btn,.name-chip{
+  transition:transform var(--t-press) var(--ease),background-color var(--t-hover) ease,
+    color var(--t-hover) ease,border-color var(--t-hover) ease,box-shadow var(--t-hover) ease}
+.icon-btn,.search-btn,.logout-btn,.td-close,.auth-alt button{
+  transition:transform var(--t-press) var(--ease),color var(--t-hover) ease,
+    border-color var(--t-hover) ease,background-color var(--t-hover) ease}
+@media (hover:hover) and (pointer:fine){
+  .btn:not([disabled]):hover,.task-btn:hover,.login-pill:hover,
+  .back-link:hover,.google-btn:hover{transform:translateY(-1px)}
+  .icon-btn:hover,.search-btn:hover{transform:scale(1.06)}
+  .td-close:hover{transform:rotate(90deg)}
+}
+.btn:not([disabled]):active,.task-btn:active,.login-pill:active,
+.back-link:active,.google-btn:active,.name-chip:active{transform:scale(.97)}
+.icon-btn:active,.search-btn:active,.td-close:active{transform:scale(.92)}
+.btn[disabled]{transform:none}
+
+/* ---------- cards + rows: hover lift, press settle, arrow nudge ---------- */
+.c-card,.mini-card,.lcard{
+  transition:transform .2s var(--ease),border-color var(--t-hover) ease,
+    box-shadow .2s ease}
+@media (hover:hover) and (pointer:fine){
+  a.c-card:hover,a.mini-card:hover,.lcard:hover{transform:translateY(-3px);
+    box-shadow:0 2px 4px rgba(23,25,30,.04),0 16px 36px rgba(23,25,30,.08)}
+  [data-theme="dark"] a.c-card:hover,[data-theme="dark"] a.mini-card:hover{box-shadow:none}
+}
+a.c-card:active,a.mini-card:active{transform:scale(.99)}
+.mini-arrow,.row-arrow{transition:transform .2s var(--ease),
+  background-color var(--t-hover) ease,color var(--t-hover) ease}
+@media (hover:hover) and (pointer:fine){
+  a.mini-card:hover .mini-arrow,.plan-item:hover .row-arrow{transform:translateX(2px)}
+  .plain-row .pr-title{transition:transform .2s var(--ease)}
+  .plain-row:hover .pr-title{transform:translateX(3px)}
+  .task-row .task-icon{transition:transform .2s var(--ease)}
+  .task-row:hover .task-icon{transform:scale(1.08)}
+}
+.book-pager a,.prev-next a{transition:transform var(--t-press) var(--ease),
+  outline-color var(--t-hover) ease}
+.book-pager a:active,.prev-next a:active{transform:scale(.985)}
+
+/* ---------- progress + rank path fill ---------- */
+.progress-fill,.c-fill,.banner-fill{transition:width .55s var(--ease)}
+.rank-path .fill{transition:height .55s var(--ease)}
+.c-node i,.rank-step .node{transition:transform .25s var(--ease-pop),
+  background-color var(--t-hover) ease,border-color var(--t-hover) ease}
+#app.page-enter .c-node i,#app.page-enter .rank-step .node{
+  animation:nodePop .3s var(--ease-pop) both;animation-delay:calc(var(--i,0)*40ms)}
+@keyframes nodePop{from{transform:scale(.4)}to{transform:scale(1)}}
+.c-node.cur i,.rank-step.current .node{animation:ringOnce .6s var(--ease) .15s both}
+@keyframes ringOnce{0%{box-shadow:0 0 0 0 var(--green-soft)}
+  100%{box-shadow:0 0 0 6px transparent}}
+.pill-rank .dot{animation:ringOnce .6s var(--ease) .2s both}
+
+/* ---------- slide menu ---------- */
+.veil{transition:opacity .2s ease}
+.slide-menu{transition:transform .26s var(--ease),visibility 0s .26s}
+.slide-menu.show{transition:transform .26s var(--ease)}
+.slide-menu.show #slide-links a{animation:menuItem .28s var(--ease) both;
+  animation-delay:calc(var(--i,0)*35ms)}
+.slide-menu.show .slide-foot{animation:pageIn .3s var(--ease) .18s both}
+@keyframes menuItem{from{opacity:0;transform:translateX(-12px)}
+  to{opacity:1;transform:translateX(0)}}
+.slide-menu a{transition:transform var(--t-press) var(--ease),
+  background-color var(--t-hover) ease,color var(--t-hover) ease}
+.slide-menu a:active{transform:scale(.98)}
+
+/* ---------- search overlay ---------- */
+.search-overlay.show{animation:veilIn .18s ease both}
+.search-overlay.closing{animation:veilOut .14s ease both}
+.search-overlay.show .search-box{animation:boxIn .22s var(--ease) both}
+.search-overlay.closing .search-box{animation:boxOut .14s ease both}
+@keyframes veilIn{from{opacity:0}to{opacity:1}}
+@keyframes veilOut{from{opacity:1}to{opacity:0}}
+@keyframes boxIn{from{opacity:0;transform:translateY(10px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes boxOut{from{opacity:1;transform:translateY(0) scale(1)}
+  to{opacity:0;transform:translateY(6px) scale(.99)}}
+.search-results button{transition:transform var(--t-press) var(--ease),
+  background-color var(--t-hover) ease}
+.search-overlay.fresh .search-results button{animation:pageIn .26s var(--ease) both;
+  animation-delay:calc(var(--i,0)*28ms)}
+@media (hover:hover) and (pointer:fine){
+  .search-results button:hover{transform:translateX(2px)}}
+.search-results button:active{transform:scale(.99)}
+
+/* ---------- modal + toast ---------- */
+.modal-veil.show{animation:veilIn .18s ease both}
+.modal-veil.closing{animation:veilOut .15s ease both}
+.modal-veil.show .modal{animation:boxIn .22s var(--ease-pop) both}
+.modal-veil.closing .modal{animation:boxOut .15s ease both}
+.toast{transform:translate(-50%,14px) scale(.97);
+  transition:opacity .22s ease,transform .26s var(--ease-pop)}
+.toast.show{transform:translate(-50%,0) scale(1)}
+
+/* ---------- lesson book ---------- */
+.book-dot{transition:width .25s var(--ease),background-color var(--t-hover) ease,
+  transform var(--t-press) var(--ease)}
+.book-dot.on{transform:none;width:22px}
+.book-dot:active{transform:scale(.85)}
+.book-zone-ind{transition:opacity var(--t-hover) ease}
+.page-ind.label-pop{animation:labelPop .25s var(--ease-pop)}
+@keyframes labelPop{0%{transform:scale(.92)}100%{transform:scale(1)}}
+.book-cover-in .lesson-pills,.book-cover-in .book-cover-title,
+.book-cover-in .book-cover-desc,.book-cover-in .book-cover-foot{
+  animation:pageIn .34s var(--ease) both}
+.book-cover-in .book-cover-title{animation-delay:.05s}
+.book-cover-in .book-cover-desc{animation-delay:.1s}
+.book-cover-in .book-cover-foot{animation-delay:.15s}
+.book-lang-swap .book-sheet-inner{animation:langSwap .26s var(--ease) both}
+@keyframes langSwap{from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}}
+.done-note{animation:nodePop .3s var(--ease-pop) both}
+.book-sheet{transition:border-color var(--t-hover) ease}
+
+/* ---------- quiz ---------- */
+.q-opt{transition:transform var(--t-press) var(--ease),
+  border-color var(--t-hover) ease,background-color var(--t-hover) ease}
+@media (hover:hover) and (pointer:fine){
+  .q-opt:not([disabled]):hover{transform:translateX(3px)}}
+.q-opt:not([disabled]):active{transform:scale(.99)}
+.q-letter{transition:transform .25s var(--ease-pop),
+  background-color var(--t-hover) ease,color var(--t-hover) ease}
+.just-answered .q-opt.correct{animation:correctPop .32s var(--ease-pop) both}
+.just-answered .q-opt.correct .q-letter{animation:letterPop .32s var(--ease-pop) both}
+.just-answered .q-opt.wrong{animation:wrongShake .28s ease both}
+@keyframes correctPop{0%{transform:scale(1)}45%{transform:scale(1.018)}
+  100%{transform:scale(1)}}
+@keyframes letterPop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-4px)}55%{transform:translateX(4px)}
+  80%{transform:translateX(-2px)}}
+.q-feedback{animation:pageIn .26s var(--ease) both}
+.q-next{animation:pageIn .26s var(--ease) .06s both}
+.quiz-swap .q-text,.quiz-swap .q-options{animation:qSwap .28s var(--ease) both}
+.quiz-swap .q-options{animation-delay:.04s}
+@keyframes qSwap{from{opacity:0;transform:translateX(14px)}
+  to{opacity:1;transform:translateX(0)}}
+.result-in .pill,.result-in h1,.result-in .score,.result-in p,
+.result-in .result-actions{animation:pageIn .32s var(--ease) both}
+.result-in h1{animation-delay:.05s}
+.result-in .score{animation-delay:.1s}
+.result-in p{animation-delay:.16s}
+.result-in .result-actions{animation-delay:.2s}
+
+/* ---------- teardown ---------- */
+.td-tap{transition:transform var(--t-press) var(--ease)}
+.td-tap.selected{animation:outlineIn .3s var(--ease) both}
+#td-live-screen .td-selected{animation:outlineIn .3s var(--ease) both}
+@keyframes outlineIn{from{outline-offset:3px}to{outline-offset:-2px}}
+.wa-avatar.selected,.wa-name-wrap.selected{animation:outlineInSoft .3s var(--ease) both}
+@keyframes outlineInSoft{from{outline-offset:7px}to{outline-offset:3px}}
+.td-panel.panel-swap>*{animation:pageIn .24s var(--ease) both}
+.td-panel.panel-swap>*:nth-child(2){animation-delay:.03s}
+.td-panel.panel-swap>*:nth-child(3){animation-delay:.06s}
+.td-panel.panel-swap>*:nth-child(n+4){animation-delay:.09s}
+.td-screen-swap .phone-wrap{animation:langSwap .26s var(--ease) both}
+.td-tree-list button{transition:transform var(--t-press) var(--ease),
+  background-color var(--t-hover) ease,color var(--t-hover) ease}
+@media (hover:hover) and (pointer:fine){
+  .td-tree-list button:hover{transform:translateX(2px)}}
+.tree .on{transition:background-color var(--t-hover) ease}
+@media (max-width:860px){
+  .td-panel{transition:transform .28s var(--ease),visibility 0s .28s}
+  .td-panel.sheet-open{transition:transform .28s var(--ease)}
+}
+
+/* ---------- auth / profile ---------- */
+.field input{transition:border-color var(--t-hover) ease,box-shadow var(--t-hover) ease}
+.field input:focus{box-shadow:0 0 0 3px var(--green-soft)}
+.auth-error,.auth-ok{animation:pageIn .26s var(--ease) both}
+.auth-swap .auth-card{animation:qSwap .28s var(--ease) both}
+.search-input{transition:border-color var(--t-hover) ease,box-shadow var(--t-hover) ease}
+.search-input:focus{outline:none;border-color:var(--green);
+  box-shadow:0 0 0 3px var(--green-soft)}

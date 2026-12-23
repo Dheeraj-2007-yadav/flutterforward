@@ -1,12 +1,12 @@
 "use strict";
 /* FlutterForward — Hero C redesign, migrated from the approved scratch build
-   to the live file structure. Build 1798038196.
+   to the live file structure. Build 1798038818.
    Data: LESSONS meta (40) + lesson 1 inline below; quizzes EN+Hinglish and
    ranks come from data-core.js (verified identical to scratch data, so that
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from the data URIs in
    ensureTeardowns() (no asset paths). Resources UI lives in this file. */
-var FF_V='1798038196';
+var FF_V='1798038818';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 var QUIZZES=(typeof DATA!=="undefined"&&DATA.quizzes)?DATA.quizzes:[];
@@ -129,12 +129,168 @@ var LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 var SUN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 var MOON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
 
+
+/* ---------- motion: fresh per-component animation helpers ---------- */
+function reducedMotion(){return !!(window.matchMedia&&
+  matchMedia("(prefers-reduced-motion: reduce)").matches)}
+var _pendingPill=null,_animCardsNext=false,_quizSwapNext=false,
+    _quizJustAnswered=false,_resultNext=false,_tdPanelNext=false,
+    _tdScreenNext=false,_authSwapNext=false,_bookLangNext=false,
+    _tdSheetWasOpen=false,_prevProgress=null;
+function capturePill(btn){
+  if(!btn||reducedMotion())return;
+  var r=btn.getBoundingClientRect();
+  _pendingPill={text:btn.textContent.trim(),x:r.left,y:r.top,w:r.width,h:r.height};
+}
+function setupPillGroup(group){
+  var active=group.querySelector(".active");
+  if(!active)return;
+  var glider=document.createElement("span");
+  glider.className="pill-glider";glider.setAttribute("aria-hidden","true");
+  group.insertBefore(glider,group.firstChild);
+  group.classList.add("has-glider");
+  glider.style.width=active.offsetWidth+"px";
+  glider.style.height=active.offsetHeight+"px";
+  glider.style.transform="translate("+active.offsetLeft+"px,"+active.offsetTop+"px)";
+  if(_pendingPill&&_pendingPill.text===active.textContent.trim()&&!reducedMotion()){
+    var r=active.getBoundingClientRect();
+    var dx=_pendingPill.x-r.left,dy=_pendingPill.y-r.top;
+    if(Math.abs(dx)>2||Math.abs(dy)>2){
+      glider.style.transform="translate("+(active.offsetLeft+dx)+"px,"+
+        (active.offsetTop+dy)+"px) scaleX("+(_pendingPill.w/Math.max(1,r.width))+")";
+      glider.style.transformOrigin="left center";
+      requestAnimationFrame(function(){requestAnimationFrame(function(){
+        glider.classList.add("sliding");
+        glider.style.transform="translate("+active.offsetLeft+"px,"+active.offsetTop+"px)";
+      })});
+    }
+    _pendingPill=null;
+  }
+}
+function positionNavGlider(animate){
+  var nav=$("#nav-links");if(!nav)return;
+  var glider=nav.querySelector(".nav-glider");
+  if(!glider){
+    glider=document.createElement("span");
+    glider.className="nav-glider";glider.setAttribute("aria-hidden","true");
+    nav.insertBefore(glider,nav.firstChild);
+    nav.classList.add("has-glider","no-anim");
+    animate=false;
+  }
+  var active=nav.querySelector("a.active");
+  if(!active){glider.style.opacity="0";return}
+  glider.style.opacity="1";
+  glider.style.width=active.offsetWidth+"px";
+  glider.style.transform="translateX("+active.offsetLeft+"px)";
+  if(!animate){
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      nav.classList.remove("no-anim")})});
+  }
+}
+window.addEventListener("resize",function(){positionNavGlider(false)});
+function animateProgress(routeChanged){
+  var fills=document.querySelectorAll(
+    ".progress-fill,.c-fill,.banner-fill");
+  Array.prototype.forEach.call(fills,function(f,i){
+    var target=f.style.width;
+    if(!target)return;
+    var from=routeChanged?"0%":(_prevProgress&&_prevProgress[i]!=null
+      ?_prevProgress[i]:null);
+    if(from==null||from===target||reducedMotion())return;
+    f.style.width=from;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      f.style.width=target})});
+  });
+  var rankFill=document.querySelector(".rank-path .fill");
+  if(rankFill&&routeChanged&&!reducedMotion()){
+    var h=rankFill.style.height;
+    rankFill.style.height="0px";
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      rankFill.style.height=h})});
+  }
+}
+function countUpScore(){
+  var el=document.querySelector(".result .score");
+  if(!el||reducedMotion())return;
+  var m=el.textContent.match(/^(\d+)\s*\/\s*(\d+)$/);
+  if(!m)return;
+  var target=parseInt(m[1],10),total=m[2],t0=performance.now(),dur=450;
+  function step(t){
+    var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+    el.textContent=Math.round(target*e)+" / "+total;
+    if(k<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function enhanceMotion(routeChanged){
+  positionNavGlider(true);
+  Array.prototype.forEach.call(document.querySelectorAll(
+    ".filter-row,.lang-toggle,.td-screen-tabs"),setupPillGroup);
+  var app=$("#app");
+  if(routeChanged||_animCardsNext){
+    app.classList.add("anim-cards");
+    Array.prototype.forEach.call(app.querySelectorAll(
+      ".mini-card,.c-card,.task-row,.stat,.c-node,.rank-step"),function(el,i){
+      el.style.setProperty("--i",Math.min(i,8))});
+  }else app.classList.remove("anim-cards");
+  _animCardsNext=false;
+  animateProgress(routeChanged);
+  if(_quizSwapNext){
+    var qc=document.querySelector(".quiz-card");
+    if(qc)qc.classList.add("quiz-swap");
+    _quizSwapNext=false;
+  }
+  if(_resultNext){
+    var res=document.querySelector(".result");
+    if(res){res.classList.add("result-in");countUpScore()}
+    _resultNext=false;
+  }
+  if(_tdPanelNext){
+    var panel=$("#td-panel");
+    if(panel){
+      panel.classList.add("panel-swap");
+      /* WA mobile: panel was recreated already-open, so replay the sheet slide */
+      if(panel.classList.contains("sheet-open")&&!_tdSheetWasOpen&&
+         window.innerWidth<=860&&!reducedMotion()){
+        panel.classList.remove("sheet-open");
+        void panel.offsetHeight;
+        requestAnimationFrame(function(){panel.classList.add("sheet-open")});
+      }
+    }
+    _tdPanelNext=false;
+  }
+  if(_tdScreenNext){
+    var wrap=document.querySelector(".p-wrap");
+    if(wrap)wrap.classList.add("td-screen-swap");
+    _tdScreenNext=false;
+  }
+  if(_authSwapNext){
+    var ac=document.querySelector(".auth-col");
+    if(ac)ac.classList.add("auth-swap");
+    _authSwapNext=false;
+  }
+  if(_bookLangNext){
+    var bc=document.querySelector(".book-col");
+    if(bc)bc.classList.add("book-lang-swap");
+    _bookLangNext=false;
+  }
+}
+
 var toastTimer=null;
-function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");
+function toast(msg){var t=$("#toast");t.textContent=msg;
+  t.classList.remove("show");void t.offsetHeight;t.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
 
-function showModal(html){var v=$("#modal-veil");$("#modal-box").innerHTML=html;v.classList.add("show")}
-function hideModal(){$("#modal-veil").classList.remove("show");$("#modal-box").className="modal"}
+var _modalTimer=null;
+function showModal(html){var v=$("#modal-veil");clearTimeout(_modalTimer);
+  v.classList.remove("closing");$("#modal-box").innerHTML=html;
+  v.classList.remove("show");void v.offsetHeight;v.classList.add("show")}
+function hideModal(){var v=$("#modal-veil");
+  if(!v.classList.contains("show")){$("#modal-box").className="modal";return}
+  v.classList.add("closing");
+  clearTimeout(_modalTimer);
+  _modalTimer=setTimeout(function(){v.classList.remove("show","closing");
+    $("#modal-box").className="modal"},reducedMotion()?0:150)}
 $("#modal-veil").addEventListener("click",function(e){if(e.target===this)hideModal()});
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){hideModal();closeSearch();closeMenu()}});
@@ -152,21 +308,45 @@ function applyTheme(){document.documentElement.setAttribute("data-theme",state.t
   $("#theme-btn").innerHTML=state.theme==="dark"?SUN_SVG:MOON_SVG;
   $("#theme-btn").setAttribute("aria-label",state.theme==="dark"?"Switch to light theme":"Switch to dark theme")}
 $("#theme-btn").addEventListener("click",function(){
-  state.theme=state.theme==="dark"?"light":"dark";applyTheme()});
+  state.theme=state.theme==="dark"?"light":"dark";
+  document.documentElement.classList.add("theme-anim");
+  applyTheme();
+  var b=$("#theme-btn");b.classList.remove("theme-pop");void b.offsetHeight;
+  b.classList.add("theme-pop");
+  setTimeout(function(){document.documentElement.classList.remove("theme-anim")},300);
+  positionNavGlider(false)});
 
 /* ---------- nav ---------- */
 var NAV=[["#/home","Home"],["#/lessons","Lessons"],["#/quizzes","Quizzes"],
  ["#/teardowns","Teardowns"],["#/resources","Resources"]];
 function renderNav(route){
-  var html=NAV.map(function(n){
-    var key=n[0].slice(2),active=(route===key)||(key==="lessons"&&route==="lesson")||
+  function isActive(n){
+    var key=n[0].slice(2);
+    return (route===key)||(key==="lessons"&&route==="lesson")||
       (key==="quizzes"&&route==="quiz")||(key==="teardowns"&&route==="teardown");
-    return '<a href="'+n[0]+'"'+(active?' class="active" aria-current="page"':"")+">"+n[1]+"</a>"}).join("");
-  $("#nav-links").innerHTML=html;
-  $("#slide-links").innerHTML=html;
+  }
+  ["#nav-links","#slide-links"].forEach(function(sel){
+    var box=$(sel);
+    if(!box.querySelector("a")){
+      box.innerHTML=NAV.map(function(n){
+        return '<a href="'+n[0]+'">'+n[1]+"</a>"}).join("");
+      Array.prototype.forEach.call(box.querySelectorAll("a"),function(a,i){
+        a.style.setProperty("--i",i)});
+    }
+    Array.prototype.forEach.call(box.querySelectorAll("a"),function(a,i){
+      var on=isActive(NAV[i]);
+      a.classList.toggle("active",on);
+      if(on)a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    });
+  });
   renderAuthArea();
 }
+var _authSig="";
 function renderAuthArea(){
+  var sig=state.user?("u:"+userName()):"guest";
+  if(sig===_authSig&&$("#auth-area").innerHTML)return;
+  _authSig=sig;
   var area=$("#auth-area"),foot=$("#slide-foot");
   if(state.user){
     var name=userName(),initial=name.charAt(0).toUpperCase()||"L";
@@ -203,9 +383,18 @@ $("#menu-veil").addEventListener("click",closeMenu);
 $("#slide-menu").addEventListener("click",function(e){if(e.target.closest("a"))closeMenu()});
 
 /* ---------- search ---------- */
-function openSearch(){$("#search-overlay").classList.add("show");
-  var i=$("#search-input");i.value="";renderSearch("");setTimeout(function(){i.focus()},30)}
-function closeSearch(){$("#search-overlay").classList.remove("show")}
+var _searchTimer=null;
+function openSearch(){var o=$("#search-overlay");clearTimeout(_searchTimer);
+  o.classList.remove("closing");o.classList.add("show","fresh");
+  var i=$("#search-input");i.value="";renderSearch("");
+  setTimeout(function(){o.classList.remove("fresh")},500);
+  setTimeout(function(){i.focus()},30)}
+function closeSearch(){var o=$("#search-overlay");
+  if(!o.classList.contains("show"))return;
+  o.classList.add("closing");
+  clearTimeout(_searchTimer);
+  _searchTimer=setTimeout(function(){o.classList.remove("show","closing")},
+    reducedMotion()?0:140)}
 $("#search-btn").addEventListener("click",openSearch);
 $("#search-overlay").addEventListener("click",function(e){if(e.target===this)closeSearch()});
 $("#search-input").addEventListener("input",function(){renderSearch(this.value)});
@@ -221,7 +410,7 @@ function renderSearch(q){
     items.push({t:r.title,type:"Resource",href:"#/resources"})});
   items=items.slice(0,14);
   $("#search-results").innerHTML=items.length?items.map(function(it,i){
-    return '<button data-href="'+it.href+'"><span class="sr-title">'+esc(it.t)+
+    return '<button style="--i:'+Math.min(i,8)+'" data-href="'+it.href+'"><span class="sr-title">'+esc(it.t)+
       '</span><span class="sr-type">'+it.type+"</span></button>"}).join("")
     :'<p class="empty" style="padding:18px 12px">No matches. Try a widget name like Row, or a lesson topic like state.</p>';
   Array.prototype.forEach.call($("#search-results").querySelectorAll("button"),function(b){
@@ -595,7 +784,10 @@ function bookFit(){
 function bookSyncNav(){
   var total=_book.pages.length,cur=_book.page;
   var lb=$("#bookPageLabel");
-  if(lb)lb.textContent="Page "+(cur+1)+" of "+total;
+  if(lb){lb.textContent="Page "+(cur+1)+" of "+total;
+    if(_book.labelPage!==cur){_book.labelPage=cur;
+      lb.classList.remove("label-pop");void lb.offsetHeight;
+      lb.classList.add("label-pop")}}
   var prev=$("#book-prev"),next=$("#book-next");
   if(prev)prev.disabled=cur===0;
   if(next)next.disabled=cur===total-1;
@@ -604,18 +796,25 @@ function bookSyncNav(){
     sw.classList.toggle("book-at-end",cur===total-1)}
   var dots=$("#bookDots");
   if(dots){
-    var h="";
-    for(var i=0;i<total;i++)h+='<button type="button" class="book-dot'+
-      (i===cur?" on":"")+'" data-pg="'+i+'" aria-label="Go to page '+(i+1)+'"></button>';
-    dots.innerHTML=h;
-    Array.prototype.forEach.call(dots.querySelectorAll(".book-dot"),function(b){
-      b.onclick=function(){bookGoTo(parseInt(b.getAttribute("data-pg"),10))}});
+    if(dots.children.length!==total){
+      var h="";
+      for(var i=0;i<total;i++)h+='<button type="button" class="book-dot'+
+        '" data-pg="'+i+'" aria-label="Go to page '+(i+1)+'"></button>';
+      dots.innerHTML=h;
+      Array.prototype.forEach.call(dots.querySelectorAll(".book-dot"),function(b){
+        b.onclick=function(){bookGoTo(parseInt(b.getAttribute("data-pg"),10))}});
+    }
+    Array.prototype.forEach.call(dots.children,function(b,i){
+      b.classList.toggle("on",i===cur)});
   }
 }
 function bookRenderPage(){
   var si=$("#bookSheetInner");if(!si||!_book.pages.length)return;
   var pg=_book.pages[_book.page];
   si.innerHTML=pg.cover?bookCoverHTML():pg.html;
+  if(pg.cover&&!_book.coverShown){_book.coverShown=true;
+    var cov=si.querySelector(".book-cover");
+    if(cov)cov.classList.add("book-cover-in")}
   if(_book.page===_book.pages.length-1&&!pg.cover){
     var w=document.createElement("div");
     w.className="book-endmatter";w.innerHTML=bookEndMatter();
@@ -710,9 +909,9 @@ function bookGoTo(j){
   _book.flip=true;_book.page=j;bookRenderPage();
   var made=bookMakeLeaf(dir,oldHTML,oldScale,W,H,G);
   sw.appendChild(made.leaf);
-  var t0=performance.now(),dur=620;
+  var t0=performance.now(),dur=430;
   function step(t){
-    var k=Math.min(1,(t-t0)/dur),e=k*k;
+    var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
     made.setFold({x:G.x+(toD.x-G.x)*e,y:G.y+(toD.y-G.y)*e});
     if(k<1)_book.raf=requestAnimationFrame(step);
     else{_book.raf=0;made.leaf.remove();_book.flip=false}
@@ -772,7 +971,9 @@ function bindMarkDone(num){
 }
 function bindLesson(num){
   Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"),function(b){
-    b.onclick=function(){state.lang=b.getAttribute("data-lang");render()}});
+    b.onclick=function(){if(state.lang===b.getAttribute("data-lang"))return;
+      capturePill(b);_bookLangNext=true;
+      state.lang=b.getAttribute("data-lang");render()}});
   var sw=$("#bookSheetWrap");
   if(!sw)return; /* locked lesson */
   if(!lessonData(num)){
@@ -795,6 +996,7 @@ function bindLesson(num){
   }
   var l=lessonByNum(num);
   _book.num=num;_book.lang=state.lang;_book.flip=false;
+  if(_book.coverKey!==num+state.lang){_book.coverKey=num+state.lang;_book.coverShown=false}
   _book.blocks=bookParseBlocks(lessonContentHtml(num,l));
   bookBuildFlow();
   _book.page=Math.max(0,Math.min(state.lessonPage||0,_book.pages.length-1));
@@ -940,7 +1142,7 @@ function viewQuiz(kind){
       (s.idx===s.questions.length-1?"See result":"Next question")+"</button></div>";
   }
   return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← All quizzes</a>'+
-   '<section class="quiz-card"><div class="q-top"><span class="pill">'+
+   '<section class="quiz-card'+(_quizJustAnswered?" just-answered":"")+'"><div class="q-top"><span class="pill">'+
    (s.daily?"Daily quiz":"Quiz "+s.num)+'</span><span class="pill neutral">Question '+(s.idx+1)+
    " of "+s.questions.length+"</span>"+langToggleHtml()+"</div>"+
    "<h1>"+esc(s.title)+"</h1>"+
@@ -986,6 +1188,7 @@ function bindQuizLang(){
     b.onclick=function(){
       var lang=b.getAttribute("data-quiz-lang");
       if(lang===state.lang)return;
+      capturePill(b);_quizSwapNext=true;
       state.lang=lang;
       var swap=function(){
         var s=state.quiz;
@@ -1021,12 +1224,17 @@ function bindQuiz(kind){
     b.onclick=function(){
       var s=state.quiz;if(!s||s.picked!=null)return;
       s.picked=parseInt(b.getAttribute("data-opt"),10);
-      s.answers[s.idx]=s.picked;render();
+      s.answers[s.idx]=s.picked;_quizJustAnswered=true;render();
+      _quizJustAnswered=false;
     }});
   var next=$("#q-next");
-  if(next)next.onclick=function(){state.quiz.idx++;state.quiz.picked=null;render();window.scrollTo(0,0)};
+  if(next)next.onclick=function(){state.quiz.idx++;state.quiz.picked=null;
+    if(state.quiz.idx>=state.quiz.questions.length)_resultNext=true;
+    else _quizSwapNext=true;
+    render();window.scrollTo({top:0,behavior:"instant"})};
   var retry=$("#q-retry");
-  if(retry)retry.onclick=function(){startQuiz(kind);state.quiz.kind=kind;render();window.scrollTo(0,0)};
+  if(retry)retry.onclick=function(){startQuiz(kind);state.quiz.kind=kind;
+    _quizSwapNext=true;render();window.scrollTo({top:0,behavior:"instant"})};
 }
 
 /* ---------- teardowns ---------- */
@@ -1282,6 +1490,8 @@ function tdRefreshPanel(){
   var panel=$("#td-panel");
   if(!panel||!window.FF_TD)return;
   panel.innerHTML=tdPanelHtml(state.tdApp,state.tdScreen);
+  panel.classList.remove("panel-swap");void panel.offsetHeight;
+  panel.classList.add("panel-swap");
   panel.classList.toggle("sheet-open",!!state.tdSheet);
   bindTdPanel();
   tdScrollTree();
@@ -1327,9 +1537,13 @@ function bindTdRegions(){
 }
 function bindTeardowns(){
   Array.prototype.forEach.call(document.querySelectorAll("[data-td-filter]"),function(b){
-    b.onclick=function(){state.tdFilter=b.getAttribute("data-td-filter");render()}});
+    b.onclick=function(){if(state.tdFilter===b.getAttribute("data-td-filter"))return;
+      capturePill(b);_animCardsNext=true;
+      state.tdFilter=b.getAttribute("data-td-filter");render()}});
   Array.prototype.forEach.call(document.querySelectorAll("[data-td-screen]"),function(b){
     b.onclick=function(){
+      if(state.tdScreen===b.getAttribute("data-td-screen"))return;
+      capturePill(b);_tdScreenNext=true;_tdPanelNext=true;
       state.tdScreen=b.getAttribute("data-td-screen");
       state.tdNode=null;state.tdSheet=false;
       if(window.FF_TD){FF_TD.setGallery(false);FF_TD.setNetflixTab("episodes")}
@@ -1341,7 +1555,8 @@ function bindTeardowns(){
       var inner=e.target.closest("[data-td-inner]");
       state.tdSelected=inner?inner.getAttribute("data-td-inner"):b.getAttribute("data-td");
       state.tdInstance=b.getAttribute("data-td-inst")||"";
-      state.tdSheet=true;
+      _tdSheetWasOpen=!!state.tdSheet;
+      state.tdSheet=true;_tdPanelNext=true;
       render();
     }});
   if($("#td-loading")){
@@ -1378,7 +1593,13 @@ function bindTeardowns(){
     tdScrollTree();
   }else{
     var close=$("#td-close");
-    if(close)close.onclick=function(){state.tdSheet=false;render()};
+    if(close)close.onclick=function(){
+      var panel=$("#td-panel");
+      if(panel&&window.innerWidth<=860&&!reducedMotion()){
+        panel.classList.remove("sheet-open");
+        setTimeout(function(){state.tdSheet=false;render()},280);
+      }else{state.tdSheet=false;render()}
+    };
   }
 }
 
@@ -1414,7 +1635,9 @@ function bindResources(){
     state.resQuery=this.value;var pos=this.selectionStart;render();
     var n=$("#res-search");n.focus();n.setSelectionRange(pos,pos)});
   Array.prototype.forEach.call(document.querySelectorAll("[data-res-filter]"),function(b){
-    b.onclick=function(){state.resFilter=b.getAttribute("data-res-filter");render()}});
+    b.onclick=function(){if(state.resFilter===b.getAttribute("data-res-filter"))return;
+      capturePill(b);_animCardsNext=true;
+      state.resFilter=b.getAttribute("data-res-filter");render()}});
   Array.prototype.forEach.call(document.querySelectorAll("[data-resource]"),function(b){
     b.onclick=function(){
       $("#modal-box").className="modal viewer-modal";
@@ -1496,7 +1719,7 @@ function viewProfile(){
 }
 function bindProfile(){
   var lo=$("#profile-logout");if(lo)lo.onclick=confirmLogout;
-  function setMode(m){state.authMode=m;state.authError="";state.authOk="";render()}
+  function setMode(m){_authSwapNext=true;state.authMode=m;state.authError="";state.authOk="";render()}
   var a=$("#auth-to-signup");if(a)a.onclick=function(){setMode("signup")};
   var b=$("#auth-to-reset");if(b)b.onclick=function(){setMode("reset")};
   var c=$("#auth-to-login");if(c)c.onclick=function(){setMode("login")};
@@ -1608,7 +1831,10 @@ function parseRoute(){
 var lastRouteKey="";
 function render(){
   var r=parseRoute(),key=r.name+"/"+(r.arg||"");
-  if(key!==lastRouteKey){
+  var routeChanged=(key!==lastRouteKey);
+  _prevProgress=Array.prototype.map.call(document.querySelectorAll(
+    ".progress-fill,.c-fill,.banner-fill"),function(f){return f.style.width});
+  if(routeChanged){
     if(r.name==="lesson")state.lessonPage=0;
     if(r.name!=="quiz")state.quiz=null;
     lastRouteKey=key;
@@ -1624,15 +1850,19 @@ function render(){
   else if(r.name==="teardown")html=viewTeardown(r.arg);
   else if(r.name==="resources")html=viewResources();
   else if(r.name==="profile")html=viewProfile();
-  $("#app").innerHTML=html;
+  var appEl=$("#app");
+  appEl.classList.toggle("page-enter",routeChanged);
+  appEl.innerHTML=html;
   if(r.name==="lesson")bindLesson(r.arg);
   if(r.name==="quizzes")bindQuizLang();
   if(r.name==="quiz")bindQuiz(r.arg);
   if(r.name==="teardowns"||r.name==="teardown")bindTeardowns();
   if(r.name==="resources")bindResources();
   if(r.name==="profile")bindProfile();
+  enhanceMotion(routeChanged);
 }
-window.addEventListener("hashchange",function(){render();window.scrollTo(0,0)});
+window.addEventListener("hashchange",function(){render();
+  window.scrollTo({top:0,behavior:"instant"})});
 applyTheme();
 render();
 initFirebase(0);
