@@ -4,7 +4,7 @@
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:block;src:url(plex-mono-500.woff2) format("woff2")}
 :root{
  color-scheme:light;
- --bg:#E8E8E4; --surface:#FFFFFF; --ink:#17191E; --muted:#4C515B; --faint:#6B707A;
+ --bg:#E8E8E4; --surface:#FFFFFF; --ink:#17191E; --muted:#3F444E; --faint:#565C66;
  --line:#D9D9D2; --line-strong:#B9B9B0; --green:#0C6633; --green-soft:#D7ECDF;
  --code-bg:#14161B; --code-ink:#E8EAF0; --danger:#B3261E; --danger-soft:#FBEDEB;
  --radius:14px; --max:1160px; --tint:#EFEFE9; --banner:#0C6633;
@@ -13,7 +13,7 @@
 }
 [data-theme="dark"]{
  color-scheme:dark;
- --bg:#0F1013; --surface:#17181D; --ink:#ECEEF2; --muted:#A6ABB5; --faint:#767C87;
+ --bg:#0F1013; --surface:#17181D; --ink:#ECEEF2; --muted:#B8BEC9; --faint:#9AA1AD;
  --line:#26282F; --line-strong:#383B44; --green:#3ECF7A; --green-soft:#152A1E;
  --code-bg:#0B0C0F; --code-ink:#E8EAF0; --danger:#F2B8B5; --danger-soft:#331B1A; --tint:#1E2026;
  --banner:#14532D; --shadow:none;
@@ -1484,3 +1484,113 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
 }
 .search-results .search-chip{width:auto;min-height:var(--ctl-sm);height:var(--ctl-sm);display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
 .page-ind{white-space:nowrap}
+
+/* ===== Refinements 1798084000 (Q3-Q8, B1-B8; uniformity 44/38/30 kept) ===== */
+/* Q6 teardown hint: plain note, not a pill-button */
+.td-hint,.p-head-actions .td-hint{background:transparent;border:0;box-shadow:none;
+ height:auto;min-height:0;padding:0;border-radius:0;font-weight:500;color:var(--muted)}
+[data-theme="dark"] .td-hint{border:0;box-shadow:none}
+/* B3 logged-in: compact hero + stats upar */
+.c-top-compact .c-banner{padding:22px 26px}
+.c-top-compact .c-banner h1{font-size:30px;margin:10px 0 8px;min-height:0}
+.c-top-compact .c-banner p{margin-bottom:14px;min-height:0}
+.c-top-compact .c-black{min-height:0;padding:20px 24px}
+.c-stats-up{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.c-stat-up{background:var(--surface);border:1px solid transparent;border-radius:var(--card-r,20px);
+ box-shadow:var(--shadow);padding:16px 20px;min-width:0}
+[data-theme="dark"] .c-stat-up{border-color:var(--line);box-shadow:none}
+.c-stat-up b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.c-stat-up b small{font-size:14px;color:var(--muted);font-weight:600}
+.c-stat-up b.rank-name{font-size:17px;line-height:1.35;padding-top:2px}
+.c-stat-up span{display:block;margin-top:3px;font-size:12.5px;color:var(--muted)}
+.c-dash-solo{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){
+ .c-stats-up{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .c-top-compact .c-banner{padding:24px 22px}
+ .c-top-compact .c-banner h1{font-size:28px}
+}
+/* Q7/B2 cover learn box (mobile fills empty space; desktop cover unchanged) */
+.book-cover-learn{display:none}
+@media(max-width:760px){
+ .book-cover-learn{display:block;position:relative;z-index:1;margin-top:22px;
+  background:var(--green-soft);border-radius:16px;padding:16px 18px}
+ .book-cover-learn h2{font-size:15px;font-weight:800;margin:0 0 8px;letter-spacing:-.01em}
+ .book-cover-learn ul{margin:0;padding:0;list-style:none}
+ .book-cover-learn li{font-size:14.5px;line-height:1.5;margin:0 0 5px;color:var(--ink)}
+ .book-cover-learn li::before{content:"· ";font-weight:800;color:var(--green)}
+ .book-cover-learn .learn-meta{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--green)}
+ .book-cover-foot{padding-top:18px}
+}
+/* B5 quiz wrong-answers revision list */
+.wrong-list{margin-top:26px;background:var(--danger-soft);border-radius:var(--card-r,20px);padding:20px 22px;text-align:left}
+.wrong-list h2{font-size:16px;font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
+.wrong-list .wrong-ok{margin:0;color:var(--muted);font-size:14.5px}
+.wrong-item{padding:14px 0;border-top:1px solid var(--line)}
+.wrong-item:first-of-type{border-top:0}
+.wrong-item .wq{font-weight:700;font-size:15px;line-height:1.45;margin:0 0 6px}
+.wrong-item p{margin:0 0 4px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.wrong-item .wcorrect{color:var(--ink)}
+.wrong-item .wcorrect b{color:var(--green)}
+.wrong-item .wexp{margin-top:6px}
+/* B6 teardown Next part (38px small control) */
+.td-next-part{margin-left:auto;height:var(--ctl-sm,38px);min-height:var(--ctl-sm,38px);
+ padding:0 16px;border-radius:999px;background:var(--tint);border:1px solid var(--line);
+ font-size:13.5px;font-weight:700;color:var(--ink);flex:none;
+ transition:transform var(--t-press,.12s) var(--ease,ease),border-color var(--t-hover,.18s) ease}
+.td-next-part:hover{border-color:var(--line-strong)}
+.td-next-part:active{transform:scale(.96)}
+.td-panel-head .td-close{margin-left:8px}
+/* B7 search popular chips on empty query */
+.search-popular{padding:12px 12px 2px}
+.search-popular .sp-label{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 2px 8px}
+.search-popular .search-chips{padding:0 0 10px}
+.search-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 18px}
+.search-chip{height:var(--ctl-sm,38px);min-height:var(--ctl-sm,38px);padding:0 16px;
+ border-radius:999px;background:var(--tint);border:1px solid var(--line);
+ font-size:13.5px;font-weight:600;color:var(--ink);width:auto;
+ display:inline-flex;align-items:center;justify-content:center}
+.search-chip:hover{border-color:var(--line-strong)}
+.search-chip:active{transform:scale(.96)}
+/* B8 quiz keyboard hint */
+.q-key-hint{margin:14px 2px 0;font-size:12.5px;color:var(--muted);font-weight:500}
+/* B4 mobile bottom nav (mobile only; hidden while reading a lesson) */
+.bottom-nav{display:none}
+@media(max-width:760px){
+ .bottom-nav{display:flex;position:fixed;left:12px;right:12px;z-index:45;
+  bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 10px 32px rgba(10,10,12,.18);padding:6px;gap:2px}
+ [data-theme="dark"] .bottom-nav{box-shadow:0 10px 32px rgba(0,0,0,.5)}
+ .bottom-nav a{position:relative;z-index:1;flex:1;min-width:0;height:44px;min-height:44px;
+  display:flex;align-items:center;justify-content:center;border-radius:999px;
+  font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;
+  transition:color var(--t-hover,.18s) ease,transform var(--t-press,.12s) var(--ease,ease)}
+ .bottom-nav a:active{transform:scale(.96)}
+ .bottom-nav a.active{color:var(--bg);font-weight:700}
+ .bottom-nav .bn-glider{position:absolute;top:6px;left:0;height:44px;border-radius:999px;
+  background:#14161A;z-index:0;pointer-events:none;
+  transition:transform var(--t-slide,.28s) var(--ease,ease),width var(--t-slide,.28s) var(--ease,ease)}
+ [data-theme="dark"] .bottom-nav .bn-glider{background:#F0F2EE}
+ .bottom-nav.no-anim .bn-glider{transition:none}
+ body.ff-lesson-route .bottom-nav{display:none}
+ /* content never hides under the bar; lesson route keeps its own footer space */
+ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.ff-lesson-route main{padding-bottom:70px}
+ .toast{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.ff-lesson-route .toast{bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ /* bottom nav replaces the hamburger on phones (profile/login stay in top bar) */
+ .topbar .menu-btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){.bottom-nav .bn-glider{transition:none}}
+
+@media(max-width:760px){
+ /* cover must fit the sheet: phase pill + tighter type, learn box stays */
+ .book-cover .lesson-pills{margin-bottom:14px}
+ .book-cover .lesson-pills .pill:nth-child(2){display:none}
+ .book-cover-title{font-size:34px;margin-bottom:12px}
+ .book-cover-desc{font-size:15px;line-height:1.55}
+ .book-cover-learn{margin-top:16px;padding:14px 16px}
+ .book-cover-learn li{font-size:14px;margin-bottom:3px}
+ .book-cover-learn .learn-meta{margin-top:8px}
+ .book-cover-foot{padding-top:14px;gap:10px}
+}
