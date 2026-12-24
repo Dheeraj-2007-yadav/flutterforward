@@ -1763,3 +1763,22 @@ html.ff-td-instant .nav-links,html.ff-td-instant .topbar-in{
  .td-detail .phone-wrap{grid-column:1;grid-row:1}
  .td-detail .td-panel{grid-column:2;grid-row:1}
 }
+
+/* Light fixes 1798099000: 2 card empty space, 5 cover learn desktop, 8 home hierarchy */
+.mini-card{min-height:0}
+.card-grid{gap:12px}
+.mini-foot{padding-top:8px}
+.c-card h3{font-size:20px;margin-top:14px}
+.c-card .c-num{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0;margin:4px 0 8px}
+.book-cover-learn{display:block;position:relative;z-index:1;margin-top:24px;max-width:560px;
+ background:var(--green-soft);border-radius:16px;padding:18px 20px}
+.book-cover-learn h2{font-size:15px;font-weight:800;margin:0 0 8px;letter-spacing:-.01em}
+.book-cover-learn ul{margin:0;padding:0;list-style:none}
+.book-cover-learn li{font-size:14.5px;line-height:1.5;margin:0 0 5px;color:var(--ink)}
+.book-cover-learn li::before{content:"\00b7 ";font-weight:800;color:var(--green)}
+.book-cover-learn .learn-meta{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--green)}
+@media(max-width:760px){
+ .book-cover-learn{margin-top:16px;padding:14px 16px}
+ .book-cover-learn li{font-size:14px;margin-bottom:3px}
+ .book-cover-learn .learn-meta{margin-top:8px}
+}
