@@ -1083,29 +1083,49 @@ html.theme-anim body *::before,html.theme-anim body *::after{
 .pill-glider{position:absolute;left:0;top:0;border-radius:999px;background:#14161A;
  box-shadow:var(--shadow);z-index:0;pointer-events:none}
 [data-theme="dark"] .pill-glider{background:#F0F2EE;box-shadow:none}
-.pill-glider.sliding{transition:transform var(--t-slide) var(--ease)}
+.pill-glider.sliding{transition:transform var(--t-slide) var(--ease),
+ width var(--t-slide) var(--ease)}
 .filter-row .filter-btn,.lang-toggle button,.td-screen-tabs .td-tab-btn{
  position:relative;z-index:1;
- transition:color .2s ease .03s,border-color var(--t-hover) ease,
- transform var(--t-press) var(--ease),background-color var(--t-hover) ease}
+ /* No background/border/shadow transition on pill buttons: the glider
+    is the moving background. Transitioning the fresh active button
+    from its opaque .active fill to transparent painted a second,
+    fading pill on top of the sliding glider (white-edge remnant). */
+ transition:color .18s ease,transform var(--t-press) var(--ease)}
 .has-glider .filter-btn.active,.has-glider .td-tab-btn.active,
 .lang-toggle.has-glider button.active{
  background:transparent;border-color:transparent;box-shadow:none}
+/* Mid-slide the glider is not under the new label yet: keep the label
+   in ink (readable on the surface pill) until it arrives, then the
+   colour transition above carries it to the on-glider colour. */
+.has-glider.pill-sliding .filter-btn.active,
+.has-glider.pill-sliding .td-tab-btn.active,
+.lang-toggle.has-glider.pill-sliding button.active{color:var(--ink);
+ /* instant to ink (no crossfade through grey), transition back on release */
+ transition:transform var(--t-press) var(--ease)}
 .filter-btn:active,.td-tab-btn:active,.lang-toggle button:active{transform:scale(.96)}
-#app.page-enter>*{animation:pageIn var(--t-page) var(--ease) both}
+#app.page-enter>*{animation:pageIn var(--t-page) var(--ease) backwards}
 #app.page-enter>*:nth-child(2){animation-delay:.04s}
 #app.page-enter>*:nth-child(3){animation-delay:.08s}
 #app.page-enter>*:nth-child(4){animation-delay:.12s}
 #app.page-enter>*:nth-child(n+5){animation-delay:.15s}
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}
  to{opacity:1;transform:translateY(0)}}
+/* backwards, not both: a forwards fill keeps transform:translateY(0)
+   forever and silently kills the card hover lift. */
 #app.anim-cards .mini-card,#app.anim-cards .c-card{
- animation:cardIn .34s var(--ease) both;animation-delay:calc(var(--i,0)*35ms)}
-#app.anim-cards .phase-head{animation:pageIn .3s var(--ease) both}
-#app.anim-cards .task-row{animation:pageIn .3s var(--ease) both;
+ animation:cardIn .34s var(--ease) backwards;animation-delay:calc(var(--i,0)*35ms)}
+#app.anim-cards .phase-head{animation:pageIn .3s var(--ease) backwards}
+#app.anim-cards .task-row{animation:pageIn .3s var(--ease) backwards;
  animation-delay:calc(var(--i,0)*45ms)}
-#app.anim-cards .stat{animation:pageIn .3s var(--ease) both;
+#app.anim-cards .stat{animation:pageIn .3s var(--ease) backwards;
  animation-delay:calc(var(--i,0)*45ms)}
+/* Filter switch: cards are already on screen, so no opacity-0 ghost
+   stagger — one short, subtle settle, all cards together. */
+#app.anim-cards-soft .mini-card,#app.anim-cards-soft .c-card{
+ animation:cardSoft .2s var(--ease) backwards}
+@keyframes cardSoft{from{opacity:.35;transform:translateY(4px)}
+ to{opacity:1;transform:translateY(0)}}
 @keyframes cardIn{from{opacity:0;transform:translateY(12px)}
  to{opacity:1;transform:translateY(0)}}
 .btn,.task-btn,.login-pill,.back-link,.google-btn,.name-chip{
@@ -1151,7 +1171,7 @@ a.c-card:active,a.mini-card:active{transform:scale(.99)}
 .c-node i,.rank-step .node{transition:transform .25s var(--ease-pop),
  background-color var(--t-hover) ease,border-color var(--t-hover) ease}
 #app.page-enter .c-node i,#app.page-enter .rank-step .node{
- animation:nodePop .3s var(--ease-pop) both;animation-delay:calc(var(--i,0)*40ms)}
+ animation:nodePop .3s var(--ease-pop) backwards;animation-delay:calc(var(--i,0)*40ms)}
 @keyframes nodePop{from{transform:scale(.4)}to{transform:scale(1)}}
 .c-node.cur i,.rank-step.current .node{animation:ringOnce .6s var(--ease) .15s both}
 @keyframes ringOnce{0%{box-shadow:0 0 0 0 var(--green-soft)}
