@@ -1753,3 +1753,20 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
 /* Direct load on a teardown: no morph behind the font gate. */
 html.ff-td-instant .nav-links,html.ff-td-instant .topbar-in{
  transition:none!important}
+
+/* Chrome autofill: keep input surface in both themes (no yellow/olive) */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus,
+.field input:-webkit-autofill:active{
+ -webkit-text-fill-color:var(--ink);
+ caret-color:var(--ink);
+ -webkit-box-shadow:0 0 0 1000px var(--tint) inset;
+ box-shadow:0 0 0 1000px var(--tint) inset;
+ transition:background-color 9999s ease-in-out 0s;
+}
+.field input:-webkit-autofill:focus{
+ border-color:var(--green);
+ -webkit-box-shadow:0 0 0 1000px var(--tint) inset,0 0 0 3px var(--green-soft);
+ box-shadow:0 0 0 1000px var(--tint) inset,0 0 0 3px var(--green-soft);
+}
