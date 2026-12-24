@@ -1670,3 +1670,44 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
  .td-cols{--td-avail:calc(100dvh - 196px)}
  .td-panel{height:calc(100dvh - 186px)}
 }
+
+/* ===== Teardown slim bar + invisible split 1798088000 =====
+   Desktop >=861 only; mobile <=860 untouched.
+   Page do hisson me invisible divide: left phone fixed (scroll nahi),
+   right description panel scroll. Title+tabs navbar row (slim bar) me
+   merge, isliye phone shrink ki jagah bada complete fit hota hai. */
+@media (min-width:861px){
+ body:has(.td-detail){height:100dvh;overflow:hidden}
+ body:has(.td-detail) .topbar-in{max-width:none;height:54px;padding:0 20px}
+ body:has(.td-detail) .nav-links{display:none}
+ body:has(.td-detail) main{padding:0}
+ body:has(.td-detail) .wrap{max-width:none;padding:0 20px}
+ .td-detail{margin:0}
+ .td-slimbar{position:fixed;top:8px;left:50%;transform:translateX(-50%);
+  z-index:41;display:flex;align-items:center;gap:14px;
+  max-width:calc(100vw - 520px);pointer-events:auto}
+ .td-slimbar .back-link,.td-slimbar .p-head-actions{display:none}
+ .td-slimbar .p-headrow{margin:0;flex-wrap:nowrap;flex:none;min-width:0}
+ .td-slimbar .p-headrow h1{font-size:17px;white-space:nowrap}
+ .td-slimbar .td-screen-tabs{margin:0;flex:0 1 auto;min-width:0}
+ .td-detail .td-cols{--td-avail:calc(100dvh - 86px);
+  --td-scale:min(1.28,calc(var(--td-avail) / 614px));
+  grid-template-columns:calc(340px * var(--td-scale)) minmax(0,1fr);
+  gap:20px;align-items:start;margin-top:16px;height:var(--td-avail)}
+ .td-detail .phone-wrap{position:relative;top:auto;height:var(--td-avail);
+  background:transparent;border:0;box-shadow:none;padding:0;border-radius:0;
+  overflow:hidden}
+ [data-theme="dark"] .td-detail .phone-wrap{border:0;box-shadow:none}
+ .td-detail .phone{margin:0 auto;max-width:none;transform:scale(var(--td-scale));
+  transform-origin:top center}
+ .td-detail .td-panel{position:relative;top:auto;height:var(--td-avail);
+  min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+ .td-detail .gate{height:calc(100dvh - 86px);margin-top:16px}
+}
+@media (min-width:861px) and (max-width:1250px){
+ .td-slimbar .p-headrow .pill{display:none}
+}
+@media (min-width:861px) and (max-width:1050px){
+ .td-slimbar{gap:10px;max-width:calc(100vw - 500px)}
+ .td-slimbar .p-headrow h1{font-size:15px}
+}
