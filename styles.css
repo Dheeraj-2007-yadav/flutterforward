@@ -31,15 +31,8 @@
 .lesson-body pre::-webkit-scrollbar-thumb:hover,.code-block::-webkit-scrollbar-thumb:hover{background-color:#4A4E59}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-/* Metric-matched fallback: if Plex is not ready inside the optional
-   block period, text paints once in the system font at Plex's size and
-   line box and never swaps mid-load (no reload size jump). */
-@font-face{font-family:"Plex Fallback";src:local("Roboto"),local("Segoe UI"),local("Helvetica Neue"),local("Arial"),local("Liberation Sans"),local("Noto Sans");
- font-weight:400 500;size-adjust:100.4%;ascent-override:102.5%;descent-override:27.5%;line-gap-override:0%}
-@font-face{font-family:"Plex Fallback";src:local("Roboto"),local("Segoe UI"),local("Helvetica Neue"),local("Arial"),local("Liberation Sans"),local("Noto Sans");
- font-weight:600 800;size-adjust:103%;ascent-override:102.5%;descent-override:27.5%;line-gap-override:0%}
 body{margin:0;background:var(--bg);color:var(--ink);
- font-family:"IBM Plex Sans","Plex Fallback",-apple-system,"Segoe UI",Roboto,sans-serif;
+ font-family:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 a{color:inherit;text-decoration:none}
@@ -51,7 +44,7 @@ input,select{font:inherit;color:var(--ink)}
 .topbar{position:sticky;top:0;z-index:40;background:transparent;pointer-events:none}
 .topbar-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:58px;display:flex;align-items:center;gap:10px;position:relative}
 .topbar-in a,.topbar-in button{pointer-events:auto}
-.wordmark{font-weight:800;font-size:15.5px;line-height:1;letter-spacing:-.02em;white-space:nowrap;padding:10px 0}
+.wordmark{font-weight:800;font-size:17.5px;letter-spacing:-.02em;white-space:nowrap;padding:10px 0}
 .topbar .wordmark{display:inline-flex;align-items:center;height:38px;padding:0 15px;flex:none;
  background:var(--surface);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);
  transition:border-color var(--t-hover,.18s) ease}
@@ -74,7 +67,7 @@ input,select{font:inherit;color:var(--ink)}
 .search-btn svg{width:16px;height:16px}
 .login-pill{white-space:nowrap;flex:none;border:1px solid var(--line);border-radius:999px;padding:0 15px;height:38px;font-weight:700;font-size:13.5px;line-height:1;display:inline-flex;align-items:center;background:var(--surface);box-shadow:var(--shadow)}
 .login-pill:hover{border-color:var(--ink)}
-.name-chip{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13.5px;line-height:1;
+.name-chip{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14.5px;
  height:38px;padding:0 14px 0 6px;border-radius:999px;background:var(--surface);
  border:1px solid var(--line);box-shadow:var(--shadow)}
 .name-chip:hover{border-color:var(--line-strong)}
@@ -613,7 +606,7 @@ a.row:hover{background:var(--surface)}
  .task-row{gap:11px}
  .wrap{padding:0 16px}
  .topbar-in{padding:0 12px;gap:6px;height:56px}
- .wordmark{font-size:15px}
+ .wordmark{font-size:15.5px}
  .topbar .wordmark{height:38px;padding:0 13px}
  .icon-btn,.search-btn{width:38px;height:38px;min-height:38px}
  .top-actions{gap:6px}
@@ -1272,10 +1265,34 @@ a.c-card:active,a.mini-card:active{transform:scale(.99)}
  box-shadow:inset 0 -1px 0 var(--green)}
 @media (max-width:380px){
  .topbar-in{padding:0 10px;gap:5px}
- .wordmark{font-size:14px}
+ .wordmark{font-size:14.5px}
  .topbar .wordmark{padding:0 10px}
  .icon-btn,.search-btn{width:38px;height:38px;min-height:38px}
  .top-actions{gap:5px}
  .login-pill{height:38px;padding:0 10px;font-size:13px}
  .name-chip{height:38px;padding:0 6px}
+}
+
+/* Reload size-lock: font swap cannot resize pills/cards (font unchanged) */
+.topbar .wordmark{width:174px;justify-content:center}
+.nav-links{width:444px}
+.nav-links a{flex:1;justify-content:center;text-align:center}
+.login-pill{width:80px;justify-content:center}
+.name-chip{min-width:152px}
+.c-banner h1{min-height:2.1em}
+.c-banner p{min-height:3.1em}
+.banner-green h2{min-height:2.4em}
+.c-card{min-height:196px}.mini-card{min-height:150px}
+@media(max-width:760px){
+ .topbar .wordmark{width:154px}
+ .login-pill{width:74px}
+ .name-chip{min-width:0}
+ .c-banner h1{min-height:2.1em}
+ .c-card{min-height:0}
+}
+.c-black{min-height:318px}
+@media(max-width:400px){
+ .topbar .wordmark{width:132px;padding:0 10px}
+ .login-pill{width:68px;padding:0 10px}
+ .topbar-in{gap:5px;padding:0 10px}
 }
