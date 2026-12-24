@@ -1057,6 +1057,14 @@ html.theme-anim body *::before,html.theme-anim body *::after{
  transition:background-color .32s ease,color .32s ease,border-color .32s ease,
   fill .32s ease,stroke .32s ease,box-shadow .32s ease,
   outline-color .32s ease!important}
+/* Gliders keep their slide during the theme cross-fade: the blanket
+   transition above otherwise replaces transform/width, so a pill
+   switch clicked during (or just after) a theme change jumped
+   straight to the target with no animation. */
+html.theme-anim body .nav-glider,html.theme-anim body .pill-glider.sliding,
+html.theme-anim body .bn-glider{
+ transition:transform var(--t-slide) var(--ease),width var(--t-slide) var(--ease),
+  background-color .32s ease!important}
 #theme-btn svg{transition:transform var(--t-hover) var(--ease)}
 #theme-btn.theme-pop svg{animation:themePop .34s var(--ease-pop)}
 @keyframes themePop{0%{transform:rotate(-90deg) scale(.5);opacity:0}

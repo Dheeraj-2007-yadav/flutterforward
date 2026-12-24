@@ -18,7 +18,7 @@
 /* FF self-update: heals stale CDN/browser copies of this page.
    BUILT is stamped at build time; version.json always carries the newest. */
 (function(){
-  var BUILT='1798096000';
+  var BUILT='1798097000';
   try{
     var q=new URLSearchParams(location.search);
     if(q.has('_v')) history.replaceState(null,'',location.pathname+location.hash);
@@ -55,7 +55,7 @@ html{background:#f2f2ee}body{margin:0;font-family:"IBM Plex Sans",-apple-system,
 html[data-theme="dark"]{background:#101114}html[data-theme="dark"] body{color:#eceef2}
 html[data-theme="light"]{background:#f2f2ee}html[data-theme="light"] body{color:#17191e}
 </style>
-<link rel="stylesheet" href="styles.css?v=1798096000">
+<link rel="stylesheet" href="styles.css?v=1798097000">
 <script>
 /* Font gate: page stays blank until IBM Plex is ready, so text never
    paints in a fallback font and then swaps. Max wait 3s. */
@@ -103,6 +103,6 @@ html[data-theme="light"]{background:#f2f2ee}html[data-theme="light"] body{color:
 <div class="modal-veil" id="modal-veil"><div class="modal" id="modal-box" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <noscript><div style="min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif"><div style="text-align:center;padding:32px;max-width:420px"><div style="font-size:17px;font-weight:700;margin-bottom:10px">JavaScript is disabled</div><div style="font-size:14px;line-height:1.6">FlutterForward needs JavaScript to run. Please open this site in a browser like Chrome with JavaScript enabled.</div></div></div></noscript>
-<script defer src="app.js?v=1798096000"></script>
+<script defer src="app.js?v=1798097000"></script>
 </body>
 </html>
