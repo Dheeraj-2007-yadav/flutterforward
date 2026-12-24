@@ -1095,7 +1095,7 @@ html.theme-anim body .bn-glider{
     is the moving background. Transitioning the fresh active button
     from its opaque .active fill to transparent painted a second,
     fading pill on top of the sliding glider (white-edge remnant). */
- transition:color .1s ease,transform var(--t-press) var(--ease)}
+ transition:color .18s ease,transform var(--t-press) var(--ease)}
 .has-glider .filter-btn.active,.has-glider .td-tab-btn.active,
 .lang-toggle.has-glider button.active{
  background:transparent;border-color:transparent;box-shadow:none}
@@ -1226,8 +1226,11 @@ a.c-card:active,a.mini-card:active{transform:scale(.99)}
 .book-cover-in .book-cover-desc{animation-delay:.1s}
 .book-cover-in .book-cover-foot{animation-delay:.15s}
 .book-lang-swap .book-sheet-inner{animation:langSwap .26s var(--ease) both}
-@keyframes langSwap{from{opacity:0;transform:translateY(6px)}
- to{opacity:1;transform:translateY(0)}}
+/* Opacity only: a transform here (fill both) overrides bookFit's inline
+   scale() on .book-sheet-inner, so the cover/learn box jumped bigger and
+   the foot clipped after a language switch. Same for td phone scale. */
+@keyframes langSwap{from{opacity:0}
+ to{opacity:1}}
 .done-note{animation:nodePop .3s var(--ease-pop) both}
 .book-sheet{transition:border-color var(--t-hover) ease}
 .q-opt{transition:transform var(--t-press) var(--ease),
@@ -1764,7 +1767,7 @@ html.ff-td-instant .nav-links,html.ff-td-instant .topbar-in{
  .td-detail .td-panel{grid-column:2;grid-row:1}
 }
 
-/* Light fixes 1798099000: 2 card empty space, 5 cover learn desktop, 8 home hierarchy */
+/* Light fixes 1798101000: 2 card empty space, 5 cover learn desktop, 8 home hierarchy */
 .mini-card{min-height:0}
 .card-grid{gap:12px}
 .mini-foot{padding-top:8px}
@@ -1781,111 +1784,4 @@ html.ff-td-instant .nav-links,html.ff-td-instant .topbar-in{
  .book-cover-learn{margin-top:16px;padding:14px 16px}
  .book-cover-learn li{font-size:14px;margin-bottom:3px}
  .book-cover-learn .learn-meta{margin-top:8px}
-}
-
-/* Light design D Outline 1798100000: white bg, white cards, black border, no shadow.
-   Light only; dark theme untouched. */
-html[data-theme="light"]{
- --bg:#FFFFFF; --surface:#FFFFFF; --line:#E3E6E1; --line-strong:#C9CDC6;
- --tint:#EFF2EE; --shadow:none;
- --scroll-thumb:#C9CDC6; --scroll-thumb-hover:#A9AEA6;
-}
-html[data-theme="light"] body{background:#FFFFFF}
-/* Navbar + floating pills */
-html[data-theme="light"] .topbar .wordmark,
-html[data-theme="light"] .nav-links,
-html[data-theme="light"] .icon-btn,
-html[data-theme="light"] .search-btn,
-html[data-theme="light"] .login-pill,
-html[data-theme="light"] .name-chip,
-html[data-theme="light"] .bottom-nav,
-html[data-theme="light"] .back-link,
-html[data-theme="light"] .progress-pill,
-html[data-theme="light"] .phase-head .phase-meta,
-html[data-theme="light"] .p-headrow .pill.neutral,
-html[data-theme="light"] .filter-row,
-html[data-theme="light"] .td-screen-tabs,
-html[data-theme="light"] .filter-btn,
-html[data-theme="light"] .lang-toggle,
-html[data-theme="light"] .page-ind,
-html[data-theme="light"] .td-tab-btn,
-html[data-theme="light"] .see-all,
-html[data-theme="light"] .c-sechead a,
-html[data-theme="light"] .btn-quiet{
- background:#FFFFFF;border:1.5px solid #17191E;box-shadow:none}
-html[data-theme="light"] .topbar .wordmark:hover,
-html[data-theme="light"] .icon-btn:hover,
-html[data-theme="light"] .search-btn:hover,
-html[data-theme="light"] .login-pill:hover,
-html[data-theme="light"] .name-chip:hover,
-html[data-theme="light"] .back-link:hover,
-html[data-theme="light"] .filter-btn:hover,
-html[data-theme="light"] .btn-quiet:hover{border-color:var(--green);box-shadow:none}
-/* Cards + panels */
-html[data-theme="light"] .c-card,
-html[data-theme="light"] .mini-card,
-html[data-theme="light"] .panel,
-html[data-theme="light"] .c-dash .panel,
-html[data-theme="light"] .c-path,
-html[data-theme="light"] .lcard,
-html[data-theme="light"] .dashboard,
-html[data-theme="light"] .hero-canvas,
-html[data-theme="light"] .lesson-card,
-html[data-theme="light"] .quiz-card,
-html[data-theme="light"] .auth-card,
-html[data-theme="light"] .profile-head,
-html[data-theme="light"] .profile-stats,
-html[data-theme="light"] .profile-card,
-html[data-theme="light"] .td-panel,
-html[data-theme="light"] .gate,
-html[data-theme="light"] .empty,
-html[data-theme="light"] .search-box,
-html[data-theme="light"] .modal,
-html[data-theme="light"] .book-sheet-wrap,
-html[data-theme="light"] .book-sheet,
-html[data-theme="light"] .c-stat-up,
-html[data-theme="light"] .daily,
-html[data-theme="light"] .slide-menu{
- background:#FFFFFF;border:1.5px solid #17191E;box-shadow:none}
-html[data-theme="light"] .c-card:hover,
-html[data-theme="light"] .mini-card:hover,
-html[data-theme="light"] .lcard:hover{border-color:var(--green);box-shadow:none}
-html[data-theme="light"] .current-card{background:#FFFFFF}
-html[data-theme="light"] .c-card .pill,
-html[data-theme="light"] .mini-card .pill{background:var(--green-soft);color:var(--green)}
-html[data-theme="light"] .mini-num{color:#17191E}
-html[data-theme="light"] .c-banner,
-html[data-theme="light"] .banner-green,
-html[data-theme="light"] .c-black{box-shadow:none}
-/* Inputs */
-html[data-theme="light"] .field input,
-html[data-theme="light"] .search-input,
-html[data-theme="light"] .google-btn{
- background:#FFFFFF;border:1.5px solid #17191E;box-shadow:none}
-html[data-theme="light"] .field input::placeholder,
-html[data-theme="light"] .search-input::placeholder{color:var(--faint)}
-html[data-theme="light"] .field input:focus,
-html[data-theme="light"] .search-input:focus{
- border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
-html[data-theme="light"] .field input:-webkit-autofill,
-html[data-theme="light"] .field input:-webkit-autofill:hover,
-html[data-theme="light"] .field input:-webkit-autofill:active{
- -webkit-box-shadow:0 0 0 1000px #FFFFFF inset;box-shadow:0 0 0 1000px #FFFFFF inset}
-html[data-theme="light"] .field input:-webkit-autofill:focus{
- -webkit-box-shadow:0 0 0 1000px #FFFFFF inset,0 0 0 3px var(--green-soft);
- box-shadow:0 0 0 1000px #FFFFFF inset,0 0 0 3px var(--green-soft)}
-/* Quiz options + inner boxes */
-html[data-theme="light"] .q-opt{background:#FFFFFF;border:1.5px solid #17191E;box-shadow:none}
-html[data-theme="light"] .q-opt:hover{border-color:var(--green)}
-html[data-theme="light"] .lesson-body .box,
-html[data-theme="light"] .lesson-body .fig,
-html[data-theme="light"] .tree,
-html[data-theme="light"] .q-feedback{border:1px solid var(--line);box-shadow:none}
-html[data-theme="light"] .hero-visual,
-html[data-theme="light"] .hero-badge{background:#FFFFFF;border:1.5px solid #17191E;box-shadow:none}
-html[data-theme="light"] .hero-phone,
-html[data-theme="light"] .hero-float,
-html[data-theme="light"] .hero-float-icon{box-shadow:none}
-@media (max-width:860px){
- html[data-theme="light"] .phone-wrap{background:#FFFFFF;border:1.5px solid #17191E;box-shadow:none}
 }
