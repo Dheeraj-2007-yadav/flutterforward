@@ -47,8 +47,6 @@ input,select{font:inherit;color:var(--ink)}
 .login-pill:hover{border-color:var(--ink)}
 .name-chip{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;padding:8px 6px 8px 10px;border-radius:999px}
 .name-chip .avatar{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700}
-.logout-btn{color:var(--muted);font-size:14.5px;font-weight:500;padding:10px 8px}
-.logout-btn:hover{color:var(--ink)}
 .menu-btn{display:none}
 .veil{position:fixed;inset:0;background:rgba(10,10,12,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .18s}
 .veil.show{opacity:1;pointer-events:auto}
@@ -531,7 +529,6 @@ a.row:hover{background:var(--surface)}
  .menu-btn{display:grid}
  .topbar-in{gap:8px;padding:0 16px}
  .wrap{padding:0 18px}
- .logout-btn{display:none}
  .name-chip .nname{display:none}
 }
 @media (max-width:760px){
@@ -1081,7 +1078,7 @@ html.theme-anim body *::before,html.theme-anim body *::after{
 .btn,.task-btn,.login-pill,.back-link,.google-btn,.name-chip{
  transition:transform var(--t-press) var(--ease),background-color var(--t-hover) ease,
  color var(--t-hover) ease,border-color var(--t-hover) ease,box-shadow var(--t-hover) ease}
-.icon-btn,.search-btn,.logout-btn,.td-close,.auth-alt button{
+.icon-btn,.search-btn,.td-close,.auth-alt button{
  transition:transform var(--t-press) var(--ease),color var(--t-hover) ease,
  border-color var(--t-hover) ease,background-color var(--t-hover) ease}
 @media (hover:hover) and (pointer:fine){
