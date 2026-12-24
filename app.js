@@ -1,12 +1,12 @@
 "use strict";
 /* FlutterForward — Hero C redesign, migrated from the approved scratch build
-   to the live file structure. Build 1798093000.
+   to the live file structure. Build 1798094000.
    Data: LESSONS meta (40) + lesson 1 inline below; quizzes EN+Hinglish and
    ranks come from data-core.js (verified identical to scratch data, so that
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from data-teardowns.js/.css;
    data-core.js and Firebase also lazy-load off the first paint. Resources UI lives in this file. */
-var FF_V='1798093000';
+var FF_V='1798094000';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 /* Quiz meta inline so home/list/search render without data-core.js;
@@ -61,13 +61,24 @@ var RANKS=[["Hello Worlder",0],["Dart Explorer",3],["Widget Tinkerer",7],["Layou
  ["State Wrangler",18],["Data Wizard",24],["Backend Builder",27],["Animation Alchemist",31],
  ["App Craftsman",35],["Flutter Master",40]];
 var FREE_LESSONS=3, PASS_PERCENT=70;
+/* Hinglish UI/meta: titles, descriptions, cover and lesson/quiz chrome.
+   Technical terms stay English, as in the Hinglish lesson content. */
+var LESSON_HI=[["Setup aur Tumhari Pehli App", "Flutter install karo, pehla project banao aur apne phone par chalao — main(), runApp(), MaterialApp, Scaffold aur hot reload.", "Is lesson ke end tak tum apni pehli Flutter app apne phone par chala loge."], ["Dart ki Basics", "Flutter ke liye chahiye wali Dart: variables, functions, conditions, loops, lists, maps aur strings.", "Dart wo language hai jisme Flutter apps likhi jati hain. Is lesson ke baad tum simple Dart programs confidence se padh aur likh paoge."], ["Dart OOP + Null Safety", "Asli cheezon ko Dart objects ki tarah model karo — classes, constructors, inheritance — aur null-safe code likho jo crash se bachaye.", "Is lesson ke baad tum student, product ya user jaisi asli cheezon ko Dart objects bana paoge, aur samjhoge ki Dart apps pehle se kam crash kyon hoti hain."], ["Har Cheez Ek Widget Hai", "Asli soch ye hai: har screen widgets ka tree hai. StatelessWidget banao aur chhote widgets jod kar badi screens banao.", "Is lesson ke baad tum kisi bhi screen ko dekh kar bata paoge ki ye kin widgets se bani hai."], ["Layout: Row, Column aur Container", "Row, Column aur Container se UI sajao — axes, alignment, padding, overflow fix, Expanded aur Flexible.", "Is lesson ke baad tum screen par kuch bhi arrange kar paoge — side by side, upar-neeche, ya styled box ke andar."], ["Stack, Scroll aur Responsive UI", "Stack se widgets layer karo, SingleChildScrollView aur Slivers se scroll karo, aur layout phone-tablet dono par fit karo.", "Is lesson ke baad tumhari screens layer hongi, scroll hongi, aur phone-tablet dono par fit hongi — sirf ek size par nahi."], ["App Structure: Bars, Tabs aur Drawers", "Poora app shell banao: AppBar, Drawer, bottom navigation, tabs aur floating action button.", "Is lesson ke baad tum poora app shell bana paoge — top bar, side menu, bottom tabs aur floating button."], ["Navigation aur Routes", "Navigator se screens ke beech jao, data saath bhejo, named routes aur go_router use karo, deep links samjho.", "Is lesson ke baad tum screens ke beech ja paoge, data bhej paoge, aur samjhoge ki links tumhari app kaise kholte hain."], ["Apni App ko Theme Do", "Ek theme, ek jagah se badlo: ThemeData, colors, fonts, light-dark mode, assets aur icons.", "Is lesson ke baad tumhari app har jagah ek jaisi dikhegi — ek theme, ek jagah se change."], ["Design se Code: Figma Basics", "Figma file padho, spacing, color aur type nikalo, aur bina guess kiye design ko Flutter widgets me badlo.", "Is lesson ke baad tum design file padh kar use Flutter widgets me badal paoge — bina guess kiye."], ["Lists aur Grids", "ListView, ListView.builder, GridView, separators aur pull-to-refresh se kitna bhi data dikhao.", "Is lesson ke baad tum kitna bhi data dikha paoge — scrolling lists, grids aur refresh hone wale feeds."], ["Forms aur User Input", "Login-signup screens banao jo input validate karein, focus-keyboard sambhalein aur saaf errors dikhayein.", "Is lesson ke baad tum login-signup screens bana paoge jo input check karein aur saaf error dikhayein."], ["State aur Interactivity", "StatefulWidget aur setState se UI ko taps par react karwao — aur aam setState galtiyon se bacho.", "Is lesson ke baad tumhari app sirf dikhegi nahi — tap par badlegi bhi."], ["Bade Scale par State Sambhalna", "State upar utha kar widgets me share karo, dekho prop drilling kahan toot-ti hai, decision diagram se sahi tareeka chuno.", "Jab ek value poori app ko chahiye ho, to setState akela kaafi nahi rehta."], ["Provider ki Zaroori Baatein", "Shared state ka seedha tareeka: ChangeNotifier, Provider, Consumer, MultiProvider aur notifyListeners flow.", "Shared state ka sabse seedha tareeka — Flutter team ka recommended starting point."], ["Riverpod", "Provider ka modern successor: zyada safe, zyada testable providers jo context par depend nahi karte, async providers ke saath.", "Provider ka modern uttaradhikari — zyada safe, zyada testable, context se azaad."], ["BLoC / Cubit", "Events aur states se business logic ko UI se alag karo — pehle Cubit, phir poora Bloc, badi apps aur teams ke liye.", "Business logic ko UI se alag karne ka sabse sakht, sabse testable tareeka."], ["GetX", "State, navigation aur dependency injection ek package me — aur imaandaar nazar ki GetX kab fayda deta hai, kab nahi.", "Teen tools, ek package — aur ek imaandaar nazar uski keemat par."], ["Dart me Async", "App freeze kiye bina slow kaam ka wait karo: Futures, async/await, error handling aur async flow.", "Kuch kaam time leta hai — network call, file read, database query. Ye lesson dikhata hai ki Dart app freeze kiye bina wait kaise karta hai."], ["JSON Data ke Saath Kaam", "Raw JSON text ko fromJson/toJson se typed Dart models me badlo aur FutureBuilder se safely dikhao.", "APIs JSON me baat karti hain. Ye lesson us raw text ko typed Dart objects me badalta hai jinhe tumhari UI safely use kar sakti hai."], ["APIs se Data Lana", "http se internet se asli data lao-bhejo: GET, POST, loading-error states, Dio interceptors aur safe API keys.", "Yahan tumhari app internet se baat karti hai: asli data andar, asli data bahar, imaandaar loading aur error states ke saath."], ["Streams aur Real-time Data", "Badalte rehne wale data ko suno: Streams, StreamBuilder, broadcast streams aur real-time UI.", "Future ek jawab deta hai. Stream jawab deta rehta hai. Live data — chats, prices, locations — screen tak aise hi pahunchta hai."], ["Data Phone me Save Karna", "SharedPreferences se chhota data restart ke baad bhi bachao — settings screens, save/read flow aur fallbacks.", "App band karo, dobara kholo — settings wahi milni chahiye. Ye lesson chhote data ko restart ke baad bhi bachata hai."], ["Local Database", "Jab key-value storage kaafi na ho: sqflite tables aur CRUD, Hive alternative, aur offline-first soch.", "Settings key-value me fit hoti hain. Asli user data — notes, todos, orders — ko database chahiye. Ye lesson wahi deta hai."], ["Firebase Jodna", "Apne server ke bina asli login aur asli cloud database: Firebase setup, Auth, Firestore CRUD aur security rules.", "Is lesson ke baad tum apni app ko asli login aur asli cloud database de paoge — apna server banaye bina."], ["Firebase Storage aur Push Notifications", "Storage rules ke saath photos cloud me rakho, aur FCM push notifications aur tokens se users tak pahuncho.", "Is lesson ke baad tumhari app photos cloud me rakh payegi aur notifications se users ko bula payegi — app band ho tab bhi."], ["Backend Choices: Supabase aur REST", "Apni app ke liye sahi backend chuno: Firebase vs Supabase vs apna REST server, decision diagram ke saath.", "Is lesson ke baad tum apni app ke liye sahi backend chun paoge — Firebase, Supabase ya apna server — aur wajah bhi bata paoge, guess nahi karna padega."], ["Animations", "UI ko bina overdo kiye zinda feel karwao: implicit animations, AnimatedContainer aur Hero transitions.", "Achhi animation show-off nahi karti — chupchaap user ko batati hai ki abhi kya badla."], ["Explicit Animations", "Motion par poora control: AnimationController, Tweens, Curves, staggered animations — aur dispose kyon zaroori hai.", "Jab poora control chahiye — repeat, reverse, chain ya choreograph — to animation tum khud chalate ho."], ["Custom UI: Painters aur Clippers", "UI ka aakhri 5% khud draw ya cut karo CustomPainter aur ClipPath se — aur jano kab nahi karna chahiye.", "Built-in widgets 95% screens sambhal lete hain. Aakhri 5% ke liye — wave, curve, shape — tum khud draw ya cut karte ho."], ["Performance", "Pehle measure karo, phir fix: DevTools profiling, rebuild ki wajah, const, list performance, isolates aur 60fps checklist.", "Fast apps guess karke nahi banti. Pehle measure karo, phir exactly wahi fix karo jo slow hai."], ["Testing", "Aise vaade likho jinhe computer hamesha check kare: unit tests, widget tests, integration tests aur testable code.", "Test ek vaada hai jo tum ek baar likhte ho: ye chalta rehna chahiye — aur computer use hamesha check karta hai."], ["Device Features", "Flutter UI ko phone hardware se jodo: camera, location, permissions, platform channels aur pub.dev se packages chunna.", "Flutter UI draw karta hai. Phone camera, GPS aur sensors deta hai — packages dono ko jodte hain."], ["Production ki Zaroori Baatein", "Ship karna sirf build nahi hai: security basics, analytics, accessibility, kai languages, icon aur splash.", "Ship karna sirf build nahi hai. Security, measurement, sabke liye access, aur polished pehli impression bhi hai."], ["Mobile se Aage: Web aur Desktop", "Ek codebase, zyada screens: web-desktop builds, responsive se adaptive, aur platform ke farak.", "Ek codebase, zyada screens — lekin phone layout ko chauda kheench dena desktop app nahi hota."], ["App Architecture", "Aisi apps structure karo jo growth me bhi tikti hain: Clean Architecture layers, MVVM, Repository pattern, GetIt aur folder structure.", "Chhoti apps achhe code par chalti hain. Badi apps sirf achhi architecture par tikti hain — ye lesson wahi structure dikhata hai."], ["Ship Karo", "Laptop se stores tak: pro ki tarah debug, release builds, APK vs AAB, store listings aur versioning.", "Jo app koi install hi na kar sake wo app nahi hai — ye lesson tumhare code ko laptop se stores tak le jata hai."], ["Release Engineering", "Boring hisse automate karo: flavors, signing, Fastlane, GitHub Actions ya Codemagic se CI/CD, aur release checklist.", "Ek manual release kaam hai. Dus manual releases galtiyon ka source hain — isliye boring hisse automate karo."], ["Monetization", "Users ko pareshan kiye bina kamao: ads, in-app purchases, subscriptions, pricing aur store policy ke jaal.", "Achhi apps users ko pareshan kiye bina paisa kamati hain — ye lesson imaandaar tareeke batata hai."], ["Job-Ready: Portfolio aur Interviews", "Jo banaya use naukri dilane wale saboot me badlo: portfolio polish, GitHub, resume aur interview prep.", "Tumne course khatam kar liya. Ab jo banaya hai use us saboot me badlo jo tumhe naukri dilaye."]];
+var PHASE_HI=["Dart ki neev aur setup","Core UI banana","State sambhalna","Data aur networking","Backend aur cloud services","Advanced UI aur production ki baatein","Launch aur career ki taiyaari"];
+function isHi(){return typeof state!=="undefined"&&state.lang==="hi"}
+function T(en,hi){return isHi()?hi:en}
+function lessonTitle(l){return l?(isHi()&&LESSON_HI[l.num-1]?LESSON_HI[l.num-1][0]:l.title):""}
+function lessonDesc(l){return l?(isHi()&&LESSON_HI[l.num-1]?LESSON_HI[l.num-1][1]:l.description):""}
+function phaseName(p){var i=PHASES.indexOf(p);return isHi()&&PHASE_HI[i]?PHASE_HI[i]:p.name}
+function statusLabel(x){if(!isHi())return x;return {"Done":"Ho gaya","Current":"Abhi wala","Locked":"Locked","Unlocked":"Khula hai","Up next":"Agla hai","Later":"Baad me","Passed":"Pass ho gaya"}[x]||x}
+
 /* B2: per-lesson estimate from real content length (html_en words at
    ~90 wpm read-and-try pace, rounded) + real part (<h2>) count. */
 var LESSON_MINS=[10,13,14,7,9,8,9,10,9,8,9,10,8,6,7,8,8,8,7,9,10,8,8,10,15,15,11,7,7,6,9,8,8,9,8,11,11,11,10,10];
 var LESSON_PARTS=[6,6,6,6,6,6,6,6,6,5,6,6,5,5,5,5,5,4,4,5,6,5,4,5,6,5,4,4,5,4,6,5,5,5,5,6,6,5,5,5];
 function lessonMins(n){return LESSON_MINS[n-1]||8}
 function lessonParts(n){return LESSON_PARTS[n-1]||5}
-function lessonTimeLabel(n){return "~"+lessonMins(n)+" min \u00b7 "+lessonParts(n)+" parts"}
+function lessonTimeLabel(n){return "~"+lessonMins(n)+" min \u00b7 "+lessonParts(n)+(isHi()?" hisse":" parts")}
 var TD_CATEGORIES={"WhatsApp":"Chat","Instagram":"Social","Swiggy-style":"Food","Settings":"Utility",
  "Login":"Utility","YouTube":"Media","Spotify":"Media","Amazon":"Shopping","Gmail":"Utility",
  "Netflix":"Media","Calculator":"Utility","Notes":"Utility","Tasks":"Utility"};
@@ -596,13 +607,11 @@ function searchScope(){
   if(r.name==="resources")return "resources";
   return "all";
 }
-var SEARCH_PLACEHOLDERS={lessons:"Search lessons",quizzes:"Search quizzes",
- teardowns:"Search app teardowns",resources:"Search resources",
- all:"Search lessons, quizzes, teardowns, resources"};
+function searchPlaceholder(scope){if(isHi())return {lessons:"Lessons dhundho",quizzes:"Quizzes dhundho",teardowns:"App teardowns dhundho",resources:"Resources dhundho",all:"Lessons, quizzes, teardowns, resources dhundho"}[scope];return {lessons:"Search lessons",quizzes:"Search quizzes",teardowns:"Search app teardowns",resources:"Search resources",all:"Search lessons, quizzes, teardowns, resources"}[scope]}
 function openSearch(){var o=$("#search-overlay");clearTimeout(_searchTimer);
   o.classList.remove("closing");o.classList.add("show","fresh");
   var i=$("#search-input");i.value="";
-  i.placeholder=SEARCH_PLACEHOLDERS[searchScope()];
+  i.placeholder=searchPlaceholder(searchScope());
   i.setAttribute("aria-label",i.placeholder);
   renderSearch("");
   setTimeout(function(){o.classList.remove("fresh")},500);
@@ -641,12 +650,12 @@ function renderSearch(q){
   q=q.trim().toLowerCase();var scope=searchScope(),items=[];
   function match(text){return !q||text.toLowerCase().indexOf(q)>=0}
   if(scope==="all"||scope==="lessons")
-    LESSONS.forEach(function(l){if(match(l.title+" "+l.description+" lesson "+l.num))
-      items.push({t:"Lesson "+l.num+": "+l.title,type:"Lesson",href:"#/lesson/"+l.num})});
+    LESSONS.forEach(function(l){if(match(l.title+" "+l.description+" "+lessonTitle(l)+" "+lessonDesc(l)+" lesson "+l.num))
+      items.push({t:"Lesson "+l.num+": "+lessonTitle(l),type:"Lesson",href:"#/lesson/"+l.num})});
   if(scope==="all"||scope==="quizzes")
     QUIZZES.forEach(function(qz,i){var l=LESSONS[i]||{};
       if(match(qz.title+" "+(l.title||"")+" "+(l.description||"")+" quiz "+(i+1)))
-      items.push({t:qz.title.replace(/^Quiz:\s*/,"Quiz "+(i+1)+": "),type:"Quiz",href:"#/quiz/"+(i+1)})});
+      items.push({t:"Quiz "+(i+1)+": "+lessonTitle(l),type:"Quiz",href:"#/quiz/"+(i+1)})});
   if(scope==="all"||scope==="teardowns")
     Object.keys(TEARDOWN_APPS).forEach(function(app){
       var screens=TEARDOWN_APPS[app].map(function(x){return x[1]}).join(" ");
@@ -660,7 +669,7 @@ function renderSearch(q){
     var attr=it.resource?'data-resource-open="'+esc(it.resource)+'"':'data-href="'+it.href+'"';
     return '<button style="--i:'+Math.min(i,8)+'" '+attr+'><span class="sr-title">'+esc(it.t)+
       '</span><span class="sr-type">'+it.type+"</span></button>"}).join("")
-    :'<div class="search-empty"><p class="empty" style="padding:18px 12px">No matches.</p></div>');
+    :'<div class="search-empty"><p class="empty" style="padding:18px 12px">' +T("No matches.","Kuch nahi mila.")+'</p></div>');
   Array.prototype.forEach.call($("#search-results").querySelectorAll("button[data-href],button[data-resource-open]"),function(b,i){
     b.onclick=function(){closeSearch();
       if(b.getAttribute("data-resource-open"))openResource(b.getAttribute("data-resource-open"));
@@ -674,7 +683,7 @@ function rankPathHtml(){
   var rows=RANKS.map(function(r,i){
     var cls=i<ri?"done":i===ri?"current":"";
     var right=i===ri?'<span class="here">You are here</span>'
-      :'<span class="rneed">'+(r[1]===0?"Starting rank":r[1]+" lessons with quizzes")+"</span>";
+      :'<span class="rneed">'+(r[1]===0?T("Starting rank","Shuruaati rank"):r[1]+T(" lessons with quizzes"," lessons, quiz ke saath"))+"</span>";
     return '<div class="rank-step '+cls+'"><span class="node" aria-hidden="true"></span>'+
       '<span class="rname">'+r[0]+"</span>"+right+"</div>"}).join("");
   var pct=RANKS.length>1?(ri/(RANKS.length-1))*100:0;
@@ -683,16 +692,16 @@ function rankPathHtml(){
 }
 function statusPill(l,curNum){
   if(isDone(l))return '<span class="pill pill-current">Done</span>';
-  if(l.num===curNum)return '<span class="pill pill-current">Current</span>';
-  if(isLocked(l.num))return '<span class="pill pill-locked">'+LOCK_SVG+"Locked</span>";
-  return '<span class="pill pill-free">Unlocked</span>';
+  if(l.num===curNum)return '<span class="pill pill-current">'+statusLabel("Current")+'</span>';
+  if(isLocked(l.num))return '<span class="pill pill-locked">'+LOCK_SVG+statusLabel("Locked")+"</span>";
+  return '<span class="pill pill-free">'+statusLabel("Unlocked")+'</span>';
 }
 function viewHome(){
   var cur=currentLesson(),done=lessonsDoneCount(),pct=Math.round(done/LESSONS.length*100);
   var ri=rankIndex(),curNum=cur?cur.num:-1;
   var daily={num:dailyQuizNum()},name=userName();
   function shortDesc(l){
-    var d=l.description.split(" \u2014 ")[0];
+    var d=lessonDesc(l).split(" \u2014 ")[0];
     if(!/[.!?]$/.test(d))d+=".";
     return d;
   }
@@ -707,47 +716,46 @@ function viewHome(){
   /* green banner — the hero */
   var banner;
   if(cur&&done===0&&!state.user){
-    banner='<section class="c-banner"><span class="pill">All 40 lessons unlocked</span>'+
-     "<h1>Learn Flutter from zero.</h1>"+
-     "<p>Forty small lessons in simple English and Hinglish \u2014 from installing Flutter to shipping your own app, with a quiz after every lesson.</p>"+
-     '<a class="btn" href="#/lesson/1">Start lesson 1</a>'+
+    banner='<section class="c-banner"><span class="pill">'+T("All 40 lessons unlocked","Saare 40 lessons khule hain")+'</span>'+
+     "<h1>"+T("Learn Flutter from zero.","Flutter zero se seekho.")+"</h1>"+
+     "<p>"+T("Forty small lessons in simple English and Hinglish \u2014 from installing Flutter to shipping your own app, with a quiz after every lesson.","Chhote-chhote 40 lessons, simple English aur Hinglish me \u2014 Flutter install karne se apni app ship karne tak, har lesson ke baad quiz ke saath.")+"</p>"+
+     '<a class="btn" href="#/lesson/1">'+T("Start lesson 1","Lesson 1 shuru karo")+'</a>'+
      '<span class="c-ghost" aria-hidden="true">01</span></section>';
   }else if(cur){
-    banner='<section class="c-banner"><span class="pill">Phase '+(PHASES.indexOf(phaseOf(cur.num))+1)+
-     " \u00b7 "+esc(phaseOf(cur.num).name)+"</span>"+
-     "<h1>Welcome back"+(name?", "+esc(name.split(" ")[0]):"")+".</h1>"+
-     "<p>You are on lesson "+cur.num+" of "+LESSONS.length+": "+esc(cur.title)+". Pick up where you left off.</p>"+
-     '<a class="btn" href="#/lesson/'+cur.num+'">Continue lesson '+cur.num+"</a>"+
+    banner='<section class="c-banner"><span class="pill">'+T("Phase ","Hissa ")+(PHASES.indexOf(phaseOf(cur.num))+1)+
+     " \u00b7 "+esc(phaseName(phaseOf(cur.num)))+"</span>"+
+     "<h1>"+T("Welcome back","Wapas swagat hai")+(name?", "+esc(name.split(" ")[0]):"")+".</h1>"+
+     "<p>"+(isHi()?("Tum lesson "+cur.num+" par ho, kul "+LESSONS.length+" me se: "+esc(lessonTitle(cur))+". Jahan chhoda tha, wahi se shuru karo."):("You are on lesson "+cur.num+" of "+LESSONS.length+": "+esc(cur.title)+". Pick up where you left off."))+"</p>"+
+     '<a class="btn" href="#/lesson/'+cur.num+'">'+T("Continue lesson ","Lesson jaari rakho ")+cur.num+'</a>'+
      '<span class="c-ghost" aria-hidden="true">'+(cur.num<10?"0":"")+cur.num+"</span></section>";
   }else{
-    banner='<section class="c-banner"><span class="pill">Course complete</span>'+
-     "<h1>All 40 lessons done.</h1>"+
-     "<p>Review any lesson or retake a quiz to keep it fresh.</p>"+
-     '<a class="btn" href="#/lessons">Review lessons</a>'+
+    banner='<section class="c-banner"><span class="pill">'+T("Course complete","Course poora")+'</span>'+
+     "<h1>"+T("All 40 lessons done.","Saare 40 lessons ho gaye.")+"</h1>"+
+     "<p>"+T("Review any lesson or retake a quiz to keep it fresh.","Koi lesson dobara dekho ya quiz phir do, taaki sab taza rahe.")+"</p>"+
+     '<a class="btn" href="#/lessons">'+T("Review lessons","Lessons dobara dekho")+'</a>'+
      '<span class="c-ghost" aria-hidden="true">40</span></section>';
   }
   /* black up-next panel */
   var black;
   if(cur){
-    var meta=done+" of "+LESSONS.length+" lessons \u00b7 Phase "+
-      (PHASES.indexOf(phaseOf(cur.num))+1)+" of "+PHASES.length+
-      (!state.user?" \u00b7 Unlocked":" \u00b7 "+RANKS[ri][0]);
-    black='<section class="c-black" aria-label="Up next"><span class="pill">Up next</span>'+
-     "<h2>Lesson "+cur.num+": "+esc(cur.title)+"</h2><p>"+esc(shortDesc(cur))+"</p>"+
+    var meta=done+T(" of "," / ")+LESSONS.length+" lessons \u00b7 "+T("Phase ","Hissa ")+
+      (PHASES.indexOf(phaseOf(cur.num))+1)+T(" of "," / ")+PHASES.length+
+      (!state.user?" \u00b7 "+statusLabel("Unlocked"):" \u00b7 "+RANKS[ri][0]);
+    black='<section class="c-black" aria-label="Up next"><span class="pill">'+statusLabel("Up next")+'</span>'+
+     "<h2>Lesson "+cur.num+": "+esc(lessonTitle(cur))+"</h2><p>"+esc(shortDesc(cur))+"</p>"+
      '<div class="c-progress"><span class="c-track" role="progressbar" aria-valuenow="'+pct+
      '" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress">'+
      '<span class="c-fill" style="width:'+pct+'%"></span></span>'+
      '<div class="c-meta">'+meta+"</div></div>"+
-     '<a class="btn" href="#/lesson/'+cur.num+'">Continue</a></section>';
+     '<a class="btn" href="#/lesson/'+cur.num+'">'+T("Continue","Jaari rakho")+'</a></section>';
   }else{
-    black='<section class="c-black" aria-label="Up next"><span class="pill">Up next</span>'+
-     "<h2>Daily quiz</h2><p>5 questions from lesson "+daily.num+": "+
-     esc(lessonByNum(daily.num).title)+".</p>"+
+    black='<section class="c-black" aria-label="Up next"><span class="pill">'+statusLabel("Up next")+'</span>'+
+     "<h2>"+T("Daily quiz","Roz ka quiz")+"</h2><p>"+(isHi()?("Lesson "+daily.num+" se 5 sawal: "+esc(lessonTitle(lessonByNum(daily.num)))+"."):("5 questions from lesson "+daily.num+": "+esc(lessonByNum(daily.num).title)+"."))+"</p>"+
      '<div class="c-progress"><span class="c-track" role="progressbar" aria-valuenow="100"'+
      ' aria-valuemin="0" aria-valuemax="100" aria-label="Course progress">'+
      '<span class="c-fill" style="width:100%"></span></span>'+
-     '<div class="c-meta">'+done+" of "+LESSONS.length+" lessons \u00b7 "+RANKS[ri][0]+"</div></div>"+
-     '<a class="btn" href="#/quiz/daily">Start daily quiz</a></section>';
+     '<div class="c-meta">'+done+T(" of "," / ")+LESSONS.length+" lessons \u00b7 "+RANKS[ri][0]+"</div></div>"+
+     '<a class="btn" href="#/quiz/daily">'+T("Start daily quiz","Roz ka quiz shuru karo")+'</a></section>';
   }
   /* three clean lesson cards */
   var cardStart=cur?Math.min(cur.num,LESSONS.length-2):LESSONS.length-2;
@@ -755,19 +763,19 @@ function viewHome(){
     var ph=phaseOf(l.num),phIdx=PHASES.indexOf(ph),st=statusOf(l);
     return '<a class="c-card" href="#/lesson/'+l.num+'">'+
      '<span class="pill'+(st[1]?" neutral":"")+'">'+
-     (st[0]==="Locked"?LOCK_SVG+"Locked":st[0])+"</span>"+
-     "<h3>"+esc(l.title)+"</h3>"+
+     (st[0]==="Locked"?LOCK_SVG+statusLabel("Locked"):statusLabel(st[0]))+"</span>"+
+     "<h3>"+esc(lessonTitle(l))+"</h3>"+
      '<div class="c-num">Lesson '+l.num+"</div>"+
      "<p>"+esc(shortDesc(l))+"</p>"+
      '<span class="c-foot"><span class="c-dot" aria-hidden="true">'+(phIdx+1)+"</span>"+
-     "Phase "+(phIdx+1)+" \u00b7 "+lessonTimeLabel(l.num)+"</span></a>"}).join("");
+     T("Phase ","Hissa ")+(phIdx+1)+" \u00b7 "+lessonTimeLabel(l.num)+"</span></a>"}).join("");
   /* rank path strip — current rank, next ranks, final rank */
   var start=Math.min(ri,RANKS.length-4);
   var idxs=[start,start+1,start+2,start+3];
   if(idxs.indexOf(RANKS.length-1)<0)idxs.push(RANKS.length-1);
   var path=idxs.map(function(i,k){
     var cls=i<ri?"done":i===ri?"cur":"";
-    var small=i===ri?"You are here":RANKS[i][1]+" lessons";
+    var small=i===ri?T("You are here","Tum yahan ho"):RANKS[i][1]+" lessons";
     return (k?'<span class="c-link" aria-hidden="true"></span>':"")+
      '<span class="c-node '+cls+'"><i aria-hidden="true"></i>'+RANKS[i][0]+
      " <small>"+small+"</small></span>"}).join("");
@@ -782,53 +790,53 @@ function viewHome(){
   }
   var tasks="";
   if(cur){
-    tasks+=task(ICON_CHECK,"Take quiz "+cur.num,"10 questions on "+esc(cur.title),
-      "#/quiz/"+cur.num,"Start",true);
+    tasks+=task(ICON_CHECK,T("Take quiz ","Quiz do ")+cur.num,(isHi()?esc(lessonTitle(cur))+" par 10 sawal":"10 questions on "+esc(cur.title)),
+      "#/quiz/"+cur.num,T("Start","Shuru karo"),true);
   }
-  tasks+=task(ICON_BOLT,"Daily quiz","5 questions from lesson "+daily.num,"#/quiz/daily","Start",!cur);
-  tasks+=task(ICON_PHONE,"Open a teardown","See how WhatsApp is built, widget by widget",
-    "#/teardown/WhatsApp","Open",false);
+  tasks+=task(ICON_BOLT,T("Daily quiz","Roz ka quiz"),(isHi()?"Lesson "+daily.num+" se 5 sawal":"5 questions from lesson "+daily.num),"#/quiz/daily",T("Start","Shuru karo"),!cur);
+  tasks+=task(ICON_PHONE,T("Open a teardown","Ek teardown kholo"),T("See how WhatsApp is built, widget by widget","Dekho WhatsApp kaise bana hai, widget by widget"),
+    "#/teardown/WhatsApp",T("Open","Kholo"),false);
   var stats='<div class="stats" aria-label="Your numbers">'+
-   '<div class="stat"><b>'+done+'<small> / '+LESSONS.length+"</small></b><span>Lessons done</span></div>"+
-   '<div class="stat"><b>'+quizzesPassedCount()+'<small> / '+QUIZZES.length+"</small></b><span>Quizzes passed</span></div>"+
-   '<div class="stat"><b>'+Object.keys(TEARDOWN_APPS).length+"</b><span>App teardowns</span></div>"+
-   '<div class="stat"><b class="rank-name">'+RANKS[ri][0]+"</b><span>Your rank</span></div></div>";
+   '<div class="stat"><b>'+done+'<small> / '+LESSONS.length+"</small></b><span>"+T("Lessons done","Lessons ho gaye")+"</span></div>"+
+   '<div class="stat"><b>'+quizzesPassedCount()+'<small> / '+QUIZZES.length+"</small></b><span>"+T("Quizzes passed","Quizzes pass")+"</span></div>"+
+   '<div class="stat"><b>'+Object.keys(TEARDOWN_APPS).length+"</b><span>"+T("App teardowns","App teardowns")+"</span></div>"+
+   '<div class="stat"><b class="rank-name">'+RANKS[ri][0]+"</b><span>"+T("Your rank","Tumhari rank")+"</span></div></div>";
   var statsUp="";
   if(state.user){
     statsUp='<section class="c-stats-up" aria-label="Your numbers">'+
-     '<div class="c-stat-up"><b>'+done+'<small> / '+LESSONS.length+'</small></b><span>Lessons done</span></div>'+
-     '<div class="c-stat-up"><b>'+quizzesPassedCount()+'<small> / '+QUIZZES.length+'</small></b><span>Quizzes passed</span></div>'+
-     '<div class="c-stat-up"><b>'+Object.keys(TEARDOWN_APPS).length+'</b><span>App teardowns</span></div>'+
-     '<div class="c-stat-up"><b class="rank-name">'+RANKS[ri][0]+'</b><span>Your rank</span></div></section>';
+     '<div class="c-stat-up"><b>'+done+'<small> / '+LESSONS.length+'</small></b><span>'+T("Lessons done","Lessons ho gaye")+'</span></div>'+
+     '<div class="c-stat-up"><b>'+quizzesPassedCount()+'<small> / '+QUIZZES.length+'</small></b><span>'+T("Quizzes passed","Quizzes pass")+'</span></div>'+
+     '<div class="c-stat-up"><b>'+Object.keys(TEARDOWN_APPS).length+'</b><span>'+T("App teardowns","App teardowns")+'</span></div>'+
+     '<div class="c-stat-up"><b class="rank-name">'+RANKS[ri][0]+'</b><span>'+T("Your rank","Tumhari rank")+'</span></div></section>';
   }
   return '<div class="c-top'+(state.user?" c-top-compact":"")+'">'+banner+black+"</div>"+statsUp+
-   '<div class="c-sechead"><h2>Your lessons</h2><a href="#/lessons">See all</a></div>'+
+   '<div class="c-sechead"><h2>'+T("Your lessons","Tumhare lessons")+'</h2><a href="#/lessons">'+T("See all","Sab dekho")+'</a></div>'+
    '<div class="c-cards">'+cards+"</div>"+
    '<section class="c-path" aria-label="Your rank path">'+path+"</section>"+
    '<div class="c-dash'+(state.user?" c-dash-solo":"")+'">'+
-   '<section class="panel" aria-label="Tasks"><div class="panel-head"><h2>Tasks</h2>'+
-   '<a class="see-all" href="#/quizzes">All quizzes</a></div>'+tasks+"</section>"+
-   (state.user?"":'<section class="panel" aria-label="Your numbers"><div class="panel-head"><h2>Your numbers</h2></div>'+
+   '<section class="panel" aria-label="Tasks"><div class="panel-head"><h2>'+T("Tasks","Aaj ke kaam")+'</h2>'+
+   '<a class="see-all" href="#/quizzes">'+T("All quizzes","Saare quizzes")+'</a></div>'+tasks+"</section>"+
+   (state.user?"":'<section class="panel" aria-label="Your numbers"><div class="panel-head"><h2>'+T("Your numbers","Tumhare numbers")+'</h2></div>'+
    stats+"</section>")+"</div>"+
-   (state.user?"":'<p class="note c-note">All lessons are unlocked. '+
-     '<a href="#/profile" style="text-decoration:underline;text-underline-offset:3px">Log in</a>'+
-     " to save your progress on your account.</p>");
+   (state.user?"":'<p class="note c-note">'+T("All lessons are unlocked. ","Saare lessons khule hain. ")+
+     '<a href="#/profile" style="text-decoration:underline;text-underline-offset:3px">'+T("Log in","Log in karo")+'</a>'+
+     T(" to save your progress on your account."," taaki progress tumhare account me save rahe.")+"</p>");
 }
 
 /* ---------- lessons list ---------- */
 function lessonRow(l,curNum,phaseIdx){
   var done=isDone(l),locked=isLocked(l.num),cur=l.num===curNum;
-  var pill=done?'<span class="pill pill-current">Done ✓</span>'
-    :cur?'<span class="pill pill-current">Current</span>'
-    :locked?'<span class="pill pill-locked">'+LOCK_SVG+"Locked</span>"
-    :'<span class="pill pill-free">Unlocked</span>';
+  var pill=done?'<span class="pill pill-current">'+statusLabel("Done")+' ✓</span>'
+    :cur?'<span class="pill pill-current">'+statusLabel("Current")+'</span>'
+    :locked?'<span class="pill pill-locked">'+LOCK_SVG+statusLabel("Locked")+"</span>"
+    :'<span class="pill pill-free">'+statusLabel("Unlocked")+'</span>';
   return '<a class="mini-card'+(cur?" current-card":locked?" locked-card":"")+
    '" href="#/lesson/'+l.num+'">'+
    '<span class="mini-top">'+pill+'<span class="mini-num">'+
    (l.num<10?"0":"")+l.num+"</span></span>"+
-   "<h3>"+esc(l.title)+"</h3><p>"+esc(l.description)+"</p>"+
+   "<h3>"+esc(lessonTitle(l))+"</h3><p>"+esc(lessonDesc(l))+"</p>"+
    '<span class="mini-foot"><span>'+lessonTimeLabel(l.num)+
-   ' \u00b7 Quiz after</span><span class="mini-arrow" aria-hidden="true">→</span></span></a>';
+   ' \u00b7 '+T("Quiz after","Baad me quiz")+'</span><span class="mini-arrow" aria-hidden="true">→</span></span></a>';
 }
 function viewLessons(){
   var cur=currentLesson(),curNum=cur?cur.num:-1,done=lessonsDoneCount();
@@ -837,14 +845,14 @@ function viewLessons(){
     var rows=LESSONS.filter(function(l){return l.num>=p.from&&l.num<=p.to});
     var pd=rows.filter(isDone).length;
     return '<section class="phase"><div class="phase-head">'+
-     '<span class="phase-dot" aria-hidden="true">'+(i+1)+"</span><h2>"+esc(p.name)+"</h2>"+
-     '<span class="phase-meta">Lessons '+p.from+" to "+p.to+" · "+pd+" of "+rows.length+" done</span></div>"+
+     '<span class="phase-dot" aria-hidden="true">'+(i+1)+"</span><h2>"+esc(phaseName(p))+"</h2>"+
+     '<span class="phase-meta">Lessons '+p.from+T(" to "," se ")+p.to+" · "+pd+T(" of "," / ")+rows.length+T(" done"," ho gaye")+"</span></div>"+
      '<div class="card-grid">'+rows.map(function(l){return lessonRow(l,curNum,i)}).join("")+"</div></section>";
   }).join("");
-  return '<div class="p-wrap"><div class="p-headrow"><h1>Lessons</h1>'+
-   '<span class="pill">40 lessons · 7 phases</span>'+
+  return '<div class="p-wrap"><div class="p-headrow"><h1>'+T("Lessons","Saare lessons")+'</h1>'+
+   '<span class="pill">40 lessons · 7 '+T("phases","hisse")+'</span>'+
    '<div class="p-head-actions p-head-actions-wide">'+
-   '<span class="progress-pill"><span><b>'+done+"</b> / "+LESSONS.length+' done</span>'+
+   '<span class="progress-pill"><span><b>'+done+"</b> / "+LESSONS.length+T(" done"," ho gaye")+'</span>'+
    '<span class="progress-track" role="progressbar" aria-valuenow="'+pct+
    '" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress">'+
    '<span class="progress-fill" style="width:'+pct+'%"></span></span></span>'+
@@ -862,8 +870,11 @@ var _bookMeasurer=null,_bookResizeTimer=null;
 
 function lessonContentHtml(num,l){
   var d=lessonData(num);
-  if(d)return state.lang==="hi"?d.html_hi:d.html_en;
-  return '<p class="promise">'+esc(l.description)+"</p>";
+  if(d){if(state.lang!=="hi")return d.html_en;
+    var _h=d.html_hi.replace(/<p class="promise">[\s\S]*?<\/p>/,
+      '<p class="promise">'+esc(LESSON_HI[num-1]?LESSON_HI[num-1][2]:"")+"</p>");
+    return _h.replace(/Common mistake:/g,"Aam galti:")}
+  return '<p class="promise">'+esc(lessonDesc(l))+"</p>";
 }
 function bookParseBlocks(body){
   var tmp=document.createElement("div");tmp.innerHTML=body;
@@ -917,9 +928,9 @@ function bookEndMatter(){
   var prev=lessonByNum(_book.num-1),next=lessonByNum(_book.num+1);
   var pager='<div class="book-pager">'+
     (prev?'<a href="#/lesson/'+prev.num+'"><span class="pn-label">← Previous · Lesson '+
-      prev.num+'</span><span class="pn-title">'+esc(prev.title)+"</span></a>":"<span></span>")+
+      prev.num+'</span><span class="pn-title">'+esc(lessonTitle(prev))+"</span></a>":"<span></span>")+
     (next?'<a class="pn-next" href="#/lesson/'+next.num+'"><span class="pn-label">Next · Lesson '+
-      next.num+' →</span><span class="pn-title">'+esc(next.title)+"</span></a>":"<span></span>")+"</div>";
+      next.num+' →</span><span class="pn-title">'+esc(lessonTitle(next))+"</span></a>":"<span></span>")+"</div>";
   return lessonActions(l)+pager;
 }
 function bookCoverTitleParts(title){
@@ -936,12 +947,12 @@ function bookCoverHTML(){
   var l=lessonByNum(_book.num);if(!l)return"";
   var phase=phaseOf(_book.num),phaseIdx=PHASES.indexOf(phase),cur=currentLesson();
   var ghost=(_book.num<10?"0":"")+_book.num;
-  var parts=bookCoverTitleParts(l.title);
+  var parts=bookCoverTitleParts(lessonTitle(l));
   var titleHtml=parts[0]&&parts[1]?esc(parts[0])+" <em>"+esc(parts[1])+"</em>"
-    :"<em>"+esc(parts[1]||l.title)+"</em>";
-  var status=isDone(l)?'<span class="pill pill-current">Done ✓</span>'
-    :(cur&&cur.num===_book.num?'<span class="pill pill-current">Current</span>'
-    :'<span class="pill">Unlocked</span>');
+    :"<em>"+esc(parts[1]||lessonTitle(l))+"</em>";
+  var status=isDone(l)?'<span class="pill pill-current">'+statusLabel("Done")+' ✓</span>'
+    :(cur&&cur.num===_book.num?'<span class="pill pill-current">'+statusLabel("Current")+'</span>'
+    :'<span class="pill">'+statusLabel("Unlocked")+'</span>');
   var foot=state.lang==="hi"?"Page palto aur shuru karo \u2192":"Turn the page to begin \u2192";
   var hint=state.lang==="hi"?"Page palatne ke liye right side tap karo"
     :"Tap the right side of the page to flip";
@@ -951,12 +962,12 @@ function bookCoverHTML(){
   var learn='<div class="book-cover-learn"><h2>'+
    (state.lang==="hi"?"Is lesson me seekhoge":"What you will learn")+"</h2><ul>"+
    learnItems.map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+"</ul>"+
-   '<p class="learn-meta">~'+lessonMins(_book.num)+" min \u00b7 "+_book.pages.length+" pages</p></div>";
+   '<p class="learn-meta">~'+lessonMins(_book.num)+" min \u00b7 "+_book.pages.length+T(" pages"," page")+"</p></div>";
   return '<div class="book-cover"><div class="book-cover-ghost" aria-hidden="true">'+ghost+"</div>"+
-   '<div class="lesson-pills"><span class="pill">Lesson '+ghost+" of 40</span>"+
-   '<span class="pill">Phase '+(phaseIdx+1)+" · "+esc(phase.name)+"</span>"+status+"</div>"+
+   '<div class="lesson-pills"><span class="pill">Lesson '+ghost+T(" of 40",", kul 40")+'</span>'+
+   '<span class="pill">'+T("Phase ","Hissa ")+(phaseIdx+1)+" · "+esc(phaseName(phase))+"</span>"+status+"</div>"+
    '<h1 class="book-cover-title">'+titleHtml+"</h1>"+
-   '<p class="book-cover-desc">'+esc(l.description)+"</p>"+learn+
+   '<p class="book-cover-desc">'+esc(lessonDesc(l))+"</p>"+learn+
    '<div class="book-cover-foot"><button type="button" class="btn" id="book-begin">'+foot+"</button>"+
    '<span class="book-cover-hint">'+hint+"</span></div></div>";
 }
@@ -1047,7 +1058,7 @@ function bookFit(){
 function bookSyncNav(){
   var total=_book.pages.length,cur=_book.page;
   var lb=$("#bookPageLabel");
-  if(lb){lb.textContent="Page "+(cur+1)+" of "+total;
+  if(lb){lb.textContent=isHi()?("Page "+(cur+1)+", kul "+total):("Page "+(cur+1)+" of "+total);
     if(_book.labelPage!==cur){_book.labelPage=cur;
       lb.classList.remove("label-pop");void lb.offsetHeight;
       lb.classList.add("label-pop")}}
@@ -1055,9 +1066,9 @@ function bookSyncNav(){
   if(prev)prev.disabled=cur===0;
   if(next){
     if(cur===total-1){next.disabled=false;next.dataset.endAction="quiz";
-      next.textContent="Take quiz \u2192"}
+      next.textContent=T("Take quiz \u2192","Quiz do \u2192")}
     else{next.disabled=false;delete next.dataset.endAction;
-      next.textContent="Next page \u2192"}
+      next.textContent=T("Next page \u2192","Agla page \u2192")}
   }
   var sw=$("#bookSheetWrap");
   if(sw){sw.classList.toggle("book-at-start",cur===0);
@@ -1067,7 +1078,7 @@ function bookSyncNav(){
     if(dots.children.length!==total){
       var h="";
       for(var i=0;i<total;i++)h+='<button type="button" class="book-dot'+
-        '" data-pg="'+i+'" aria-label="Go to page '+(i+1)+'"></button>';
+        '" data-pg="'+i+'" aria-label=""+T("Go to page ","Page par jao ")+"'+(i+1)+'"></button>';
       dots.innerHTML=h;
       Array.prototype.forEach.call(dots.querySelectorAll(".book-dot"),function(b){
         b.onclick=function(){bookGoTo(parseInt(b.getAttribute("data-pg"),10))}});
@@ -1190,13 +1201,13 @@ function bookGoTo(j){
 function bookNav(d){bookGoTo(_book.page+d)}
 function viewLesson(num){
   var l=lessonByNum(num);
-  if(!l)return '<div class="page-head"><h1>Lesson not found</h1><p>That lesson does not exist.</p></div>'+
-    '<a class="btn btn-quiet" href="#/lessons">All lessons</a>';
+  if(!l)return '<div class="page-head"><h1>'+T("Lesson not found","Lesson nahi mila")+'</h1><p>'+T("That lesson does not exist.","Aisa koi lesson nahi hai.")+'</p></div>'+
+    '<a class="btn btn-quiet" href="#/lessons">'+T("All lessons","Saare lessons")+'</a>';
   var phase=phaseOf(num),phaseIdx=PHASES.indexOf(phase),cur=currentLesson();
-  var head='<a class="back-link" href="#/lessons">← All lessons</a>';
+  var head='<a class="back-link" href="#/lessons">← '+T("All lessons","Saare lessons")+"</a>";
   if(isLocked(num)){
     var lessonPills='<div class="lesson-pills"><span class="pill">Lesson '+num+" of 40</span>"+
-     '<span class="pill">Phase '+(phaseIdx+1)+" · "+esc(phase.name)+"</span>"+
+     '<span class="pill">'+T("Phase ","Hissa ")+(phaseIdx+1)+" · "+esc(phaseName(phase))+"</span>"+
      '<span class="pill">'+LOCK_SVG+"Locked</span></div>";
     return '<div class="lesson-col p-wrap">'+head+
      '<div class="lesson-card"><div class="lesson-head">'+lessonPills+
@@ -1216,27 +1227,27 @@ function viewLesson(num){
    '<span class="book-zone-ind book-zone-ind--prev" aria-hidden="true">‹</span>'+
    '<span class="book-zone-ind book-zone-ind--next" aria-hidden="true">›</span></div>'+
    '<div class="book-footer">'+
-   '<button type="button" class="btn btn-quiet book-nav-btn" id="book-prev">← Previous page</button>'+
+   '<button type="button" class="btn btn-quiet book-nav-btn" id="book-prev">← '+T("Previous page","Pichhla page")+'</button>'+
    '<div class="book-foot-center"><div class="book-dots" id="bookDots"></div>'+
    '<span class="page-ind" id="bookPageLabel"></span></div>'+
-   '<button type="button" class="btn book-nav-btn" id="book-next">Next page →</button>'+
+   '<button type="button" class="btn book-nav-btn" id="book-next">'+T("Next page →","Agla page →")+'</button>'+
    "</div></div>";
 }
 function lessonActions(l){
   var done=isDone(l);
   return '<div class="lesson-actions">'+
-   (done?'<span class="done-note">Lesson done ✓</span>'
-        :'<button class="btn" id="mark-done">Mark lesson done</button>')+
-   '<a class="btn btn-quiet" href="#/quiz/'+l.num+'">Take the quiz</a></div>';
+   (done?'<span class="done-note">'+T("Lesson done ✓","Lesson ho gaya ✓")+'</span>'
+        :'<button class="btn" id="mark-done">'+T("Mark lesson done","Lesson ho gaya mark karo")+'</button>')+
+   '<a class="btn btn-quiet" href="#/quiz/'+l.num+'">'+T("Take the quiz","Quiz do")+'</a></div>';
 }
 function bindMarkDone(num){
   var md=$("#mark-done");
   if(md)md.onclick=function(){
-    if(!state.user){loginPrompt("Log in to save progress",
-      "Progress is saved on your account, so it follows you to any device. Log in first, then mark this lesson done.");return}
+    if(!state.user){loginPrompt(T("Log in to save progress","Progress save karne ke liye log in karo"),
+      T("Progress is saved on your account, so it follows you to any device. Log in first, then mark this lesson done.","Progress tumhare account me save hota hai, isliye har device par saath rehta hai. Pehle log in karo, phir lesson ho gaya mark karo."));return}
     var l=lessonByNum(num);state.progress.lessonsDone[l.id]=true;saveProgress();
     persistLessonPage(num,0,0);
-    toast("Lesson "+num+" done.");render();
+    toast(isHi()?("Lesson "+num+" ho gaya."):("Lesson "+num+" done."));render();
   };
 }
 function bindLesson(num){
@@ -1251,15 +1262,15 @@ function bindLesson(num){
     var si=$("#bookSheetInner");
     if(si)si.innerHTML='<div class="book-loading"><span class="load-note">'+
       '<span class="load-dot"></span>Loading lesson '+num+'…</span></div>';
-    var lb=$("#bookPageLabel");if(lb)lb.textContent="Loading…";
+    var lb=$("#bookPageLabel");if(lb)lb.textContent=T("Loading…","Load ho raha hai…");
     ensureLesson(num).then(function(){
       var r=parseRoute();
       if(r.name==="lesson"&&r.arg===num)render();
     }).catch(function(){
       var si2=$("#bookSheetInner");
       if(si2)si2.innerHTML='<div class="book-loading"><span class="load-note">'+
-        "Lesson "+num+" could not load. Check your connection and try again.</span>"+
-        '<button type="button" class="btn" id="book-retry">Try again</button></div>';
+        (isHi()?("Lesson "+num+" load nahi hua. Connection check karke dobara try karo."):("Lesson "+num+" could not load. Check your connection and try again."))+"</span>"+
+        '<button type="button" class="btn" id="book-retry">'+T("Try again","Dobara try karo")+'</button></div>';
       var rb=$("#book-retry");
       if(rb)rb.onclick=function(){render()};
     });
@@ -1356,23 +1367,22 @@ function viewQuizzes(){
     var num=i+1,done=quizPassed(q),locked=isLocked(num),cur=firstOpen&&q.id===firstOpen.id&&!locked;
     var hist=state.progress.quizHistory[q.id]||[];
     var best=hist.length?Math.max.apply(null,hist.map(function(h){return h.pct})):null;
-    var pill=done?'<span class="pill pill-current">Passed ✓</span>'
-      :cur?'<span class="pill pill-current">Up next</span>'
-      :locked?'<span class="pill pill-locked">'+LOCK_SVG+"Locked</span>"
-      :'<span class="pill pill-free">Unlocked</span>';
+    var pill=done?'<span class="pill pill-current">'+statusLabel("Passed")+' ✓</span>'
+      :cur?'<span class="pill pill-current">'+statusLabel("Up next")+'</span>'
+      :locked?'<span class="pill pill-locked">'+LOCK_SVG+statusLabel("Locked")+"</span>"
+      :'<span class="pill pill-free">'+statusLabel("Unlocked")+'</span>';
     return '<a class="mini-card'+(cur?" current-card":locked?" locked-card":"")+
      '" href="#/quiz/'+num+'">'+
      '<span class="mini-top">'+pill+'<span class="mini-num">'+(num<10?"0":"")+num+"</span></span>"+
-     "<h3>"+esc(q.title.replace(/^Quiz:\s*/,""))+"</h3>"+
-     "<p>10 questions on lesson "+num+": "+esc(lessonByNum(num).title)+
-     ". Every answer explains itself.</p>"+
-     '<span class="mini-foot"><span>'+(best!=null?"Best score "+best+"%":"Pass at "+PASS_PERCENT+"%")+
+     "<h3>"+esc(lessonTitle(lessonByNum(num)))+"</h3>"+
+     "<p>"+(isHi()?("Lesson "+num+" par 10 sawal: "+esc(lessonTitle(lessonByNum(num)))+". Har jawab apni wajah bhi batata hai."):("10 questions on lesson "+num+": "+esc(lessonByNum(num).title)+". Every answer explains itself."))+"</p>"+
+     '<span class="mini-foot"><span>'+(best!=null?T("Best score ","Sabse achha score ")+best+"%":T("Pass at ","Pass hone ke liye ")+PASS_PERCENT+"%")+
      '</span><span class="mini-arrow" aria-hidden="true">→</span></span></a>';
   }).join("");
   return '<div class="p-wrap"><div class="p-headrow"><h1>Quizzes</h1>'+
-   '<span class="pill">40 quizzes · 10 questions each</span>'+
+   '<span class="pill">40 quizzes · '+T("10 questions each","har ek me 10 sawal")+'</span>'+
    '<div class="p-head-actions p-head-actions-wide">'+langToggleHtml()+
-   '<span class="progress-pill"><span><b>'+passed+"</b> / "+QUIZZES.length+' passed</span>'+
+   '<span class="progress-pill"><span><b>'+passed+"</b> / "+QUIZZES.length+T(" passed"," pass")+'</span>'+
    '<span class="progress-track" role="progressbar" aria-valuenow="'+pct+
    '" aria-valuemin="0" aria-valuemax="100" aria-label="Quiz progress">'+
    '<span class="progress-fill" style="width:'+pct+'%"></span></span></span>'+
@@ -1388,16 +1398,16 @@ function quizKindValid(kind){
 function quizNotFoundHtml(){
   return '<div class="page-head"><h1>Quiz not found</h1>'+
    '<p>That quiz does not exist.</p></div>'+
-   '<a class="btn btn-quiet" href="#/quizzes">All quizzes</a>';
+   '<a class="btn btn-quiet" href="#/quizzes">'+T("All quizzes","Saare quizzes")+'</a>';
 }
 function startQuiz(kind){
   if(kind==="daily"){
     var d=dailyQuiz();
-    state.quiz={title:"Daily quiz — lesson "+d.num,questions:d.questions,idx:0,answers:[],picked:null,quizId:null,num:d.num,daily:true};
+    state.quiz={title:T("Daily quiz — lesson ","Roz ka quiz — lesson ")+d.num,questions:d.questions,idx:0,answers:[],picked:null,quizId:null,num:d.num,daily:true};
   }else{
     var num=parseInt(kind,10),q=QUIZZES[num-1];
     if(!q){state.quiz=null;return null}
-    state.quiz={title:"Quiz "+num+": "+q.title.replace(/^Quiz:\s*/,""),
+    state.quiz={title:"Quiz "+num+": "+lessonTitle(lessonByNum(num)),
       questions:quizQuestions(q),idx:0,answers:[],picked:null,quizId:q.id,num:num,daily:false};
   }
   return state.quiz;
@@ -1406,19 +1416,19 @@ function viewQuiz(kind){
   if(!quizKindValid(kind)){state.quiz=null;return quizNotFoundHtml()}
   if(kind!=="daily"&&isLocked(parseInt(kind,10))){
     var l=lessonByNum(parseInt(kind,10));
-    return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← All quizzes</a>'+
+    return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← '+T("All quizzes","Saare quizzes")+'</a>'+
      '<div class="gate"><span class="pill">All quizzes unlocked</span><h2>Open this quiz</h2>'+
      "<p>This quiz belongs to lesson "+l.num+": "+esc(l.title)+
      ". Log in to save your scores.</p>"+
      '<a class="btn" href="#/profile">Log in</a></div></div>';
   }
   if(!_dataCoreReady){
-    return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← All quizzes</a>'+
+    return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← '+T("All quizzes","Saare quizzes")+'</a>'+
      '<section class="quiz-card"><span class="load-note" id="quiz-loading">'+
      '<span class="load-dot"></span>Loading questions…</span></section></div>';
   }
   if(state.lang==="hi"&&!window.FF_QUIZ_HI){
-    return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← All quizzes</a>'+
+    return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← '+T("All quizzes","Saare quizzes")+'</a>'+
      '<section class="quiz-card"><span class="load-note" id="quiz-loading">'+
      '<span class="load-dot"></span>Loading Hinglish questions…</span></section></div>';
   }
@@ -1439,18 +1449,17 @@ function viewQuiz(kind){
   var feedback="";
   if(s.picked!=null){
     var right=s.picked===q.answer;
-    feedback='<div class="q-feedback'+(right?" ok":"")+'"><b>'+(right?"Correct ✓":"Not quite.")+"</b><p>"+
+    feedback='<div class="q-feedback'+(right?" ok":"")+'"><b>'+(right?T("Correct ✓","Sahi hai ✓"):T("Not quite.","Bilkul sahi nahi."))+"</b><p>"+
       esc(q.explanation)+'</p></div><div class="q-next"><button class="btn" id="q-next">'+
-      (s.idx===s.questions.length-1?"See result":"Next question")+"</button></div>";
+      (s.idx===s.questions.length-1?T("See result","Result dekho"):T("Next question","Agla sawal"))+"</button></div>";
   }
-  return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← All quizzes</a>'+
+  return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← '+T("All quizzes","Saare quizzes")+'</a>'+
    '<section class="quiz-card'+(_quizJustAnswered?" just-answered":"")+'"><div class="q-top"><span class="pill">'+
-   (s.daily?"Daily quiz":"Quiz "+s.num)+'</span><span class="pill neutral">Question '+(s.idx+1)+
-   " of "+s.questions.length+"</span>"+langToggleHtml()+"</div>"+
+   (s.daily?T("Daily quiz","Roz ka quiz"):"Quiz "+s.num)+'</span><span class="pill neutral">'+T("Question ","Sawal ")+(s.idx+1)+T(" of "," / ")+s.questions.length+"</span>"+langToggleHtml()+"</div>"+
    "<h1>"+esc(s.title)+"</h1>"+
    '<div class="q-progress"><div class="progress-track" role="progressbar" aria-valuenow="'+pct+
    '" aria-valuemin="0" aria-valuemax="100" aria-label="Quiz progress"><div class="progress-fill" style="width:'+
-   pct+'%"></div></div><span>'+answered+" of "+s.questions.length+" answered</span></div>"+
+   pct+'%"></div></div><span>'+answered+T(" of "," / ")+s.questions.length+T(" answered"," jawab diye")+"</span></div>"+
    '<p class="q-text">'+esc(q.q)+'</p><div class="q-options">'+opts+"</div>"+
    (s.picked==null?'<p class="q-key-hint">'+
      (state.lang==="hi"?"Jawab ke liye keyboard par 1\u20134 dabao":"Press 1\u20134 on your keyboard to answer")+"</p>":"")+
@@ -1472,30 +1481,30 @@ function quizResult(s){
   var wrong=s.questions.map(function(q,i){return {q:q,i:i,picked:s.answers[i]}})
     .filter(function(w){return w.picked!==w.q.answer});
   var wrongHtml='<section class="wrong-list" aria-label="Questions to revise">'+
-   "<h2>"+(wrong.length?"Wrong answers \u2014 revision":"All correct")+"</h2>"+
+   "<h2>"+(wrong.length?T("Wrong answers \u2014 revision","Galat jawab \u2014 revision"):T("All correct","Sab sahi"))+"</h2>"+
    (wrong.length?wrong.map(function(w){
      return '<div class="wrong-item"><p class="wq">Q'+(w.i+1)+". "+esc(w.q.q)+"</p>"+
-      "<p>Your answer: "+esc(w.picked!=null?w.q.options[w.picked]:"\u2014")+"</p>"+
-      '<p class="wcorrect">Correct answer: <b>'+esc(w.q.options[w.q.answer])+"</b></p>"+
+      "<p>"+T("Your answer: ","Tumhara jawab: ")+esc(w.picked!=null?w.q.options[w.picked]:"\u2014")+"</p>"+
+      '<p class="wcorrect">'+T("Correct answer: ","Sahi jawab: ")+"<b>"+esc(w.q.options[w.q.answer])+"</b></p>"+
       (w.q.explanation?'<p class="wexp">'+esc(w.q.explanation)+"</p>":"")+"</div>"}).join("")
-    :'<p class="wrong-ok">Nothing to revise \u2014 every answer was right.</p>')+"</section>";
-  var saveNote=state.user?(s.daily?"Daily quiz scores are just for practice."
-      :"Your score is saved on your account.")
-    :"Log in to save this score on your account.";
-  return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← All quizzes</a>'+
+    :'<p class="wrong-ok">'+T("Nothing to revise \u2014 every answer was right.","Revision ke liye kuch nahi \u2014 har jawab sahi tha.")+'</p>')+"</section>";
+  var saveNote=state.user?(s.daily?T("Daily quiz scores are just for practice.","Roz ke quiz ka score sirf practice ke liye hai.")
+      :T("Your score is saved on your account.","Tumhara score account me save ho gaya hai."))
+    :T("Log in to save this score on your account.","Score account me save karne ke liye log in karo.");
+  return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← '+T("All quizzes","Saare quizzes")+'</a>'+
    '<section class="quiz-card"><div class="result">'+
-   '<span class="pill'+(passed?"":" retry")+'">'+(passed?"Passed ✓":"Pass mark "+PASS_PERCENT+"%")+"</span>"+
-   "<h1>"+(passed?"Quiz passed.":"Keep going.")+"</h1>"+
+   '<span class="pill'+(passed?"":" retry")+'">'+(passed?statusLabel("Passed")+" ✓":T("Pass mark ","Pass mark ")+PASS_PERCENT+"%")+"</span>"+
+   "<h1>"+(passed?T("Quiz passed.","Quiz pass ho gaya."):T("Keep going.","Lage raho."))+"</h1>"+
    '<div class="score">'+score+" / "+total+"</div>"+
    '<div class="progress-track" role="progressbar" aria-valuenow="'+pct+
    '" aria-valuemin="0" aria-valuemax="100" aria-label="Your score"><div class="progress-fill" style="width:'+
    pct+'%"></div></div>'+
-   "<p>"+pct+"% — "+(passed?"that clears the "+PASS_PERCENT+"% pass mark."
-     :"you need "+PASS_PERCENT+"% to pass. Read the explanations and try again.")+
+   "<p>"+pct+"% — "+(passed?(isHi()?(PASS_PERCENT+"% pass mark paar ho gaya."):("that clears the "+PASS_PERCENT+"% pass mark."))
+     :(isHi()?("pass hone ke liye "+PASS_PERCENT+"% chahiye. Explanations padho aur dobara try karo."):("you need "+PASS_PERCENT+"% to pass. Read the explanations and try again.")))+
    " "+saveNote+"</p>"+
-   '<div class="result-actions"><button class="btn" id="q-retry">Try again</button>'+
-   (s.daily?'<a class="btn btn-quiet" href="#/quizzes">All quizzes</a>'
-     :'<a class="btn btn-quiet" href="#/lesson/'+s.num+'">Back to lesson '+s.num+"</a>")+
+   '<div class="result-actions"><button class="btn" id="q-retry">'+T("Try again","Dobara try karo")+'</button>'+
+   (s.daily?'<a class="btn btn-quiet" href="#/quizzes">'+T("All quizzes","Saare quizzes")+'</a>'
+     :'<a class="btn btn-quiet" href="#/lesson/'+s.num+'">'+T("Back to lesson ","Lesson par wapas ")+s.num+'</a>')+
    "</div>"+wrongHtml+"</div></section></div>";
 }
 function bindQuizLang(){
@@ -1529,9 +1538,8 @@ function bindQuiz(kind){
       if(r.name==="quiz"&&String(r.arg)===String(kind))render();
     }).catch(function(){
       var el=$("#quiz-loading");
-      if(el)el.innerHTML='<span class="load-note">Questions could not load. '+
-        "Check your connection and try again.</span>"+
-        '<p style="margin-top:14px"><button type="button" class="btn" id="quiz-retry">Try again</button></p>';
+      if(el)el.innerHTML='<span class="load-note">'+T("Questions could not load. Check your connection and try again.","Sawal load nahi hue. Connection check karke dobara try karo.")+'</span>'+
+        '<p style="margin-top:14px"><button type="button" class="btn" id="quiz-retry">'+T("Try again","Dobara try karo")+'</button></p>';
       var rb=$("#quiz-retry");
       if(rb)rb.onclick=function(){render()};
     });
@@ -1544,8 +1552,8 @@ function bindQuiz(kind){
       if(r.name==="quiz"&&String(r.arg)===String(kind))render();
     }).catch(function(){
       var el=$("#quiz-loading");
-      if(el)el.innerHTML='Hinglish questions could not load. '+
-        '<button type="button" class="btn btn-quiet" id="quiz-hi-retry">Try again</button>';
+      if(el)el.innerHTML=T('Hinglish questions could not load. ','Hinglish sawal load nahi hue. ')+
+        '<button type="button" class="btn btn-quiet" id="quiz-hi-retry">'+T("Try again","Dobara try karo")+'</button>';
       var rb=$("#quiz-hi-retry");
       if(rb)rb.onclick=function(){render()};
     });
@@ -1738,7 +1746,7 @@ function tdPropsHtml(node){
   return "<h3>Properties</h3><div class=\"td-props\">"+props.map(function(p){
     var d=FF_TD.TD_PROP_DESCS[node.name+"."+p.name]||FF_TD.TD_PROP_DESCS[p.name]||"";
     var v=esc(p.value).replace(/([(\[{,.:)\]}])/g,"$1<wbr>");
-    return '<div class="td-prop"><span class="td-prop-name">'+esc(p.name)+
+    return '<div class="td-prop"><span class="td-prop-name">'+esc(phaseName(p))+
      ': <span class="td-val">'+v+"</span></span>"+
      (d?'<span class="td-prop-desc">'+esc(d)+"</span>":"")+"</div>";
   }).join("")+"</div>";
@@ -1748,14 +1756,14 @@ function tdTreeHtml(key,selectedId){
   (function walk(node,depth){
     rows.push('<button type="button" data-td-node="'+esc(node.id)+'"'+
      (node.id===selectedId?' class="on"':"")+
-     ' style="padding-left:'+(10+Math.min(depth,9)*14)+'px">'+esc(node.name)+"</button>");
+     ' style="padding-left:'+(10+Math.min(depth,9)*14)+'px">'+esc(node.name)+'</button>');
     (node.children||[]).forEach(function(ch){walk(ch,depth+1)});
   })(FF_TD.TEARDOWNS[key].root,0);
   return '<div class="td-tree-list" id="td-tree-list">'+rows.join("")+"</div>";
 }
 function tdPanelHtml(app,key){
   var item=FF_TD.TEARDOWNS[key],node=tdLiveNode(key);
-  var crumbs=FF_TD.tdPath(key,node.id).map(function(p){return esc(p.name)})
+  var crumbs=FF_TD.tdPath(key,node.id).map(function(p){return esc(phaseName(p))})
     .join("<span>›</span>");
   var use=[node.what,node.why].filter(Boolean).join(" ");
   return '<div class="td-panel-head">'+
@@ -2145,10 +2153,10 @@ function viewProfile(){
      esc(state.user.email||"")+'</p></div><span class="pill pill-rank"><span class="dot"></span>'+
      RANKS[ri][0]+'</span><button class="btn btn-quiet" id="profile-logout">Log out</button></div>'+
      '<section class="profile-stats" aria-label="Your numbers"><div class="dash-numbers">'+
-     '<div class="num"><b>'+lessonsDoneCount()+" / 40</b><span>Lessons done</span></div>"+
-     '<div class="num"><b>'+quizzesPassedCount()+" / 40</b><span>Quizzes passed</span></div>"+
+     '<div class="num"><b>'+lessonsDoneCount()+" / 40</b><span>"+T("Lessons done","Lessons ho gaye")+"</span></div>"+
+     '<div class="num"><b>'+quizzesPassedCount()+" / 40</b><span>"+T("Quizzes passed","Quizzes pass")+"</span></div>"+
      '<div class="num"><b>'+rankDoneCount()+"</b><span>Lesson and quiz pairs</span></div>"+
-     '<div class="num"><b>'+RANKS[ri][0]+"</b><span>Your rank</span></div></div></section>"+
+     '<div class="num"><b>'+RANKS[ri][0]+"</b><span>"+T("Your rank","Tumhari rank")+"</span></div></div></section>"+
      '<div class="profile-cols"><section class="profile-card"><h2>Rank ladder</h2>'+
      '<p class="sub">Finish a lesson and its quiz to move up.</p>'+rankPathHtml()+"</section>"+
      '<section class="profile-card"><h2>Account</h2><p class="sub">Progress is saved on your account and follows you to any device.</p>'+

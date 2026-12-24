@@ -1455,10 +1455,6 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
 .btn:focus-visible,.task-btn:focus-visible,
 .auth-alt button:focus-visible{border-radius:999px}
 .search-results button.sr-active{background:var(--tint)}
- border-radius:999px;background:var(--tint);border:1px solid var(--line);
- font-size:13.5px;font-weight:600;color:var(--ink);
- transition:transform var(--t-press) var(--ease),background-color var(--t-hover) ease,
- border-color var(--t-hover) ease}
 /* 8 mobile teardown sheet backdrop (desktop: no veil) */
 .td-sheet-veil{display:none}
 @media (max-width:860px){
@@ -1769,4 +1765,12 @@ html.ff-td-instant .nav-links,html.ff-td-instant .topbar-in{
  border-color:var(--green);
  -webkit-box-shadow:0 0 0 1000px var(--tint) inset,0 0 0 3px var(--green-soft);
  box-shadow:0 0 0 1000px var(--tint) inset,0 0 0 3px var(--green-soft);
+}
+
+/* Teardown panel must stay in right column; sheet veil is mobile-only
+   and must never become a desktop grid item. */
+@media (min-width:861px){
+ .td-detail .td-sheet-veil{display:none!important}
+ .td-detail .phone-wrap{grid-column:1;grid-row:1}
+ .td-detail .td-panel{grid-column:2;grid-row:1}
 }
