@@ -1433,7 +1433,7 @@ a.c-card:active,a.mini-card:active{transform:scale(.99)}
 .pill:hover,.progress-pill:hover,.page-ind:hover,.demo-tag:hover,.price-tag:hover{
  transform:none}
 a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle button,
-.search-chip,.task-row,.see-all,.c-sechead a{cursor:pointer}
+.task-row,.see-all,.c-sechead a{cursor:pointer}
 /* 14 UI text not selectable; lesson/quiz content selectable */
 .topbar,.slide-menu,button,.btn,a.mini-card,a.c-card,.pill,.progress-pill,
 .task-row,.filter-row,.lang-toggle,.td-screen-tabs,.search-results,.q-options,
@@ -1452,18 +1452,13 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
 .name-chip:focus-visible,.icon-btn:focus-visible,.search-btn:focus-visible,
 .filter-btn:focus-visible,.td-tab-btn:focus-visible,.lang-toggle button:focus-visible,
 .see-all:focus-visible,.c-sechead a:focus-visible,.back-link:focus-visible,
-.btn:focus-visible,.task-btn:focus-visible,.search-chip:focus-visible,
+.btn:focus-visible,.task-btn:focus-visible,
 .auth-alt button:focus-visible{border-radius:999px}
-/* 7 search keyboard active + 18 popular chips */
 .search-results button.sr-active{background:var(--tint)}
-.search-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 18px}
-.search-chip{height:var(--ctl-sm);min-height:var(--ctl-sm);padding:0 16px;
  border-radius:999px;background:var(--tint);border:1px solid var(--line);
  font-size:13.5px;font-weight:600;color:var(--ink);
  transition:transform var(--t-press) var(--ease),background-color var(--t-hover) ease,
  border-color var(--t-hover) ease}
-.search-chip:hover{border-color:var(--line-strong)}
-.search-chip:active{transform:scale(.96)}
 /* 8 mobile teardown sheet backdrop (desktop: no veil) */
 .td-sheet-veil{display:none}
 @media (max-width:860px){
@@ -1482,7 +1477,6 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
  .topbar .login-pill::after,.topbar .name-chip::after{
   content:"";position:absolute;inset:-3px;border-radius:999px}
 }
-.search-results .search-chip{width:auto;min-height:var(--ctl-sm);height:var(--ctl-sm);display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
 .page-ind{white-space:nowrap}
 
 /* ===== Refinements 1798084000 (Q3-Q8, B1-B8; uniformity 44/38/30 kept) ===== */
@@ -1540,17 +1534,9 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
 .td-next-part:hover{border-color:var(--line-strong)}
 .td-next-part:active{transform:scale(.96)}
 .td-panel-head .td-close{margin-left:8px}
-/* B7 search popular chips on empty query */
-.search-popular{padding:12px 12px 2px}
-.search-popular .sp-label{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 2px 8px}
-.search-popular .search-chips{padding:0 0 10px}
-.search-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 18px}
-.search-chip{height:var(--ctl-sm,38px);min-height:var(--ctl-sm,38px);padding:0 16px;
  border-radius:999px;background:var(--tint);border:1px solid var(--line);
  font-size:13.5px;font-weight:600;color:var(--ink);width:auto;
  display:inline-flex;align-items:center;justify-content:center}
-.search-chip:hover{border-color:var(--line-strong)}
-.search-chip:active{transform:scale(.96)}
 /* B8 quiz keyboard hint */
 .q-key-hint{margin:14px 2px 0;font-size:12.5px;color:var(--muted);font-weight:500}
 /* B4 mobile bottom nav (mobile only; hidden while reading a lesson) */
