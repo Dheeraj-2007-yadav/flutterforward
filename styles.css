@@ -1594,3 +1594,39 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
  .book-cover-learn .learn-meta{margin-top:8px}
  .book-cover-foot{padding-top:14px;gap:10px}
 }
+
+/* ===== Connected pills 1798085000 (navbar pattern: outer 38, inner 30) ===== */
+/* One outer pill container per filter/toggle/tab group; the single
+   .pill-glider is the moving active background inside it. Items never
+   wrap: the group scrolls-x inside the outer pill on narrow screens. */
+.filter-row,.td-screen-tabs,.lang-toggle{
+ display:inline-flex;align-items:center;gap:2px;flex-wrap:nowrap;
+ height:var(--ctl-sm,38px);min-height:var(--ctl-sm,38px);max-width:100%;
+ padding:3px;background:var(--surface);border:1px solid var(--line);
+ border-radius:999px;box-shadow:var(--shadow);
+ overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.filter-row::-webkit-scrollbar,.td-screen-tabs::-webkit-scrollbar,
+.lang-toggle::-webkit-scrollbar{display:none}
+[data-theme="dark"] .filter-row,[data-theme="dark"] .td-screen-tabs,
+[data-theme="dark"] .lang-toggle{box-shadow:none}
+.res-tools .filter-row{flex:0 1 auto;min-width:0}
+.filter-row .filter-btn,.td-screen-tabs .td-tab-btn,.lang-toggle button{
+ height:30px;min-height:30px;padding:0 14px;flex:none;white-space:nowrap;
+ background:transparent;border:1px solid transparent;box-shadow:none;
+ border-radius:999px;font-size:13.5px;line-height:1}
+.filter-row .filter-btn:hover:not(.active),
+.td-screen-tabs .td-tab-btn:hover:not(.active),
+.lang-toggle button:hover:not(.active){background:var(--tint);color:var(--ink)}
+/* Active fill only until the glider is in place (.has-glider rules above
+   make it transparent so the glider is the single moving background). */
+.filter-row:not(.has-glider) .filter-btn.active,
+.td-screen-tabs:not(.has-glider) .td-tab-btn.active{
+ background:#14161A;border-color:#14161A;color:#fff}
+[data-theme="dark"] .filter-row:not(.has-glider) .filter-btn.active,
+[data-theme="dark"] .td-screen-tabs:not(.has-glider) .td-tab-btn.active{
+ background:#F0F2EE;border-color:#F0F2EE;color:#14161A}
+/* Focus ring inside the pill: an outset ring would clip on the
+   scroll-x outer container. */
+.filter-row .filter-btn:focus-visible,.td-screen-tabs .td-tab-btn:focus-visible,
+.lang-toggle button:focus-visible{outline-offset:-2px}
