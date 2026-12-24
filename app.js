@@ -1,12 +1,12 @@
 "use strict";
 /* FlutterForward — Hero C redesign, migrated from the approved scratch build
-   to the live file structure. Build 1798092000.
+   to the live file structure. Build 1798093000.
    Data: LESSONS meta (40) + lesson 1 inline below; quizzes EN+Hinglish and
    ranks come from data-core.js (verified identical to scratch data, so that
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from data-teardowns.js/.css;
    data-core.js and Firebase also lazy-load off the first paint. Resources UI lives in this file. */
-var FF_V='1798092000';
+var FF_V='1798093000';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 /* Quiz meta inline so home/list/search render without data-core.js;
@@ -165,7 +165,7 @@ function rankDoneCount(){return LESSONS.filter(function(l){
 function rankIndex(){var d=rankDoneCount(),i=0;
   RANKS.forEach(function(r,idx){if(d>=r[1])i=idx});return i}
 function currentLesson(){return LESSONS.filter(function(l){return !isDone(l)})[0]||null}
-function isLocked(num){return !state.user&&num>FREE_LESSONS}
+function isLocked(num){return false} /* all lessons and quizzes unlocked for everyone */
 function userName(){if(!state.user)return "";
   return (state.user.displayName||(state.user.email?state.user.email.split("@")[0]:"Learner")).trim()}
 /* Cached auth UI: only the last signed-in display name + initial (never
@@ -564,7 +564,7 @@ function renderAuthArea(){
   }else{
     area.innerHTML='<a class="login-pill" href="#/profile">Log in</a>';
     foot.innerHTML='<a class="login-pill" href="#/profile">Log in</a>'+
-      '<p class="note" style="margin:8px 0 0">Lessons 1 to 3 are free. Log in to unlock all 40 and save progress.</p>';
+      '<p class="note" style="margin:8px 0 0">All 40 lessons are unlocked. Log in to save your progress.</p>';
   }
 }
 function confirmLogout(){
@@ -685,8 +685,7 @@ function statusPill(l,curNum){
   if(isDone(l))return '<span class="pill pill-current">Done</span>';
   if(l.num===curNum)return '<span class="pill pill-current">Current</span>';
   if(isLocked(l.num))return '<span class="pill pill-locked">'+LOCK_SVG+"Locked</span>";
-  if(l.num<=FREE_LESSONS&&!state.user)return '<span class="pill pill-free">Free</span>';
-  return '<span class="pill">Lesson '+l.num+"</span>";
+  return '<span class="pill pill-free">Unlocked</span>';
 }
 function viewHome(){
   var cur=currentLesson(),done=lessonsDoneCount(),pct=Math.round(done/LESSONS.length*100);
@@ -701,14 +700,14 @@ function viewHome(){
     if(isDone(l))return["Done",false];
     if(l.num===curNum)return["Current",false];
     if(isLocked(l.num))return["Locked",true];
-    if(l.num<=FREE_LESSONS&&!state.user)return["Free",false];
+    if(!(cur&&l.num===cur.num+1))return["Unlocked",false];
     if(cur&&l.num===cur.num+1)return["Up next",true];
     return["Later",true];
   }
   /* green banner — the hero */
   var banner;
   if(cur&&done===0&&!state.user){
-    banner='<section class="c-banner"><span class="pill">Lessons 1 to 3 free</span>'+
+    banner='<section class="c-banner"><span class="pill">All 40 lessons unlocked</span>'+
      "<h1>Learn Flutter from zero.</h1>"+
      "<p>Forty small lessons in simple English and Hinglish \u2014 from installing Flutter to shipping your own app, with a quiz after every lesson.</p>"+
      '<a class="btn" href="#/lesson/1">Start lesson 1</a>'+
@@ -732,7 +731,7 @@ function viewHome(){
   if(cur){
     var meta=done+" of "+LESSONS.length+" lessons \u00b7 Phase "+
       (PHASES.indexOf(phaseOf(cur.num))+1)+" of "+PHASES.length+
-      (cur.num<=FREE_LESSONS&&!state.user?" \u00b7 Free":" \u00b7 "+RANKS[ri][0]);
+      (!state.user?" \u00b7 Unlocked":" \u00b7 "+RANKS[ri][0]);
     black='<section class="c-black" aria-label="Up next"><span class="pill">Up next</span>'+
      "<h2>Lesson "+cur.num+": "+esc(cur.title)+"</h2><p>"+esc(shortDesc(cur))+"</p>"+
      '<div class="c-progress"><span class="c-track" role="progressbar" aria-valuenow="'+pct+
@@ -811,9 +810,9 @@ function viewHome(){
    '<a class="see-all" href="#/quizzes">All quizzes</a></div>'+tasks+"</section>"+
    (state.user?"":'<section class="panel" aria-label="Your numbers"><div class="panel-head"><h2>Your numbers</h2></div>'+
    stats+"</section>")+"</div>"+
-   (state.user?"":'<p class="note c-note">Lessons 4 to 40 open after login. '+
+   (state.user?"":'<p class="note c-note">All lessons are unlocked. '+
      '<a href="#/profile" style="text-decoration:underline;text-underline-offset:3px">Log in</a>'+
-     " to unlock them and save your progress on your account.</p>");
+     " to save your progress on your account.</p>");
 }
 
 /* ---------- lessons list ---------- */
@@ -822,8 +821,7 @@ function lessonRow(l,curNum,phaseIdx){
   var pill=done?'<span class="pill pill-current">Done ✓</span>'
     :cur?'<span class="pill pill-current">Current</span>'
     :locked?'<span class="pill pill-locked">'+LOCK_SVG+"Locked</span>"
-    :(l.num<=FREE_LESSONS&&!state.user?'<span class="pill pill-free">Free</span>'
-    :'<span class="pill">Open</span>');
+    :'<span class="pill pill-free">Unlocked</span>';
   return '<a class="mini-card'+(cur?" current-card":locked?" locked-card":"")+
    '" href="#/lesson/'+l.num+'">'+
    '<span class="mini-top">'+pill+'<span class="mini-num">'+
@@ -943,8 +941,7 @@ function bookCoverHTML(){
     :"<em>"+esc(parts[1]||l.title)+"</em>";
   var status=isDone(l)?'<span class="pill pill-current">Done ✓</span>'
     :(cur&&cur.num===_book.num?'<span class="pill pill-current">Current</span>'
-    :(_book.num<=FREE_LESSONS&&!state.user?'<span class="pill">Free</span>'
-    :'<span class="pill">Open</span>'));
+    :'<span class="pill">Unlocked</span>');
   var foot=state.lang==="hi"?"Page palto aur shuru karo \u2192":"Turn the page to begin \u2192";
   var hint=state.lang==="hi"?"Page palatne ke liye right side tap karo"
     :"Tap the right side of the page to flip";
@@ -1204,9 +1201,9 @@ function viewLesson(num){
     return '<div class="lesson-col p-wrap">'+head+
      '<div class="lesson-card"><div class="lesson-head">'+lessonPills+
      "<h1>"+esc(l.title)+"</h1><p>"+esc(l.description)+"</p></div>"+
-     '<div class="gate" style="box-shadow:none;border:1px solid var(--line)"><span class="pill">Lessons 1 to 3 free</span>'+
-     "<h2>Log in to open this lesson</h2>"+
-     "<p>Lessons 1 to 3 are free for everyone. Log in with your email or Google account to unlock lessons 4 to 40 and save your progress.</p>"+
+     '<div class="gate" style="box-shadow:none;border:1px solid var(--line)"><span class="pill">All 40 lessons unlocked</span>'+
+     "<h2>Open this lesson</h2>"+
+     "<p>All lessons are unlocked. Log in to save your progress.</p>"+
      '<a class="btn" href="#/profile">Log in</a></div></div></div>';
   }
   var langToggle='<div class="lang-toggle" role="group" aria-label="Lesson language">'+
@@ -1362,8 +1359,7 @@ function viewQuizzes(){
     var pill=done?'<span class="pill pill-current">Passed ✓</span>'
       :cur?'<span class="pill pill-current">Up next</span>'
       :locked?'<span class="pill pill-locked">'+LOCK_SVG+"Locked</span>"
-      :(num<=FREE_LESSONS&&!state.user?'<span class="pill pill-free">Free</span>'
-      :'<span class="pill">Open</span>');
+      :'<span class="pill pill-free">Unlocked</span>';
     return '<a class="mini-card'+(cur?" current-card":locked?" locked-card":"")+
      '" href="#/quiz/'+num+'">'+
      '<span class="mini-top">'+pill+'<span class="mini-num">'+(num<10?"0":"")+num+"</span></span>"+
@@ -1411,9 +1407,9 @@ function viewQuiz(kind){
   if(kind!=="daily"&&isLocked(parseInt(kind,10))){
     var l=lessonByNum(parseInt(kind,10));
     return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← All quizzes</a>'+
-     '<div class="gate"><span class="pill">Quizzes 1 to 3 free</span><h2>Log in to open this quiz</h2>'+
-     "<p>Quizzes 1 to 3 are free. This one belongs to lesson "+l.num+": "+esc(l.title)+
-     ". Log in to unlock quizzes 4 to 40 and save your scores.</p>"+
+     '<div class="gate"><span class="pill">All quizzes unlocked</span><h2>Open this quiz</h2>'+
+     "<p>This quiz belongs to lesson "+l.num+": "+esc(l.title)+
+     ". Log in to save your scores.</p>"+
      '<a class="btn" href="#/profile">Log in</a></div></div>';
   }
   if(!_dataCoreReady){
@@ -2164,7 +2160,7 @@ function viewProfile(){
   }
   var mode=state.authMode;
   var title=mode==="signup"?"Create your account":mode==="reset"?"Reset your password":"Log in";
-  var sub=mode==="signup"?"One account unlocks all 40 lessons and saves your progress."
+  var sub=mode==="signup"?"One account saves your progress across all 40 lessons."
     :mode==="reset"?"Enter your email and we will send a reset link.":"";
   return '<div class="auth-col p-wrap"><div class="auth-card">'+
    "<h1>"+title+"</h1>"+(sub?'<p class="sub">'+sub+"</p>":"")+
@@ -2189,7 +2185,7 @@ function viewProfile(){
      '<button id="auth-to-reset">Forgot password?</button>'
     :'<button id="auth-to-login">Back to log in</button>')+
    "</div></div>"+
-   '<p class="note" style="margin-top:16px;text-align:center">Lessons 1 to 3 and their quizzes are free without an account.</p></div>';
+   '</div>';
 }
 var _authSubmitting=false;
 function bindProfile(){
