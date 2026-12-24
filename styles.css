@@ -627,7 +627,6 @@ a.row:hover{background:var(--surface)}
 .progress-pill b{color:var(--ink)}
 .progress-pill .progress-track{display:block;width:110px;height:6px;background:var(--line)}
 .progress-pill .progress-fill{display:block}
-.head-btn{height:40px;padding:0 18px;font-size:14px;white-space:nowrap}
 .btn-green{background:var(--green);border-color:var(--green);color:#fff}
 [data-theme="dark"] .btn-green{color:#0B2417}
 .phase{margin-bottom:28px}
@@ -855,7 +854,6 @@ a.mini-card:hover .mini-arrow{background:#14161A;color:#fff}
  .p-head-actions-wide{width:100%}
  .p-head-actions-wide .progress-pill{flex:1;min-width:0;padding:9px 14px;gap:9px}
  .p-head-actions-wide .progress-track{flex:1;width:auto;min-width:36px}
- .head-btn{padding:0 15px}
  .card-grid,.card-grid-3{grid-template-columns:minmax(0,1fr)}
  .mini-card{padding:18px 19px}
  .phase-head .phase-meta{margin-left:0}
@@ -1027,20 +1025,21 @@ a.mini-card:hover .mini-arrow{background:#14161A;color:#fff}
  --ease-pop:cubic-bezier(.34,1.35,.64,1);
  --t-press:.12s; --t-hover:.18s; --t-slide:.28s; --t-page:.32s;
 }
-html.theme-anim body,html.theme-anim .topbar,html.theme-anim .nav-links,
-html.theme-anim .panel,html.theme-anim .mini-card,html.theme-anim .c-card,
-html.theme-anim .c-path,html.theme-anim .quiz-card,html.theme-anim .auth-card,
-html.theme-anim .lesson-card,html.theme-anim .td-panel,html.theme-anim .phone-wrap,
-html.theme-anim .book-sheet,html.theme-anim .gate,html.theme-anim .profile-head,
-html.theme-anim .profile-stats,html.theme-anim .profile-card,
-html.theme-anim .search-box,html.theme-anim .modal,html.theme-anim .slide-menu,
-html.theme-anim .pill,html.theme-anim .filter-btn,html.theme-anim .lang-toggle,
-html.theme-anim .icon-btn,html.theme-anim .search-btn,html.theme-anim .login-pill{
- transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+html{background:var(--bg)}
+html.theme-anim,html.theme-anim body,html.theme-anim body *,
+html.theme-anim body *::before,html.theme-anim body *::after{
+ transition:background-color .32s ease,color .32s ease,border-color .32s ease,
+  fill .32s ease,stroke .32s ease,box-shadow .32s ease,
+  outline-color .32s ease!important}
 #theme-btn svg{transition:transform var(--t-hover) var(--ease)}
-#theme-btn.theme-pop svg{animation:themePop .3s var(--ease-pop)}
-@keyframes themePop{0%{transform:rotate(-70deg) scale(.6);opacity:0}
- 100%{transform:rotate(0) scale(1);opacity:1}}
+#theme-btn.theme-pop svg{animation:themePop .34s var(--ease-pop)}
+@keyframes themePop{0%{transform:rotate(-90deg) scale(.5);opacity:0}
+ 60%{opacity:1}100%{transform:rotate(0) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){
+ html.theme-anim,html.theme-anim body,html.theme-anim body *,
+ html.theme-anim body *::before,html.theme-anim body *::after{
+  transition:none!important}
+ #theme-btn.theme-pop svg{animation:none!important}}
 .nav-links.has-glider .nav-glider{position:absolute;top:4px;left:0;height:calc(100% - 8px);
  border-radius:999px;background:#14161A;z-index:0;pointer-events:none;
  transition:transform var(--t-slide) var(--ease),width var(--t-slide) var(--ease)}
