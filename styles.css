@@ -1367,6 +1367,13 @@ a.c-card:active,a.mini-card:active{transform:scale(.99)}
 .td-prop{border-radius:16px;padding:12px 14px}
 .code-block,.tree,.td-tree-list,.lesson-body .box,.lesson-body .fig,.lesson-body pre,
 .q-feedback,.viewer-body,.auth-error,.auth-ok{border-radius:16px}
+/* Login-unavailable banner: plain message + small (38px) retry control,
+   same small-control rhythm as nav/filter/back; wraps on narrow screens */
+.auth-error{display:flex;align-items:center;justify-content:space-between;
+ gap:10px 14px;flex-wrap:wrap}
+.auth-error>span{flex:1 1 200px}
+.auth-error .btn{height:var(--ctl-sm);min-height:var(--ctl-sm);
+ padding:0 16px;flex:none}
 .td-tree-list button{min-height:28px;padding:4px 10px;border-radius:8px}
 /* Book dots: 24px tap target, 9px visual dot */
 .book-dot{width:24px;height:24px;min-height:24px;background:transparent;position:relative}

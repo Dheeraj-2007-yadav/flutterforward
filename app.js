@@ -1,12 +1,12 @@
 "use strict";
 /* FlutterForward — Hero C redesign, migrated from the approved scratch build
-   to the live file structure. Build 1798081000.
+   to the live file structure. Build 1798082000.
    Data: LESSONS meta (40) + lesson 1 inline below; quizzes EN+Hinglish and
    ranks come from data-core.js (verified identical to scratch data, so that
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from data-teardowns.js/.css;
    data-core.js and Firebase also lazy-load off the first paint. Resources UI lives in this file. */
-var FF_V='1798081000';
+var FF_V='1798082000';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 /* Quiz meta inline so home/list/search render without data-core.js;
@@ -1210,19 +1210,31 @@ function viewQuizzes(){
    "</div></div>"+
    '<div class="card-grid">'+rows+"</div></div>";
 }
+function quizKindValid(kind){
+  if(kind==="daily")return true;
+  if(!/^\d+$/.test(String(kind)))return false;
+  var num=parseInt(kind,10);
+  return !!QUIZZES[num-1]&&!!lessonByNum(num);
+}
+function quizNotFoundHtml(){
+  return '<div class="page-head"><h1>Quiz not found</h1>'+
+   '<p>That quiz does not exist.</p></div>'+
+   '<a class="btn btn-quiet" href="#/quizzes">All quizzes</a>';
+}
 function startQuiz(kind){
   if(kind==="daily"){
     var d=dailyQuiz();
     state.quiz={title:"Daily quiz — lesson "+d.num,questions:d.questions,idx:0,answers:[],picked:null,quizId:null,num:d.num,daily:true};
   }else{
     var num=parseInt(kind,10),q=QUIZZES[num-1];
-    if(!q)return null;
+    if(!q){state.quiz=null;return null}
     state.quiz={title:"Quiz "+num+": "+q.title.replace(/^Quiz:\s*/,""),
       questions:quizQuestions(q),idx:0,answers:[],picked:null,quizId:q.id,num:num,daily:false};
   }
   return state.quiz;
 }
 function viewQuiz(kind){
+  if(!quizKindValid(kind)){state.quiz=null;return quizNotFoundHtml()}
   if(kind!=="daily"&&isLocked(parseInt(kind,10))){
     var l=lessonByNum(parseInt(kind,10));
     return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← All quizzes</a>'+
@@ -1243,7 +1255,7 @@ function viewQuiz(kind){
   }
   if(!state.quiz||state.quiz.kind!==kind){startQuiz(kind);if(state.quiz)state.quiz.kind=kind}
   var s=state.quiz;
-  if(!s)return '<div class="page-head"><h1>Quiz not found</h1></div><a class="btn btn-quiet" href="#/quizzes">All quizzes</a>';
+  if(!s||!s.questions||!s.questions.length)return quizNotFoundHtml();
   if(s.idx>=s.questions.length)return quizResult(s);
   var q=s.questions[s.idx],pct=Math.round(s.idx/s.questions.length*100);
   var opts=q.options.map(function(o,i){
@@ -1325,6 +1337,7 @@ function bindQuizLang(){
     }});
 }
 function bindQuiz(kind){
+  if(!quizKindValid(kind))return;
   if(!_dataCoreReady){
     ensureDataCore().then(function(){
       var r=parseRoute();
@@ -1361,12 +1374,12 @@ function bindQuiz(kind){
       _quizJustAnswered=false;
     }});
   var next=$("#q-next");
-  if(next)next.onclick=function(){state.quiz.idx++;state.quiz.picked=null;
+  if(next)next.onclick=function(){if(!state.quiz)return;state.quiz.idx++;state.quiz.picked=null;
     if(state.quiz.idx>=state.quiz.questions.length)_resultNext=true;
     else _quizSwapNext=true;
     render();window.scrollTo({top:0,behavior:"instant"})};
   var retry=$("#q-retry");
-  if(retry)retry.onclick=function(){startQuiz(kind);state.quiz.kind=kind;
+  if(retry)retry.onclick=function(){startQuiz(kind);if(!state.quiz)return;state.quiz.kind=kind;
     _quizSwapNext=true;render();window.scrollTo({top:0,behavior:"instant"})};
 }
 
@@ -1823,6 +1836,80 @@ function friendlyAuthError(e){
    "auth/popup-closed-by-user":"The Google window was closed before finishing. Try again."};
   return map[code]||(code?"Something went wrong ("+code+"). Try again.":"Something went wrong. Try again.");
 }
+/* Login form stability (1798082000): a failed Firebase load must never
+   re-render the form in a loop (render -> bindProfile -> ensureFirebase
+   -> fail -> render detached the inputs while typing). Failures now
+   update only the error banner in place, auto-retries are cooldown-
+   guarded with exponential backoff, and typed text/focus survive any
+   unavoidable re-render via the in-memory draft below (never stored). */
+var _authDraft={name:"",email:"",pass:""};
+function captureAuthDraft(){
+  var n=$("#auth-name"),e=$("#auth-email"),p=$("#auth-pass");
+  if(n)_authDraft.name=n.value;
+  if(e)_authDraft.email=e.value;
+  if(p)_authDraft.pass=p.value;
+  var a=document.activeElement;
+  return (a&&(a.id==="auth-name"||a.id==="auth-email"||a.id==="auth-pass"))?
+    {id:a.id,start:a.selectionStart,end:a.selectionEnd}:null;
+}
+function restoreAuthDraft(focus){
+  var n=$("#auth-name"),e=$("#auth-email"),p=$("#auth-pass");
+  if(n)n.value=_authDraft.name;
+  if(e)e.value=_authDraft.email;
+  if(p)p.value=_authDraft.pass;
+  if(focus){
+    var el=document.getElementById(focus.id);
+    if(el){el.focus();
+      try{el.setSelectionRange(focus.start,focus.end)}catch(err){}}
+  }
+}
+function authUnavailableHtml(){
+  return '<div class="auth-error" id="auth-unavailable" role="alert">'+
+   '<span>Login could not load. Check your connection and try again.</span>'+
+   '<button type="button" class="btn btn-quiet" id="auth-retry">Try again</button></div>';
+}
+function bindAuthRetry(){
+  var rb=$("#auth-retry");
+  if(!rb||rb._ffBound)return;
+  rb._ffBound=true;
+  rb.onclick=function(){
+    rb.disabled=true;rb.textContent="Trying again\u2026";
+    ensureFirebase(true).then(function(){
+      if(!auth)markAuthUnavailable();
+    });
+  };
+}
+/* Show the unavailable state WITHOUT replacing #app when the form is on
+   screen: same input elements, same typed text, same focus. Only the
+   cached-account placeholder (no form yet) gets a single render, and
+   bindProfile's auto-load is cooldown-guarded so it cannot loop. */
+function markAuthUnavailable(){
+  state.authUnavailable=true;state.authReady=true;
+  if(!state.user)_authGuestConfirmed=true;
+  var form=$("#auth-form");
+  if(!form){
+    if(parseRoute().name==="profile")render();
+    else renderNav(parseRoute().name);
+    return;
+  }
+  renderNav(parseRoute().name);
+  var old=$("#auth-unavailable");
+  if(old){
+    var rb=$("#auth-retry");
+    if(rb){rb.disabled=false;rb.textContent="Try again"}
+    bindAuthRetry();
+    return;
+  }
+  var holder=document.createElement("div");
+  holder.innerHTML=authUnavailableHtml();
+  form.parentNode.insertBefore(holder.firstChild,form);
+  bindAuthRetry();
+}
+function clearAuthUnavailable(){
+  state.authUnavailable=false;
+  var old=$("#auth-unavailable");
+  if(old&&old.parentNode)old.parentNode.removeChild(old);
+}
 function viewProfile(){
   if(!state.user&&_cachedAuth&&!_authGuestConfirmed&&!state.authUnavailable){
     return '<div class="p-wrap"><div class="profile-head">'+
@@ -1858,7 +1945,7 @@ function viewProfile(){
    "<h1>"+title+"</h1>"+(sub?'<p class="sub">'+sub+"</p>":"")+
    (state.authError?'<div class="auth-error" role="alert">'+esc(state.authError)+"</div>":"")+
    (state.authOk?'<div class="auth-ok" role="status">'+esc(state.authOk)+"</div>":"")+
-   (state.authUnavailable?'<div class="auth-error" role="alert">Login could not load. Check your connection and refresh the page.</div>':"")+
+   (state.authUnavailable?authUnavailableHtml():"")+
    '<form id="auth-form">'+
    (mode==="signup"?'<div class="field"><label for="auth-name">Your name</label>'+
      '<input id="auth-name" type="text" autocomplete="name" required></div>':"")+
@@ -1882,6 +1969,11 @@ function viewProfile(){
 var _authSubmitting=false;
 function bindProfile(){
   ensureFirebase();
+  bindAuthRetry();
+  ["#auth-name","#auth-email","#auth-pass"].forEach(function(sel){
+    var el=$(sel);
+    if(el)el.addEventListener("input",captureAuthDraft);
+  });
   var lo=$("#profile-logout");if(lo)lo.onclick=confirmLogout;
   function setMode(m){_authSwapNext=true;state.authMode=m;state.authError="";state.authOk="";render()}
   var a=$("#auth-to-signup");if(a)a.onclick=function(){setMode("signup")};
@@ -1894,10 +1986,13 @@ function bindProfile(){
     var btn=$("#auth-submit");btn.disabled=true;_authSubmitting=true;
     btn.textContent=state.authMode==="signup"?"Creating account\u2026":
       state.authMode==="reset"?"Sending\u2026":"Logging in\u2026";
-    if(!auth){ensureFirebase().then(function(){
+    if(!auth){ensureFirebase(true).then(function(){
       if(auth){if(form.requestSubmit)form.requestSubmit();
         else form.dispatchEvent(new Event("submit",{cancelable:true}))}
-      else{_authSubmitting=false;state.authError="Login could not load. Check your connection and try again.";render()}
+      else{_authSubmitting=false;btn.disabled=false;
+        btn.textContent=state.authMode==="signup"?"Create account":
+          state.authMode==="reset"?"Send reset link":"Log in";
+        markAuthUnavailable()}
     });return}
     var done=function(err){_authSubmitting=false;
       if(err){state.authError=friendlyAuthError(err);state.authOk="";render()}
@@ -1926,7 +2021,17 @@ function bindProfile(){
   };
   var g=$("#auth-google");
   if(g)g.onclick=function(){
-    if(!auth){ensureFirebase();state.authError="Login is still loading. Wait a second and try again.";render();return}
+    if(!auth){
+      g.disabled=true;
+      g.querySelector("span:last-child").textContent="Connecting to Google\u2026";
+      ensureFirebase(true).then(function(){
+        g.disabled=false;
+        g.querySelector("span:last-child").textContent="Continue with Google";
+        if(auth)toast("Login is ready. Tap Continue with Google again.");
+        else markAuthUnavailable();
+      });
+      return;
+    }
     g.disabled=true;g.querySelector("span:last-child").textContent="Connecting to Google…";
     var provider=new firebase.auth.GoogleAuthProvider();
     auth.signInWithPopup(provider).then(function(){
@@ -1965,42 +2070,53 @@ function loadProgress(uid){
     render();
   }).catch(function(err){console.warn("Progress load failed",err);render()});
 }
-var _firebasePromise=null;
-function ensureFirebase(){
+var _firebasePromise=null,_firebaseFailures=0,_firebaseRetryAt=0;
+/* Backoff: after a failed load, automatic callers (bindProfile on every
+   render, the 3s boot timer) must not retry at once -- that retry/render
+   cycle detached the login inputs. Only an explicit user action
+   (Try again / submit / Google, force=true) retries inside the cooldown
+   window: 5s, 10s, 20s, 40s, then 60s max. */
+function noteFirebaseFailure(){
+  _firebasePromise=null;
+  _firebaseFailures++;
+  _firebaseRetryAt=Date.now()+Math.min(60000,5000*Math.pow(2,_firebaseFailures-1));
+}
+function ensureFirebase(force){
   if(auth)return Promise.resolve();
   if(_firebasePromise)return _firebasePromise;
+  if(!force&&Date.now()<_firebaseRetryAt)return Promise.resolve();
   var base="https://www.gstatic.com/firebasejs/10.14.1/";
   _firebasePromise=loadScript(base+"firebase-app-compat.js").then(function(){
     return Promise.all([
       loadScript(base+"firebase-auth-compat.js"),
       loadScript(base+"firebase-firestore-compat.js")]);
   }).then(function(){initFirebase(0)}).catch(function(){
-    _firebasePromise=null;
-    state.authUnavailable=true;state.authReady=true;
-    if(!_authSubmitting)render();
+    noteFirebaseFailure();
+    markAuthUnavailable();
   });
   return _firebasePromise;
 }
 function initFirebase(tries){
   if(!window.firebase||!FIREBASE_CONFIG){
-    if(tries<40){setTimeout(function(){initFirebase(tries+1)},250);return}
-    state.authUnavailable=true;state.authReady=true;render();return;
+    if(tries<8){setTimeout(function(){initFirebase(tries+1)},250);return}
+    noteFirebaseFailure();markAuthUnavailable();return;
   }
   try{
     if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
     auth=firebase.auth();
+    _firebaseFailures=0;_firebaseRetryAt=0;clearAuthUnavailable();
     auth.onAuthStateChanged(function(user){
       var wasGuest=!state.user;
       state.user=user||null;state.authReady=true;
-      if(user){_authGuestConfirmed=false;cacheAuthUi();loadProgress(user.uid)}
+      if(user){_authGuestConfirmed=false;_authDraft.pass="";cacheAuthUi();loadProgress(user.uid)}
       else{_authGuestConfirmed=true;clearAuthUiCache();
         state.progress={lessonsDone:{},quizzesPassed:{},quizHistory:{}};render()}
       if(user&&wasGuest&&(location.hash||"").indexOf("#/profile")===0){
         /* stay on profile, now showing the account view */
       }
-    },function(){state.authUnavailable=true;state.authReady=true;render()});
+    },function(){noteFirebaseFailure();markAuthUnavailable()});
   }catch(err){
-    state.authUnavailable=true;state.authReady=true;render();
+    noteFirebaseFailure();markAuthUnavailable();
   }
 }
 
@@ -2046,13 +2162,14 @@ function render(){
   /* Back/forward: no stagger replay; new forward route keeps it. */
   appEl.classList.toggle("page-enter",routeChanged&&!_historyNav);
   if(_historyNav)_animCardsNext=false;
+  var _authFocus=captureAuthDraft();
   appEl.innerHTML=html;
   if(r.name==="lesson")bindLesson(r.arg);
   if(r.name==="quizzes")bindQuizLang();
   if(r.name==="quiz")bindQuiz(r.arg);
   if(r.name==="teardowns"||r.name==="teardown")bindTeardowns();
   if(r.name==="resources")bindResources();
-  if(r.name==="profile")bindProfile();
+  if(r.name==="profile"){bindProfile();restoreAuthDraft(_authFocus)}
   enhanceMotion(routeChanged&&!_historyNav);
 }
 window.addEventListener("hashchange",function(){
