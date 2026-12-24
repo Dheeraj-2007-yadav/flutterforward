@@ -1382,3 +1382,78 @@ a.c-card:active,a.mini-card:active{transform:scale(.99)}
 .mini-card{min-height:194px}
 @media(max-width:760px){.mini-card{min-height:0}}
 .phone-wrap{padding:20px}
+
+/* UX/animation fixes 1798081000 (uniformity 44/38/30 kept) */
+/* 9 task rows: pointer + hover/press like cards */
+.task-row{cursor:pointer;border-radius:14px;margin:0 -10px;padding-left:10px;padding-right:10px;
+ transition:transform var(--t-press) var(--ease),background-color var(--t-hover) ease}
+@media (hover:hover) and (pointer:fine){.task-row:hover{background:var(--tint)}}
+.task-row:active{transform:scale(.99)}
+/* 10 wordmark press like other pills */
+.topbar .wordmark{transition:transform var(--t-press) var(--ease),
+ border-color var(--t-hover) ease,background-color var(--t-hover) ease}
+@media (hover:hover) and (pointer:fine){.topbar .wordmark:hover{transform:translateY(-1px)}}
+.topbar .wordmark:active{transform:scale(.97)}
+/* 11 plain/see-all links: standard timing tokens, no transition:all */
+.see-all,.c-sechead a,.all-lessons-link,.plain-row,.auth-alt button,.back-link{
+ transition:transform var(--t-press) var(--ease),color var(--t-hover) ease,
+ border-color var(--t-hover) ease,background-color var(--t-hover) ease,
+ text-decoration-color var(--t-hover) ease}
+.see-all:active,.c-sechead a:active{transform:scale(.97)}
+/* 12 info/status pills static; clickable pills pointer */
+.pill,.progress-pill,.page-ind,.demo-tag,.price-tag,.phase-head .phase-meta,
+.td-panel .widget-name,.hero-badge,.done-note,.td-hint{cursor:default}
+.pill:hover,.progress-pill:hover,.page-ind:hover,.demo-tag:hover,.price-tag:hover{
+ transform:none}
+a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle button,
+.search-chip,.task-row,.see-all,.c-sechead a{cursor:pointer}
+/* 14 UI text not selectable; lesson/quiz content selectable */
+.topbar,.slide-menu,button,.btn,a.mini-card,a.c-card,.pill,.progress-pill,
+.task-row,.filter-row,.lang-toggle,.td-screen-tabs,.search-results,.q-options,
+.panel-head,.p-headrow,.book-footer,.book-top,.td-panel-head{
+ -webkit-user-select:none;user-select:none}
+.lesson-body,.q-text,.q-feedback,.result p,.td-panel p,.td-panel h2,input,textarea{
+ -webkit-user-select:text;user-select:text}
+.lesson-body button,.q-feedback button{-webkit-user-select:none;user-select:none}
+/* 15 quiz feedback heading/explanation spacing */
+.q-feedback{padding:18px 20px}
+.q-feedback b{display:block;margin:0 0 7px;font-size:15.5px;line-height:1.35}
+.q-feedback p{margin:0;line-height:1.65}
+/* 19 focus ring follows pill shape */
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wordmark:focus-visible,.nav-links a:focus-visible,.login-pill:focus-visible,
+.name-chip:focus-visible,.icon-btn:focus-visible,.search-btn:focus-visible,
+.filter-btn:focus-visible,.td-tab-btn:focus-visible,.lang-toggle button:focus-visible,
+.see-all:focus-visible,.c-sechead a:focus-visible,.back-link:focus-visible,
+.btn:focus-visible,.task-btn:focus-visible,.search-chip:focus-visible,
+.auth-alt button:focus-visible{border-radius:999px}
+/* 7 search keyboard active + 18 popular chips */
+.search-results button.sr-active{background:var(--tint)}
+.search-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 18px}
+.search-chip{height:var(--ctl-sm);min-height:var(--ctl-sm);padding:0 16px;
+ border-radius:999px;background:var(--tint);border:1px solid var(--line);
+ font-size:13.5px;font-weight:600;color:var(--ink);
+ transition:transform var(--t-press) var(--ease),background-color var(--t-hover) ease,
+ border-color var(--t-hover) ease}
+.search-chip:hover{border-color:var(--line-strong)}
+.search-chip:active{transform:scale(.96)}
+/* 8 mobile teardown sheet backdrop (desktop: no veil) */
+.td-sheet-veil{display:none}
+@media (max-width:860px){
+ .td-sheet-veil{display:block;position:fixed;inset:0;z-index:64;
+  background:rgba(10,10,12,.45);opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity var(--t-hover) ease,visibility 0s var(--t-hover)}
+ .td-sheet-veil.show{opacity:1;visibility:visible;pointer-events:auto;
+  transition:opacity var(--t-hover) ease}
+ .td-panel{touch-action:pan-y}
+}
+/* 13 mobile navbar: 44px hit area, 38px visual pill */
+@media (max-width:760px){
+ .topbar .wordmark,.topbar .icon-btn,.topbar .search-btn,
+ .topbar .login-pill,.topbar .name-chip{position:relative}
+ .topbar .wordmark::after,.topbar .icon-btn::after,.topbar .search-btn::after,
+ .topbar .login-pill::after,.topbar .name-chip::after{
+  content:"";position:absolute;inset:-3px;border-radius:999px}
+}
+.search-results .search-chip{width:auto;min-height:var(--ctl-sm);height:var(--ctl-sm);display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
+.page-ind{white-space:nowrap}
