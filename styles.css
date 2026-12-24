@@ -1524,9 +1524,6 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
 .td-next-part:hover{border-color:var(--line-strong)}
 .td-next-part:active{transform:scale(.96)}
 .td-panel-head .td-close{margin-left:8px}
- border-radius:999px;background:var(--tint);border:1px solid var(--line);
- font-size:13.5px;font-weight:600;color:var(--ink);width:auto;
- display:inline-flex;align-items:center;justify-content:center}
 /* B4 mobile bottom nav (mobile only; hidden while reading a lesson) */
 .bottom-nav{display:none}
 @media(max-width:760px){
