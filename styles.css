@@ -1300,3 +1300,85 @@ a.c-card:active,a.mini-card:active{transform:scale(.99)}
  .login-pill{width:68px;padding:0 10px}
  .topbar-in{gap:5px;padding:0 10px}
 }
+
+/* Uniformity system (2026-12-24): reused component = same size everywhere.
+   Primary control 44 · nav/filter/toggle/back 38 · info pill 30 · card radius 20 */
+:root{--ctl:44px;--ctl-sm:38px;--pill-h:30px;--card-r:20px;--card-pad:20px}
+/* Primary buttons + inputs: one height, one font */
+.btn,.btn-pill,.banner-btn,.c-banner .btn,.c-black .btn,.task-btn,.open-btn,
+.google-btn,.book-nav-btn,.book-cover-foot .btn{height:var(--ctl);min-height:var(--ctl);
+ padding-top:0;padding-bottom:0;font-size:14.5px}
+.field input,.search-input,.search-box input{height:var(--ctl);font-size:15px}
+.field input{border-radius:999px;padding:0 18px}
+.search-input{padding:0 18px}
+.search-box input{padding:0 20px}
+/* Small controls: navbar rhythm */
+.filter-btn,.td-tab-btn,.back-link,.td-hint,.auth-alt button,.see-all,.c-sechead a{
+ height:var(--ctl-sm);min-height:var(--ctl-sm);font-size:13.5px}
+.filter-btn,.td-tab-btn{padding:0 16px;display:inline-flex;align-items:center}
+.back-link,.td-hint{display:inline-flex;align-items:center;padding:0 15px}
+.auth-alt button{display:inline-flex;align-items:center;padding:0 10px}
+.see-all,.c-sechead a{display:inline-flex;align-items:center;padding:0 14px;
+ background:var(--surface);border:1px solid transparent;border-radius:999px;
+ box-shadow:var(--shadow);font-weight:600;color:var(--muted)}
+[data-theme="dark"] .see-all,[data-theme="dark"] .c-sechead a{border-color:var(--line);box-shadow:none}
+.see-all:hover,.c-sechead a:hover{color:var(--ink);text-decoration:none}
+.td-close{width:var(--ctl-sm);height:var(--ctl-sm);min-height:var(--ctl-sm)}
+/* Language toggle: identical in lesson / quizzes / quiz */
+.lang-toggle,.q-top .lang-toggle,.p-head-actions .lang-toggle,.book-top .lang-toggle{
+ height:var(--ctl-sm);padding:3px;align-items:center}
+.lang-toggle button,.q-top .lang-toggle button,.p-head-actions .lang-toggle button{
+ height:30px;min-height:30px;padding:0 14px;font-size:13.5px;line-height:1}
+/* Info/status pills: one height, one padding, one font */
+.pill,.demo-tag,.price-tag,.phase-head .phase-meta,.td-panel .widget-name{
+ height:var(--pill-h);min-height:var(--pill-h);padding:0 11px;font-size:12.5px;
+ line-height:1;display:inline-flex;align-items:center}
+.price-tag{background:var(--tint);border-radius:999px;font-weight:700}
+.progress-pill{height:var(--ctl-sm);padding:0 14px;font-size:13px}
+.page-ind{height:var(--ctl-sm);display:inline-flex;align-items:center;padding:0 14px;font-size:13px}
+.done-note{height:var(--ctl-sm);padding:0 15px;font-size:13.5px}
+/* Cards: one radius, one padding; list cards one height */
+.c-card,.mini-card,.lcard,.panel,.c-dash .panel,.lesson-card,.quiz-card,.auth-card,
+.profile-head,.profile-stats,.profile-card,.td-panel,.phone-wrap,.modal,.search-box,
+.gate,.empty,.c-path,.dashboard,.daily{border-radius:var(--card-r)}
+.c-card,.mini-card{padding:var(--card-pad)}
+.panel,.c-dash .panel,.profile-head,.profile-stats,.profile-card,.dashboard,.daily{padding:22px 24px}
+.lesson-card,.quiz-card,.auth-card,.td-panel,.gate,.modal{padding:26px 28px}
+.mini-card{min-height:188px}
+@media(max-width:760px){
+ .c-card,.mini-card{padding:var(--card-pad)}
+ .panel,.c-dash .panel{padding:20px}
+ .lesson-card,.quiz-card,.auth-card,.td-panel,.gate,.modal{padding:24px 20px}
+ .mini-card{min-height:0}
+}
+/* Rows / options / search results */
+.q-opt{min-height:56px;border-radius:var(--card-r);padding:13px 16px;font-size:15.5px}
+.search-results button{min-height:52px;padding:10px 14px;border-radius:14px;align-items:center}
+.search-results .sr-type{height:24px;display:inline-flex;align-items:center;padding:0 10px;font-size:12px}
+.rank-row{min-height:var(--ctl)}
+.task-icon,.row-arrow{width:var(--ctl-sm);height:var(--ctl-sm)}
+/* Slide menu links = primary control height */
+.slide-menu a{height:var(--ctl);min-height:var(--ctl);display:flex;align-items:center;
+ padding:0 16px;font-size:15px}
+/* Toast = pill control */
+.toast{min-height:var(--ctl);display:flex;align-items:center;justify-content:center;
+ padding:10px 20px;font-size:14px}
+/* Teardown panel internals */
+.td-prop{border-radius:16px;padding:12px 14px}
+.code-block,.tree,.td-tree-list,.lesson-body .box,.lesson-body .fig,.lesson-body pre,
+.q-feedback,.viewer-body,.auth-error,.auth-ok{border-radius:16px}
+.td-tree-list button{min-height:28px;padding:4px 10px;border-radius:8px}
+/* Book dots: 24px tap target, 9px visual dot */
+.book-dot{width:24px;height:24px;min-height:24px;background:transparent;position:relative}
+.book-dot::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;
+ border-radius:999px;background:var(--line-strong);transform:translate(-50%,-50%);
+ transition:width .25s var(--ease),background-color var(--t-hover) ease}
+.book-dot.on{width:36px;background:transparent}
+.book-dot.on::after{width:22px;background:var(--green)}
+.c-card .pill,.mini-card .pill,.p-headrow .pill,.lesson-pills .pill,.q-top .pill,
+.td-panel .pill,.auth-card .pill,.gate .pill,.result .pill,.c-banner .pill,.c-black .pill,
+.hero-proof .pill,.lcard-pills .pill,.plan-item .pill{padding:0 11px;font-size:12.5px}
+.panel-head .see-all{padding:0 14px}
+.mini-card{min-height:194px}
+@media(max-width:760px){.mini-card{min-height:0}}
+.phone-wrap{padding:20px}
