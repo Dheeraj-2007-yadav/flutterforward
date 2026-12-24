@@ -1,12 +1,12 @@
 "use strict";
 /* FlutterForward — Hero C redesign, migrated from the approved scratch build
-   to the live file structure. Build 1798094000.
+   to the live file structure. Build 1798096000.
    Data: LESSONS meta (40) + lesson 1 inline below; quizzes EN+Hinglish and
    ranks come from data-core.js (verified identical to scratch data, so that
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from data-teardowns.js/.css;
    data-core.js and Firebase also lazy-load off the first paint. Resources UI lives in this file. */
-var FF_V='1798094000';
+var FF_V='1798096000';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 /* Quiz meta inline so home/list/search render without data-core.js;
@@ -65,7 +65,10 @@ var FREE_LESSONS=3, PASS_PERCENT=70;
    Technical terms stay English, as in the Hinglish lesson content. */
 var LESSON_HI=[["Setup aur Tumhari Pehli App", "Flutter install karo, pehla project banao aur apne phone par chalao — main(), runApp(), MaterialApp, Scaffold aur hot reload.", "Is lesson ke end tak tum apni pehli Flutter app apne phone par chala loge."], ["Dart ki Basics", "Flutter ke liye chahiye wali Dart: variables, functions, conditions, loops, lists, maps aur strings.", "Dart wo language hai jisme Flutter apps likhi jati hain. Is lesson ke baad tum simple Dart programs confidence se padh aur likh paoge."], ["Dart OOP + Null Safety", "Asli cheezon ko Dart objects ki tarah model karo — classes, constructors, inheritance — aur null-safe code likho jo crash se bachaye.", "Is lesson ke baad tum student, product ya user jaisi asli cheezon ko Dart objects bana paoge, aur samjhoge ki Dart apps pehle se kam crash kyon hoti hain."], ["Har Cheez Ek Widget Hai", "Asli soch ye hai: har screen widgets ka tree hai. StatelessWidget banao aur chhote widgets jod kar badi screens banao.", "Is lesson ke baad tum kisi bhi screen ko dekh kar bata paoge ki ye kin widgets se bani hai."], ["Layout: Row, Column aur Container", "Row, Column aur Container se UI sajao — axes, alignment, padding, overflow fix, Expanded aur Flexible.", "Is lesson ke baad tum screen par kuch bhi arrange kar paoge — side by side, upar-neeche, ya styled box ke andar."], ["Stack, Scroll aur Responsive UI", "Stack se widgets layer karo, SingleChildScrollView aur Slivers se scroll karo, aur layout phone-tablet dono par fit karo.", "Is lesson ke baad tumhari screens layer hongi, scroll hongi, aur phone-tablet dono par fit hongi — sirf ek size par nahi."], ["App Structure: Bars, Tabs aur Drawers", "Poora app shell banao: AppBar, Drawer, bottom navigation, tabs aur floating action button.", "Is lesson ke baad tum poora app shell bana paoge — top bar, side menu, bottom tabs aur floating button."], ["Navigation aur Routes", "Navigator se screens ke beech jao, data saath bhejo, named routes aur go_router use karo, deep links samjho.", "Is lesson ke baad tum screens ke beech ja paoge, data bhej paoge, aur samjhoge ki links tumhari app kaise kholte hain."], ["Apni App ko Theme Do", "Ek theme, ek jagah se badlo: ThemeData, colors, fonts, light-dark mode, assets aur icons.", "Is lesson ke baad tumhari app har jagah ek jaisi dikhegi — ek theme, ek jagah se change."], ["Design se Code: Figma Basics", "Figma file padho, spacing, color aur type nikalo, aur bina guess kiye design ko Flutter widgets me badlo.", "Is lesson ke baad tum design file padh kar use Flutter widgets me badal paoge — bina guess kiye."], ["Lists aur Grids", "ListView, ListView.builder, GridView, separators aur pull-to-refresh se kitna bhi data dikhao.", "Is lesson ke baad tum kitna bhi data dikha paoge — scrolling lists, grids aur refresh hone wale feeds."], ["Forms aur User Input", "Login-signup screens banao jo input validate karein, focus-keyboard sambhalein aur saaf errors dikhayein.", "Is lesson ke baad tum login-signup screens bana paoge jo input check karein aur saaf error dikhayein."], ["State aur Interactivity", "StatefulWidget aur setState se UI ko taps par react karwao — aur aam setState galtiyon se bacho.", "Is lesson ke baad tumhari app sirf dikhegi nahi — tap par badlegi bhi."], ["Bade Scale par State Sambhalna", "State upar utha kar widgets me share karo, dekho prop drilling kahan toot-ti hai, decision diagram se sahi tareeka chuno.", "Jab ek value poori app ko chahiye ho, to setState akela kaafi nahi rehta."], ["Provider ki Zaroori Baatein", "Shared state ka seedha tareeka: ChangeNotifier, Provider, Consumer, MultiProvider aur notifyListeners flow.", "Shared state ka sabse seedha tareeka — Flutter team ka recommended starting point."], ["Riverpod", "Provider ka modern successor: zyada safe, zyada testable providers jo context par depend nahi karte, async providers ke saath.", "Provider ka modern uttaradhikari — zyada safe, zyada testable, context se azaad."], ["BLoC / Cubit", "Events aur states se business logic ko UI se alag karo — pehle Cubit, phir poora Bloc, badi apps aur teams ke liye.", "Business logic ko UI se alag karne ka sabse sakht, sabse testable tareeka."], ["GetX", "State, navigation aur dependency injection ek package me — aur imaandaar nazar ki GetX kab fayda deta hai, kab nahi.", "Teen tools, ek package — aur ek imaandaar nazar uski keemat par."], ["Dart me Async", "App freeze kiye bina slow kaam ka wait karo: Futures, async/await, error handling aur async flow.", "Kuch kaam time leta hai — network call, file read, database query. Ye lesson dikhata hai ki Dart app freeze kiye bina wait kaise karta hai."], ["JSON Data ke Saath Kaam", "Raw JSON text ko fromJson/toJson se typed Dart models me badlo aur FutureBuilder se safely dikhao.", "APIs JSON me baat karti hain. Ye lesson us raw text ko typed Dart objects me badalta hai jinhe tumhari UI safely use kar sakti hai."], ["APIs se Data Lana", "http se internet se asli data lao-bhejo: GET, POST, loading-error states, Dio interceptors aur safe API keys.", "Yahan tumhari app internet se baat karti hai: asli data andar, asli data bahar, imaandaar loading aur error states ke saath."], ["Streams aur Real-time Data", "Badalte rehne wale data ko suno: Streams, StreamBuilder, broadcast streams aur real-time UI.", "Future ek jawab deta hai. Stream jawab deta rehta hai. Live data — chats, prices, locations — screen tak aise hi pahunchta hai."], ["Data Phone me Save Karna", "SharedPreferences se chhota data restart ke baad bhi bachao — settings screens, save/read flow aur fallbacks.", "App band karo, dobara kholo — settings wahi milni chahiye. Ye lesson chhote data ko restart ke baad bhi bachata hai."], ["Local Database", "Jab key-value storage kaafi na ho: sqflite tables aur CRUD, Hive alternative, aur offline-first soch.", "Settings key-value me fit hoti hain. Asli user data — notes, todos, orders — ko database chahiye. Ye lesson wahi deta hai."], ["Firebase Jodna", "Apne server ke bina asli login aur asli cloud database: Firebase setup, Auth, Firestore CRUD aur security rules.", "Is lesson ke baad tum apni app ko asli login aur asli cloud database de paoge — apna server banaye bina."], ["Firebase Storage aur Push Notifications", "Storage rules ke saath photos cloud me rakho, aur FCM push notifications aur tokens se users tak pahuncho.", "Is lesson ke baad tumhari app photos cloud me rakh payegi aur notifications se users ko bula payegi — app band ho tab bhi."], ["Backend Choices: Supabase aur REST", "Apni app ke liye sahi backend chuno: Firebase vs Supabase vs apna REST server, decision diagram ke saath.", "Is lesson ke baad tum apni app ke liye sahi backend chun paoge — Firebase, Supabase ya apna server — aur wajah bhi bata paoge, guess nahi karna padega."], ["Animations", "UI ko bina overdo kiye zinda feel karwao: implicit animations, AnimatedContainer aur Hero transitions.", "Achhi animation show-off nahi karti — chupchaap user ko batati hai ki abhi kya badla."], ["Explicit Animations", "Motion par poora control: AnimationController, Tweens, Curves, staggered animations — aur dispose kyon zaroori hai.", "Jab poora control chahiye — repeat, reverse, chain ya choreograph — to animation tum khud chalate ho."], ["Custom UI: Painters aur Clippers", "UI ka aakhri 5% khud draw ya cut karo CustomPainter aur ClipPath se — aur jano kab nahi karna chahiye.", "Built-in widgets 95% screens sambhal lete hain. Aakhri 5% ke liye — wave, curve, shape — tum khud draw ya cut karte ho."], ["Performance", "Pehle measure karo, phir fix: DevTools profiling, rebuild ki wajah, const, list performance, isolates aur 60fps checklist.", "Fast apps guess karke nahi banti. Pehle measure karo, phir exactly wahi fix karo jo slow hai."], ["Testing", "Aise vaade likho jinhe computer hamesha check kare: unit tests, widget tests, integration tests aur testable code.", "Test ek vaada hai jo tum ek baar likhte ho: ye chalta rehna chahiye — aur computer use hamesha check karta hai."], ["Device Features", "Flutter UI ko phone hardware se jodo: camera, location, permissions, platform channels aur pub.dev se packages chunna.", "Flutter UI draw karta hai. Phone camera, GPS aur sensors deta hai — packages dono ko jodte hain."], ["Production ki Zaroori Baatein", "Ship karna sirf build nahi hai: security basics, analytics, accessibility, kai languages, icon aur splash.", "Ship karna sirf build nahi hai. Security, measurement, sabke liye access, aur polished pehli impression bhi hai."], ["Mobile se Aage: Web aur Desktop", "Ek codebase, zyada screens: web-desktop builds, responsive se adaptive, aur platform ke farak.", "Ek codebase, zyada screens — lekin phone layout ko chauda kheench dena desktop app nahi hota."], ["App Architecture", "Aisi apps structure karo jo growth me bhi tikti hain: Clean Architecture layers, MVVM, Repository pattern, GetIt aur folder structure.", "Chhoti apps achhe code par chalti hain. Badi apps sirf achhi architecture par tikti hain — ye lesson wahi structure dikhata hai."], ["Ship Karo", "Laptop se stores tak: pro ki tarah debug, release builds, APK vs AAB, store listings aur versioning.", "Jo app koi install hi na kar sake wo app nahi hai — ye lesson tumhare code ko laptop se stores tak le jata hai."], ["Release Engineering", "Boring hisse automate karo: flavors, signing, Fastlane, GitHub Actions ya Codemagic se CI/CD, aur release checklist.", "Ek manual release kaam hai. Dus manual releases galtiyon ka source hain — isliye boring hisse automate karo."], ["Monetization", "Users ko pareshan kiye bina kamao: ads, in-app purchases, subscriptions, pricing aur store policy ke jaal.", "Achhi apps users ko pareshan kiye bina paisa kamati hain — ye lesson imaandaar tareeke batata hai."], ["Job-Ready: Portfolio aur Interviews", "Jo banaya use naukri dilane wale saboot me badlo: portfolio polish, GitHub, resume aur interview prep.", "Tumne course khatam kar liya. Ab jo banaya hai use us saboot me badlo jo tumhe naukri dilaye."]];
 var PHASE_HI=["Dart ki neev aur setup","Core UI banana","State sambhalna","Data aur networking","Backend aur cloud services","Advanced UI aur production ki baatein","Launch aur career ki taiyaari"];
-function isHi(){return typeof state!=="undefined"&&state.lang==="hi"}
+/* Hinglish is scoped to the selected lesson/quiz only: the rest of
+   the site (home, lists, cards, search, navbar) stays English. */
+function isHi(){return typeof state!=="undefined"&&state.lang==="hi"&&
+  /^#\/(lesson|quiz)\//.test(location.hash||"")}
 function T(en,hi){return isHi()?hi:en}
 function lessonTitle(l){return l?(isHi()&&LESSON_HI[l.num-1]?LESSON_HI[l.num-1][0]:l.title):""}
 function lessonDesc(l){return l?(isHi()&&LESSON_HI[l.num-1]?LESSON_HI[l.num-1][1]:l.description):""}
@@ -607,7 +610,7 @@ function searchScope(){
   if(r.name==="resources")return "resources";
   return "all";
 }
-function searchPlaceholder(scope){if(isHi())return {lessons:"Lessons dhundho",quizzes:"Quizzes dhundho",teardowns:"App teardowns dhundho",resources:"Resources dhundho",all:"Lessons, quizzes, teardowns, resources dhundho"}[scope];return {lessons:"Search lessons",quizzes:"Search quizzes",teardowns:"Search app teardowns",resources:"Search resources",all:"Search lessons, quizzes, teardowns, resources"}[scope]}
+function searchPlaceholder(scope){return {lessons:"Search lessons",quizzes:"Search quizzes",teardowns:"Search app teardowns",resources:"Search resources",all:"Search lessons, quizzes, teardowns, resources"}[scope]}
 function openSearch(){var o=$("#search-overlay");clearTimeout(_searchTimer);
   o.classList.remove("closing");o.classList.add("show","fresh");
   var i=$("#search-input");i.value="";
@@ -651,11 +654,11 @@ function renderSearch(q){
   function match(text){return !q||text.toLowerCase().indexOf(q)>=0}
   if(scope==="all"||scope==="lessons")
     LESSONS.forEach(function(l){if(match(l.title+" "+l.description+" "+lessonTitle(l)+" "+lessonDesc(l)+" lesson "+l.num))
-      items.push({t:"Lesson "+l.num+": "+lessonTitle(l),type:"Lesson",href:"#/lesson/"+l.num})});
+      items.push({t:"Lesson "+l.num+": "+l.title,type:"Lesson",href:"#/lesson/"+l.num})});
   if(scope==="all"||scope==="quizzes")
     QUIZZES.forEach(function(qz,i){var l=LESSONS[i]||{};
       if(match(qz.title+" "+(l.title||"")+" "+(l.description||"")+" quiz "+(i+1)))
-      items.push({t:"Quiz "+(i+1)+": "+lessonTitle(l),type:"Quiz",href:"#/quiz/"+(i+1)})});
+      items.push({t:"Quiz "+(i+1)+": "+(l.title||""),type:"Quiz",href:"#/quiz/"+(i+1)})});
   if(scope==="all"||scope==="teardowns")
     Object.keys(TEARDOWN_APPS).forEach(function(app){
       var screens=TEARDOWN_APPS[app].map(function(x){return x[1]}).join(" ");
@@ -669,7 +672,7 @@ function renderSearch(q){
     var attr=it.resource?'data-resource-open="'+esc(it.resource)+'"':'data-href="'+it.href+'"';
     return '<button style="--i:'+Math.min(i,8)+'" '+attr+'><span class="sr-title">'+esc(it.t)+
       '</span><span class="sr-type">'+it.type+"</span></button>"}).join("")
-    :'<div class="search-empty"><p class="empty" style="padding:18px 12px">' +T("No matches.","Kuch nahi mila.")+'</p></div>');
+    :'<div class="search-empty"><p class="empty" style="padding:18px 12px">' +"No matches."+'</p></div>');
   Array.prototype.forEach.call($("#search-results").querySelectorAll("button[data-href],button[data-resource-open]"),function(b,i){
     b.onclick=function(){closeSearch();
       if(b.getAttribute("data-resource-open"))openResource(b.getAttribute("data-resource-open"));
@@ -1073,19 +1076,6 @@ function bookSyncNav(){
   var sw=$("#bookSheetWrap");
   if(sw){sw.classList.toggle("book-at-start",cur===0);
     sw.classList.toggle("book-at-end",cur===total-1)}
-  var dots=$("#bookDots");
-  if(dots){
-    if(dots.children.length!==total){
-      var h="";
-      for(var i=0;i<total;i++)h+='<button type="button" class="book-dot'+
-        '" data-pg="'+i+'" aria-label=""+T("Go to page ","Page par jao ")+"'+(i+1)+'"></button>';
-      dots.innerHTML=h;
-      Array.prototype.forEach.call(dots.querySelectorAll(".book-dot"),function(b){
-        b.onclick=function(){bookGoTo(parseInt(b.getAttribute("data-pg"),10))}});
-    }
-    Array.prototype.forEach.call(dots.children,function(b,i){
-      b.classList.toggle("on",i===cur)});
-  }
 }
 function bookRenderPage(){
   var si=$("#bookSheetInner");if(!si||!_book.pages.length)return;
@@ -1228,7 +1218,7 @@ function viewLesson(num){
    '<span class="book-zone-ind book-zone-ind--next" aria-hidden="true">›</span></div>'+
    '<div class="book-footer">'+
    '<button type="button" class="btn btn-quiet book-nav-btn" id="book-prev">← '+T("Previous page","Pichhla page")+'</button>'+
-   '<div class="book-foot-center"><div class="book-dots" id="bookDots"></div>'+
+   '<div class="book-foot-center">'+
    '<span class="page-ind" id="bookPageLabel"></span></div>'+
    '<button type="button" class="btn book-nav-btn" id="book-next">'+T("Next page →","Agla page →")+'</button>'+
    "</div></div>";
@@ -1381,8 +1371,7 @@ function viewQuizzes(){
   }).join("");
   return '<div class="p-wrap"><div class="p-headrow"><h1>Quizzes</h1>'+
    '<span class="pill">40 quizzes · '+T("10 questions each","har ek me 10 sawal")+'</span>'+
-   '<div class="p-head-actions p-head-actions-wide">'+langToggleHtml()+
-   '<span class="progress-pill"><span><b>'+passed+"</b> / "+QUIZZES.length+T(" passed"," pass")+'</span>'+
+   '<div class="p-head-actions p-head-actions-wide">'+'<span class="progress-pill"><span><b>'+passed+"</b> / "+QUIZZES.length+T(" passed"," pass")+'</span>'+
    '<span class="progress-track" role="progressbar" aria-valuenow="'+pct+
    '" aria-valuemin="0" aria-valuemax="100" aria-label="Quiz progress">'+
    '<span class="progress-fill" style="width:'+pct+'%"></span></span></span>'+
@@ -1443,7 +1432,7 @@ function viewQuiz(kind){
     var cls="q-opt";
     if(s.picked!=null){if(i===q.answer)cls+=" correct";else if(i===s.picked)cls+=" wrong"}
     return '<button class="'+cls+'" data-opt="'+i+'"'+(s.picked!=null?" disabled":"")+
-     ' aria-label="Option '+"ABCD"[i]+": "+esc(o)+'" aria-keyshortcuts="'+(i+1)+'">'+
+     ' aria-label="Option '+"ABCD"[i]+": "+esc(o)+'">'+
      '<span class="q-letter" aria-hidden="true">'+"ABCD"[i]+"</span><span>"+esc(o)+"</span></button>";
   }).join("");
   var feedback="";
@@ -1461,8 +1450,7 @@ function viewQuiz(kind){
    '" aria-valuemin="0" aria-valuemax="100" aria-label="Quiz progress"><div class="progress-fill" style="width:'+
    pct+'%"></div></div><span>'+answered+T(" of "," / ")+s.questions.length+T(" answered"," jawab diye")+"</span></div>"+
    '<p class="q-text">'+esc(q.q)+'</p><div class="q-options">'+opts+"</div>"+
-   (s.picked==null?'<p class="q-key-hint">'+
-     (state.lang==="hi"?"Jawab ke liye keyboard par 1\u20134 dabao":"Press 1\u20134 on your keyboard to answer")+"</p>":"")+
+   
    feedback+"</section></div>";
 }
 function quizResult(s){
@@ -1576,20 +1564,6 @@ function bindQuiz(kind){
     _quizSwapNext=true;render();window.scrollTo({top:0,behavior:"instant"})};
 }
 
-/* B8: quiz keyboard 1-4 answers the current question. */
-document.addEventListener("keydown",function(e){
-  if(e.ctrlKey||e.metaKey||e.altKey)return;
-  var n=parseInt(e.key,10);
-  if(!(n>=1&&n<=4))return;
-  var t=e.target;
-  if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;
-  if($("#modal-veil").classList.contains("show")||
-     $("#search-overlay").classList.contains("show"))return;
-  var s=state.quiz;
-  if(!s||s.picked!=null||s.idx>=s.questions.length)return;
-  var b=document.querySelector('[data-opt="'+(n-1)+'"]');
-  if(b&&!b.disabled){e.preventDefault();b.click()}
-});
 
 /* ---------- teardowns ---------- */
 function tdApps(){return Object.keys(TEARDOWN_APPS)}
@@ -2447,8 +2421,7 @@ function render(){
   var _authFocus=captureAuthDraft();
   appEl.innerHTML=html;
   if(r.name==="lesson")bindLesson(r.arg);
-  if(r.name==="quizzes")bindQuizLang();
-  if(r.name==="quiz")bindQuiz(r.arg);
+    if(r.name==="quiz")bindQuiz(r.arg);
   if(r.name==="teardowns"||r.name==="teardown")bindTeardowns();
   if(r.name==="resources")bindResources();
   if(r.name==="profile"){bindProfile();restoreAuthDraft(_authFocus)}

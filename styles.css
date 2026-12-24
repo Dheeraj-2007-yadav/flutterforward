@@ -948,9 +948,6 @@ a.mini-card:hover .mini-arrow{background:#14161A;color:#fff}
 .book-nav-btn{height:44px;padding:0 20px;font-size:14.5px;flex:none}
 .book-nav-btn[disabled]{opacity:.4;cursor:default}
 .book-foot-center{display:flex;align-items:center;gap:14px;min-width:0}
-.book-dots{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center}
-.book-dot{width:9px;height:9px;min-height:9px;border-radius:999px;padding:0;background:var(--line-strong);flex:none}
-.book-dot.on{background:var(--green);transform:scale(1.35)}
 .book-zone-ind{position:absolute;top:50%;transform:translateY(-50%);z-index:4;pointer-events:none;
  user-select:none;color:var(--faint);font-size:26px;line-height:1;font-weight:600}
 .book-zone-ind--prev{left:12px}
@@ -1007,7 +1004,6 @@ a.mini-card:hover .mini-arrow{background:#14161A;color:#fff}
  .book-nav-btn{padding:0 12px;font-size:13.5px}
  .page-ind{white-space:nowrap;padding:8px 11px;font-size:12.5px}
  .book-foot-center{gap:9px}
- .book-dots{display:none}
  .phone{width:min(320px,100%)}
  .phone-screen{height:556px}
 }
@@ -1212,10 +1208,6 @@ a.c-card:active,a.mini-card:active{transform:scale(.99)}
 .toast{transform:translate(-50%,14px) scale(.97);
  transition:opacity .22s ease,transform .26s var(--ease-pop)}
 .toast.show{transform:translate(-50%,0) scale(1)}
-.book-dot{transition:width .25s var(--ease),background-color var(--t-hover) ease,
- transform var(--t-press) var(--ease)}
-.book-dot.on{transform:none;width:22px}
-.book-dot:active{transform:scale(.85)}
 .book-zone-ind{transition:opacity var(--t-hover) ease}
 .page-ind.label-pop{animation:labelPop .25s var(--ease-pop)}
 @keyframes labelPop{0%{transform:scale(.92)}100%{transform:scale(1)}}
@@ -1396,12 +1388,6 @@ a.c-card:active,a.mini-card:active{transform:scale(.99)}
  padding:0 16px;flex:none}
 .td-tree-list button{min-height:28px;padding:4px 10px;border-radius:8px}
 /* Book dots: 24px tap target, 9px visual dot */
-.book-dot{width:24px;height:24px;min-height:24px;background:transparent;position:relative}
-.book-dot::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;
- border-radius:999px;background:var(--line-strong);transform:translate(-50%,-50%);
- transition:width .25s var(--ease),background-color var(--t-hover) ease}
-.book-dot.on{width:36px;background:transparent}
-.book-dot.on::after{width:22px;background:var(--green)}
 .c-card .pill,.mini-card .pill,.p-headrow .pill,.lesson-pills .pill,.q-top .pill,
 .td-panel .pill,.auth-card .pill,.gate .pill,.result .pill,.c-banner .pill,.c-black .pill,
 .hero-proof .pill,.lcard-pills .pill,.plan-item .pill{padding:0 11px;font-size:12.5px}
@@ -1533,8 +1519,6 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
  border-radius:999px;background:var(--tint);border:1px solid var(--line);
  font-size:13.5px;font-weight:600;color:var(--ink);width:auto;
  display:inline-flex;align-items:center;justify-content:center}
-/* B8 quiz keyboard hint */
-.q-key-hint{margin:14px 2px 0;font-size:12.5px;color:var(--muted);font-weight:500}
 /* B4 mobile bottom nav (mobile only; hidden while reading a lesson) */
 .bottom-nav{display:none}
 @media(max-width:760px){
