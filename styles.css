@@ -1630,3 +1630,43 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
    scroll-x outer container. */
 .filter-row .filter-btn:focus-visible,.td-screen-tabs .td-tab-btn:focus-visible,
 .lang-toggle button:focus-visible{outline-offset:-2px}
+
+/* ===== Teardown desktop scroll 1798086000 (mobile <=860 untouched) =====
+   Phone sticky bina background card; description panel sticky + apna
+   scroll; panel head (Selected part + Next part) chipka rehta hai. */
+@media (min-width:861px){
+ .td-cols{grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
+ .phone-wrap{position:sticky;top:74px;background:transparent;border:0;
+  box-shadow:none;padding:0;border-radius:0}
+ [data-theme="dark"] .phone-wrap{border:0;box-shadow:none}
+ .phone{margin:0 auto;box-shadow:var(--shadow)}
+ [data-theme="dark"] .phone{box-shadow:none}
+ /* Phone ek hi frame me complete fit: navbar+title+tabs ke neeche
+    jitni height bachi, phone utna hi proportionally shrink hota hai
+    (natural height 614px; lambi screen par scale 1, koi crop nahi). */
+ .td-cols{--td-avail:calc(100dvh - 262px);
+  --td-scale:min(1,calc(var(--td-avail) / 614px))}
+ .phone-wrap{height:calc(614px * var(--td-scale))}
+ .phone{transform:scale(var(--td-scale));transform-origin:top center}
+ .td-panel{position:sticky;top:74px;
+  height:calc(100dvh - 252px);min-height:min(460px,calc(100dvh - 262px));
+  max-height:760px;
+  overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
+ .td-panel::-webkit-scrollbar{width:10px}
+ .td-panel::-webkit-scrollbar-track{background:transparent}
+ .td-panel::-webkit-scrollbar-thumb{background:var(--muted);
+  border-radius:99px;border:2px solid var(--surface)}
+ .td-panel-head{position:sticky;top:-27px;z-index:3;background:var(--surface);
+  padding:16px 0 12px;margin-top:-16px;border-bottom:1px solid var(--line)}
+ .td-panel .code-block,.td-tree-list{overscroll-behavior:contain}
+}
+/* Short desktop screens: header compact, phone ko zyada height.
+   Back link navbar se milta hai; title/tabs rehte hain. */
+@media (min-width:861px) and (max-height:720px){
+ .p-wrap:has(.td-cols) .back-link{display:none}
+ .p-wrap:has(.td-cols) .p-headrow{margin-bottom:10px}
+ .p-wrap:has(.td-cols) .td-screen-tabs{margin-bottom:10px}
+ .td-cols{--td-avail:calc(100dvh - 196px)}
+ .td-panel{height:calc(100dvh - 186px)}
+}
