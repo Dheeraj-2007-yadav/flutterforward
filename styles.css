@@ -1633,7 +1633,7 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
 
 /* ===== Teardown desktop scroll 1798086000 (mobile <=860 untouched) =====
    Phone sticky bina background card; description panel sticky + apna
-   scroll; panel head (Selected part + Next part) chipka rehta hai. */
+   scroll; panel head (Next part) chipka rehta hai. */
 @media (min-width:861px){
  .td-cols{grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
  .phone-wrap{position:sticky;top:74px;background:transparent;border:0;
@@ -1679,14 +1679,13 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
 @media (min-width:861px){
  body:has(.td-detail){height:100dvh;overflow:hidden}
  body:has(.td-detail) .topbar-in{max-width:none;height:54px;padding:0 20px}
- body:has(.td-detail) .nav-links{display:none}
  body:has(.td-detail) main{padding:0}
  body:has(.td-detail) .wrap{max-width:none;padding:0 20px}
  .td-detail{margin:0}
  .td-slimbar{position:fixed;top:8px;left:50%;transform:translateX(-50%);
   z-index:41;display:flex;align-items:center;gap:14px;
   max-width:calc(100vw - 520px);pointer-events:auto}
- .td-slimbar .back-link,.td-slimbar .p-head-actions{display:none}
+ .td-slimbar .p-head-actions{display:none}
  .td-slimbar .p-headrow{margin:0;flex-wrap:nowrap;flex:none;min-width:0}
  .td-slimbar .p-headrow h1{font-size:17px;white-space:nowrap}
  .td-slimbar .td-screen-tabs{margin:0;flex:0 1 auto;min-width:0}
@@ -1704,10 +1703,67 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
   min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
  .td-detail .gate{height:calc(100dvh - 86px);margin-top:16px}
 }
-@media (min-width:861px) and (max-width:1250px){
+@media (min-width:861px) and (max-width:1400px){
  .td-slimbar .p-headrow .pill{display:none}
 }
 @media (min-width:861px) and (max-width:1050px){
  .td-slimbar{gap:10px;max-width:calc(100vw - 500px)}
  .td-slimbar .p-headrow h1{font-size:15px}
 }
+
+/* ===== Teardown slim-bar fixes + navbar morph 1798089000 =====
+   Desktop >=861 only; mobile <=860 keeps its in-flow back link + sheet
+   (only that tag is gone there, via markup).
+   Centre nav links and title+tabs crossfade/slide/scale in the same
+   row; the topbar frame expands/contracts instead of jumping. */
+@media (min-width:861px){
+ .topbar-in{transition:max-width .34s var(--ease),padding .34s var(--ease),
+  height .34s var(--ease)}
+ body:has(.td-detail) .topbar-in{max-width:100vw}
+ /* Back button in the slim bar: same 38px pill as every back link. */
+ .td-slimbar{gap:12px}
+ /* .p-wrap prefix: beats the short-height rule that hid the old
+    in-flow back link and added headrow/tabs margins (slim h48).
+    Ghost clone sits on body (outside .p-wrap) during exit, so it
+    needs the same rule or its back label wraps mid-exit. */
+ .p-wrap .td-slimbar .back-link,.td-slim-ghost .back-link{
+  display:inline-flex;margin:0;flex:none;white-space:nowrap}
+ .p-wrap .td-slimbar .p-headrow,.p-wrap .td-slimbar .td-screen-tabs{
+  margin:0}
+ /* Page-enter transform on .td-detail would trap the fixed slim bar
+    inside it (bar at y=88, then snapping to y=8 when the animation
+    ends). Animate the columns instead; the bar stays viewport-fixed
+    and runs its own enter morph. */
+ #app.page-enter>.td-detail{animation:none}
+ #app.page-enter>.td-detail .td-cols,
+ #app.page-enter>.td-detail .gate{animation:pageIn var(--t-page) var(--ease) backwards}
+ .td-slimbar.td-slim-in{animation:tdSlimIn .34s var(--ease) .03s both}
+ .td-slimbar.td-slim-ghost{pointer-events:none;z-index:41;
+  animation:tdSlimOut .3s var(--ease) both}
+}
+@media (min-width:1081px){
+ .td-slimbar{max-width:calc(100vw - 400px)}
+ .nav-links{transition:opacity .3s var(--ease),transform .3s var(--ease),
+  visibility 0s}
+ body:has(.td-detail) .nav-links{opacity:0;visibility:hidden;
+  pointer-events:none;transform:translate(-50%,-7px) scale(.96);
+  transition:opacity .26s var(--ease),transform .26s var(--ease),
+  visibility 0s .26s}
+ body:has(.td-detail) .nav-links a{pointer-events:none}
+}
+@media (min-width:861px) and (max-width:1080px){
+ /* Menu button is present here: back pill goes icon-only so title and
+    tabs keep their room (aria-label/title still name it). */
+ .td-slimbar .td-back{width:38px;padding:0;justify-content:center}
+ .td-slimbar .td-back-label{display:none}
+}
+@keyframes tdSlimIn{
+ from{opacity:var(--td-slim-from,0);transform:translate(-50%,7px) scale(.97)}
+ to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes tdSlimOut{
+ from{opacity:var(--td-ghost-from,1);
+  transform:var(--td-ghost-transform,translate(-50%,0) scale(1))}
+ to{opacity:0;transform:translate(-50%,-7px) scale(.97)}}
+/* Direct load on a teardown: no morph behind the font gate. */
+html.ff-td-instant .nav-links,html.ff-td-instant .topbar-in{
+ transition:none!important}
