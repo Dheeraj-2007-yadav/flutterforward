@@ -1,12 +1,12 @@
 "use strict";
 /* FlutterForward — Hero C redesign, migrated from the approved scratch build
-   to the live file structure. Build 1798089000.
+   to the live file structure. Build 1798090000.
    Data: LESSONS meta (40) + lesson 1 inline below; quizzes EN+Hinglish and
    ranks come from data-core.js (verified identical to scratch data, so that
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from data-teardowns.js/.css;
    data-core.js and Firebase also lazy-load off the first paint. Resources UI lives in this file. */
-var FF_V='1798089000';
+var FF_V='1798090000';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 /* Quiz meta inline so home/list/search render without data-core.js;
@@ -588,9 +588,23 @@ $("#slide-menu").addEventListener("click",function(e){if(e.target.closest("a"))c
 
 /* ---------- search ---------- */
 var _searchTimer=null,_searchIdx=-1;
+function searchScope(){
+  var r=parseRoute();
+  if(r.name==="lessons"||r.name==="lesson")return "lessons";
+  if(r.name==="quizzes"||r.name==="quiz")return "quizzes";
+  if(r.name==="teardowns"||r.name==="teardown")return "teardowns";
+  if(r.name==="resources")return "resources";
+  return "all";
+}
+var SEARCH_PLACEHOLDERS={lessons:"Search lessons",quizzes:"Search quizzes",
+ teardowns:"Search app teardowns",resources:"Search resources",
+ all:"Search lessons, quizzes, teardowns, resources"};
 function openSearch(){var o=$("#search-overlay");clearTimeout(_searchTimer);
   o.classList.remove("closing");o.classList.add("show","fresh");
-  var i=$("#search-input");i.value="";renderSearch("");
+  var i=$("#search-input");i.value="";
+  i.placeholder=SEARCH_PLACEHOLDERS[searchScope()];
+  i.setAttribute("aria-label",i.placeholder);
+  renderSearch("");
   setTimeout(function(){o.classList.remove("fresh")},500);
   setTimeout(function(){i.focus()},30)}
 function closeSearch(){var o=$("#search-overlay");
@@ -603,7 +617,7 @@ $("#search-btn").addEventListener("click",openSearch);
 $("#search-overlay").addEventListener("click",function(e){if(e.target===this)closeSearch()});
 $("#search-input").addEventListener("input",function(){renderSearch(this.value)});
 function setSearchIdx(i){
-  var btns=$("#search-results").querySelectorAll("button[data-href]");
+  var btns=$("#search-results").querySelectorAll("button[data-href],button[data-resource-open]");
   if(!btns.length){_searchIdx=-1;return}
   _searchIdx=((i%btns.length)+btns.length)%btns.length;
   Array.prototype.forEach.call(btns,function(b,j){
@@ -619,36 +633,52 @@ document.addEventListener("keydown",function(e){
   if(e.key==="ArrowDown"){e.preventDefault();setSearchIdx(_searchIdx+1)}
   else if(e.key==="ArrowUp"){e.preventDefault();setSearchIdx(_searchIdx-1)}
   else if(e.key==="Enter"){
-    var btns=$("#search-results").querySelectorAll("button[data-href]");
+    var btns=$("#search-results").querySelectorAll("button[data-href],button[data-resource-open]");
     var b=btns[_searchIdx>=0?_searchIdx:0];
-    if(b){e.preventDefault();closeSearch();
-      location.hash=b.getAttribute("data-href")}}
+    if(b){e.preventDefault();b.click()}}
 });
 function renderSearch(q){
-  q=q.trim().toLowerCase();var items=[];
-  LESSONS.forEach(function(l){if(!q||(l.title+" "+l.description).toLowerCase().indexOf(q)>=0)
-    items.push({t:"Lesson "+l.num+": "+l.title,type:"Lesson",href:"#/lesson/"+l.num})});
-  QUIZZES.forEach(function(qz,i){if(q&&(qz.title).toLowerCase().indexOf(q)>=0)
-    items.push({t:qz.title.replace(/^Quiz:\s*/,"Quiz "+(i+1)+": "),type:"Quiz",href:"#/quiz/"+(i+1)})});
-  Object.keys(TEARDOWN_APPS).forEach(function(app){if(!q||app.toLowerCase().indexOf(q)>=0)
-    items.push({t:app+" teardown",type:"Teardown",href:"#/teardown/"+encodeURIComponent(app)})});
-  RESOURCES.forEach(function(r){if(q&&r.title.toLowerCase().indexOf(q)>=0)
-    items.push({t:r.title,type:"Resource",href:"#/resources"})});
+  q=q.trim().toLowerCase();var scope=searchScope(),items=[];
+  function match(text){return !q||text.toLowerCase().indexOf(q)>=0}
+  if(scope==="all"||scope==="lessons")
+    LESSONS.forEach(function(l){if(match(l.title+" "+l.description+" lesson "+l.num))
+      items.push({t:"Lesson "+l.num+": "+l.title,type:"Lesson",href:"#/lesson/"+l.num})});
+  if(scope==="all"||scope==="quizzes")
+    QUIZZES.forEach(function(qz,i){var l=LESSONS[i]||{};
+      if(match(qz.title+" "+(l.title||"")+" "+(l.description||"")+" quiz "+(i+1)))
+      items.push({t:qz.title.replace(/^Quiz:\s*/,"Quiz "+(i+1)+": "),type:"Quiz",href:"#/quiz/"+(i+1)})});
+  if(scope==="all"||scope==="teardowns")
+    Object.keys(TEARDOWN_APPS).forEach(function(app){
+      var screens=TEARDOWN_APPS[app].map(function(x){return x[1]}).join(" ");
+      if(match(app+" "+(TD_CATEGORIES[app]||"")+" "+screens+" teardown"))
+      items.push({t:app+" teardown",type:"Teardown",href:"#/teardown/"+encodeURIComponent(app)})});
+  if(scope==="all"||scope==="resources")
+    RESOURCES.forEach(function(r){if(match(r.title+" "+r.cat+" "+r.kind+" resource"))
+      items.push({t:r.title,type:"Resource",resource:r.title})});
   items=items.slice(0,14);_searchIdx=-1;
-  var popular=["Hot reload","Widget","Row","Navigation","State","Provider"];
+  var popularByScope={
+    lessons:["Hot reload","Widget","Row","Navigation","State","Provider"],
+    quizzes:["Widget","Layout","Navigation","State","Provider","Animation"],
+    teardowns:["WhatsApp","Instagram","Gmail","Spotify","Chat","Utility"],
+    resources:["Cheat sheet","Notes","Guide","Checklist","Widget","State"],
+    all:["Hot reload","Widget","Row","Navigation","State","Provider"]};
+  var popular=popularByScope[scope];
   var popularHtml='<div class="search-popular"><p class="sp-label">Popular</p>'+
    '<div class="search-chips">'+popular.map(function(c){
      return '<button type="button" class="search-chip" data-search-chip="'+c+'">'+c+"</button>"}).join("")+
    "</div></div>";
   $("#search-results").innerHTML=(items.length?(!q?popularHtml:"")+items.map(function(it,i){
-    return '<button style="--i:'+Math.min(i,8)+'" data-href="'+it.href+'"><span class="sr-title">'+esc(it.t)+
+    var attr=it.resource?'data-resource-open="'+esc(it.resource)+'"':'data-href="'+it.href+'"';
+    return '<button style="--i:'+Math.min(i,8)+'" '+attr+'><span class="sr-title">'+esc(it.t)+
       '</span><span class="sr-type">'+it.type+"</span></button>"}).join("")
     :'<div class="search-empty"><p class="empty" style="padding:18px 12px">No matches. Try a popular topic:</p>'+
      '<div class="search-chips">'+popular.map(function(c){
        return '<button type="button" class="search-chip" data-search-chip="'+c+'">'+c+"</button>"}).join("")+
      "</div></div>");
-  Array.prototype.forEach.call($("#search-results").querySelectorAll("button[data-href]"),function(b,i){
-    b.onclick=function(){closeSearch();location.hash=b.getAttribute("data-href")};
+  Array.prototype.forEach.call($("#search-results").querySelectorAll("button[data-href],button[data-resource-open]"),function(b,i){
+    b.onclick=function(){closeSearch();
+      if(b.getAttribute("data-resource-open"))openResource(b.getAttribute("data-resource-open"));
+      else location.hash=b.getAttribute("data-href")};
     b.onmouseenter=function(){setSearchIdx(i)}});
   Array.prototype.forEach.call($("#search-results").querySelectorAll("[data-search-chip]"),function(b){
     b.onclick=function(){var i=$("#search-input");
@@ -1992,10 +2022,8 @@ function bindTeardowns(){
 /* ---------- resources ---------- */
 function viewResources(){
   var cats=["All","Cheat sheet","Notes","Guide","Checklist"];
-  var q=state.resQuery.toLowerCase();
   var items=RESOURCES.filter(function(r){
-    return (state.resFilter==="All"||r.cat===state.resFilter)&&
-      (!q||r.title.toLowerCase().indexOf(q)>=0)});
+    return state.resFilter==="All"||r.cat===state.resFilter});
   var useFor={"Cheat sheet":"For quick revision","Notes":"For revision notes",
    "Guide":"Step-by-step guide","Checklist":"Tick-off checklist"};
   var rows=items.map(function(r,i){
@@ -2008,32 +2036,28 @@ function viewResources(){
   }).join("");
   return '<div class="p-wrap"><div class="p-headrow"><h1>Resources</h1>'+
    '<div class="p-head-actions"><span class="pill neutral">Demo until launch</span></div></div>'+
-   '<div class="res-tools"><input class="search-input" id="res-search" type="search" '+
-   'placeholder="Search resources" value="'+esc(state.resQuery)+'" aria-label="Search resources">'+
+   '<div class="res-tools">'+
    '<div class="filter-row" role="group" aria-label="Filter resources">'+
    cats.map(function(c){return '<button class="filter-btn'+(state.resFilter===c?" active":"")+
      '" data-res-filter="'+c+'">'+c+"</button>"}).join("")+"</div></div>"+
    (rows?'<div class="card-grid">'+rows+"</div>"
-     :'<p class="empty">Nothing matches. Clear the search or pick another category.</p>')+"</div>";
+     :'<p class="empty">Nothing matches. Pick another category.</p>')+"</div>";
+}
+function openResource(title){
+  $("#modal-box").className="modal viewer-modal";
+  showModal("<h2>"+esc(title)+"</h2>"+
+   "<p>Demo resource. The in-site viewer opens the real file here after launch \u2014 no download links leave the site.</p>"+
+   '<div class="viewer-body">Viewer preview<br><span class="note">Pages render inside FlutterForward.</span></div>'+
+   '<div class="modal-actions"><button class="btn btn-quiet" id="m-close">Close</button></div>');
+  $("#m-close").onclick=hideModal;
 }
 function bindResources(){
-  var input=$("#res-search");
-  if(input)input.addEventListener("input",function(){
-    state.resQuery=this.value;var pos=this.selectionStart;render();
-    var n=$("#res-search");n.focus();n.setSelectionRange(pos,pos)});
   Array.prototype.forEach.call(document.querySelectorAll("[data-res-filter]"),function(b){
     b.onclick=function(){if(state.resFilter===b.getAttribute("data-res-filter"))return;
       capturePill(b);_animCardsNext=true;
       state.resFilter=b.getAttribute("data-res-filter");render()}});
   Array.prototype.forEach.call(document.querySelectorAll("[data-resource]"),function(b){
-    b.onclick=function(){
-      $("#modal-box").className="modal viewer-modal";
-      showModal("<h2>"+esc(b.getAttribute("data-resource"))+"</h2>"+
-       "<p>Demo resource. The in-site viewer opens the real file here after launch — no download links leave the site.</p>"+
-       '<div class="viewer-body">Viewer preview<br><span class="note">Pages render inside FlutterForward.</span></div>'+
-       '<div class="modal-actions"><button class="btn btn-quiet" id="m-close">Close</button></div>');
-      $("#m-close").onclick=hideModal;
-    }});
+    b.onclick=function(){openResource(b.getAttribute("data-resource"))}});
 }
 
 /* ---------- profile and auth ---------- */
