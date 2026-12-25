@@ -1808,7 +1808,7 @@ html.ff-td-instant .nav-links,html.ff-td-instant .topbar-in{
  .book-zone-ind--next{right:6px}
 }
 
-/* Lesson cover B (centered) 1798104000: phase pill, LESSON nn/40,
+/* Lesson cover B (centered) 1798105000: phase pill, LESSON nn/40,
    centered title/desc, 2x2 numbered learn cards, meta foot.
    Fixed max-widths so language swap cannot resize the cover. */
 .book-cover-b{align-items:center;text-align:center;padding-top:6px}
@@ -1835,4 +1835,15 @@ html.ff-td-instant .nav-links,html.ff-td-instant .topbar-in{
  .book-cover-grid{grid-template-columns:1fr;margin-top:24px;gap:10px}
  .book-cover-card{padding:15px 16px;font-size:14.5px}
  .book-cover-foot{padding-top:22px}
+}
+
+/* Cover B all parts 1798105000: 4-6 parts listed, compact rows so
+   cover fits without clip/scroll at any count. */
+.book-cover-grid-5,.book-cover-grid-6{margin-top:24px;gap:10px}
+.book-cover-grid-5 .book-cover-card,.book-cover-grid-6 .book-cover-card{padding:14px 18px;font-size:14.5px}
+.book-cover-grid-5 .book-cover-card:last-child{grid-column:1/-1}
+@media(max-width:760px){
+ .book-cover-grid-5,.book-cover-grid-6{margin-top:18px;gap:8px}
+ .book-cover-grid-5 .book-cover-card,.book-cover-grid-6 .book-cover-card{padding:10px 14px;font-size:13.5px;border-radius:14px}
+ .book-cover-grid-4 .book-cover-card{padding:13px 16px}
 }
