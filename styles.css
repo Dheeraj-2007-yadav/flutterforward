@@ -1847,3 +1847,56 @@ html.ff-td-instant .nav-links,html.ff-td-instant .topbar-in{
  .book-cover-grid-5 .book-cover-card,.book-cover-grid-6 .book-cover-card{padding:10px 14px;font-size:13.5px;border-radius:14px}
  .book-cover-grid-4 .book-cover-card{padding:13px 16px}
 }
+
+/* ===== Live-test issue fixes 1798106000 ===== */
+/* 1. Teardown slim bar: reserve real room for wordmark (left) and
+   search/theme/profile (right) so tabs never collide or cover search.
+   Tabs scroll inside their connected pill instead. */
+@media (min-width:861px){
+ body:has(.td-detail) .topbar{z-index:42}
+ .td-slimbar{max-width:calc(100vw - 680px);min-width:0}
+ .td-slimbar .p-headrow{flex:none;min-width:0}
+ .td-slimbar .p-headrow .pill{display:none}
+ .td-slimbar .p-headrow h1{max-width:260px;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+ .td-slimbar .td-screen-tabs{flex:1 1 auto;min-width:0}
+}
+@media (min-width:861px) and (max-width:1400px){
+ .td-slimbar .td-back{width:38px;padding:0;justify-content:center}
+ .td-slimbar .td-back-label{display:none}
+ .td-slimbar .td-tab-count{display:none}
+ .td-slimbar .p-headrow h1{max-width:200px}
+}
+@media (min-width:861px) and (max-width:1080px){
+ .td-slimbar{max-width:calc(100vw - 560px)}
+ .td-slimbar .p-headrow h1{max-width:150px;font-size:14px}
+}
+/* 4. Cards: equal height per row + badge row reserved so titles align
+   whether or not a card carries a Done/Current badge. */
+.card-grid,.c-cards{align-items:stretch}
+.mini-card,.c-card{height:100%}
+.mini-top{min-height:30px}
+.c-card .pill{min-height:30px;display:inline-flex;align-items:center}
+.c-card .pill-placeholder{visibility:hidden}
+/* 5. Teardown panel: Previous + part number; one scrollbar only
+   (panel scrolls, code/tree grow to full height inside it). */
+.td-panel-head{flex-wrap:wrap}
+.td-part-count{display:inline-flex;align-items:center;height:30px;
+ padding:0 12px;border-radius:999px;background:var(--green-soft);
+ color:var(--green);font-size:12.5px;font-weight:800;white-space:nowrap;
+ font-variant-numeric:tabular-nums}
+.td-prev-part{margin-left:auto;height:var(--ctl-sm,38px);
+ min-height:var(--ctl-sm,38px);padding:0 14px;border-radius:999px;
+ background:var(--tint);border:1px solid var(--line);font-size:13.5px;
+ font-weight:700;color:var(--ink);flex:none;
+ transition:transform var(--t-press,.12s) var(--ease,ease),
+  border-color var(--t-hover,.18s) ease}
+.td-prev-part:hover{border-color:var(--line-strong)}
+.td-prev-part:active{transform:scale(.96)}
+.td-panel-head .td-next-part{margin-left:0}
+.td-panel .code-block{max-height:none;overflow:visible}
+.td-tree-list{max-height:none;overflow:visible}
+@media (max-width:480px){
+ .td-prev-part,.td-panel-head .td-next-part{padding:0 11px;font-size:13px}
+ .td-part-count{padding:0 9px;font-size:12px}
+}
