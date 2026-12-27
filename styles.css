@@ -2342,3 +2342,10 @@ body.menu-open{overflow:hidden}
   .dash-phase-top b{font-size:14px}
   .dash-phase-top small{font-size:12px}
 }
+
+/* 1798120000: dashboard cards keep their own content height.
+   The R1 grid stretched every card to the tallest (course progress),
+   leaving huge empty space inside topics/plan. Independent columns:
+   each card ends where its content ends, at every width. */
+.dash-r1-grid{align-items:start}
+.dash-r1-grid>.dash-card{align-self:start;height:auto}
