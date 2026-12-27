@@ -147,16 +147,16 @@ main{padding:44px 0 90px}
 .rank-path{position:relative;margin:6px 0 0 7px;padding-left:30px}
 .rank-path::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:var(--line)}
 .rank-path .fill{position:absolute;left:0;top:10px;width:2px;background:var(--green)}
-.rank-step{position:relative;padding:5px 0;display:flex;align-items:baseline;gap:12px}
+.rank-step{position:relative;padding:5px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;min-height:34px}
 .rank-step .node{position:absolute;left:-37px;top:12px;width:14px;height:14px;border-radius:50%;
  background:var(--bg);border:2px solid var(--line-strong)}
 .rank-step.done .node{background:var(--green);border-color:var(--green)}
 .rank-step.current .node{background:var(--green);border-color:var(--green);box-shadow:0 0 0 5px var(--green-soft)}
-.rank-step .rname{font-weight:500;color:var(--muted)}
+.rank-step .rname{font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rank-step.current .rname{color:var(--ink);font-weight:600}
 .rank-step.done .rname{color:var(--ink)}
-.rank-step .rneed{font-size:13px;color:var(--faint)}
-.rank-step .here{font-size:13px;color:var(--green);font-weight:600}
+.rank-step .rneed{font-size:13px;color:var(--faint);white-space:nowrap;text-align:right}
+.rank-step .here{font-size:13px;color:var(--green);font-weight:600;white-space:nowrap;text-align:right}
 .plain-rows{border-top:1px solid var(--line)}
 .plain-row{display:flex;align-items:baseline;gap:16px;padding:17px 2px;border-bottom:1px solid var(--line)}
 .plain-row:hover .pr-title{text-decoration:underline;text-underline-offset:3px}
@@ -302,7 +302,7 @@ main{padding:44px 0 90px}
 .rank-row.done .dot{background:var(--green);border-color:var(--green)}
 .rank-row.current{background:var(--green-soft)}
 .rank-row.current .dot{background:var(--green);border-color:var(--green)}
-.rank-row .rname{font-size:14.5px;font-weight:500;color:var(--muted)}
+.rank-row .rname{font-size:14.5px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rank-row.done .rname,.rank-row.current .rname{color:var(--ink)}
 .rank-row.current .rname{font-weight:600}
 .rank-row .rneed{margin-left:auto;font-size:12.5px;color:var(--faint);white-space:nowrap}
@@ -2214,3 +2214,31 @@ body.menu-open{overflow:hidden}
  animation:dash-skel-shine 1.2s ease-in-out infinite}
 @keyframes dash-skel-shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){.dash-skel::after{animation:none}}
+
+/* Rank ladder alignment 1798118000 */
+@media (max-width:600px){.rank-step{gap:10px}.rank-step .rname{font-size:14px}.rank-step .rneed,.rank-step .here{font-size:12px}}
+@media (max-width:360px){.rank-path{padding-left:24px}.rank-step .node{left:-31px}.rank-step{gap:8px}.rank-step .rname{font-size:13.5px}.rank-step .rneed,.rank-step .here{font-size:11.5px}}
+
+/* Rank + lesson footer alignment 1798118000 */
+.book-footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px}
+.book-nav-btn{width:100%;min-width:0;white-space:nowrap}
+.book-foot-center{justify-content:center}
+@media (max-width:760px){.book-footer{gap:8px}.book-nav-btn{padding:0 8px;font-size:13px}.page-ind{padding:0 10px;font-size:12.5px}}
+@media (max-width:380px){.book-footer{gap:6px}.book-nav-btn{padding:0 4px;font-size:12px}.page-ind{padding:0 8px;font-size:11.5px}
+ .profile-card{padding:18px 16px}.rank-path{padding-left:20px}.rank-step{gap:6px}.rank-step .node{left:-27px}
+ .rank-step .rname{font-size:12px;letter-spacing:-.02em}.rank-step .rneed,.rank-step .here{font-size:10px}}
+
+/* Responsiveness visual pass 1798118000 */
+.dash-card-head{display:flex;align-items:center;gap:10px}
+.dash-card-head h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-plan-actions{margin-left:auto;flex:none}
+.dash-plan-count,.dash-all-quizzes{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.q-top{flex-wrap:nowrap}
+.q-top .pill{white-space:nowrap}
+.q-top .lang-toggle{flex:none}
+@media(max-width:480px){
+ .dash-card-head{gap:7px}.dash-card-head h3{font-size:14px}
+ .dash-plan-actions{gap:6px}.dash-plan-count,.dash-all-quizzes{padding:0 7px;font-size:11px}
+ .q-top{gap:6px;flex-wrap:wrap}.q-top .lang-toggle{margin-left:auto}.q-top .pill{padding:5px 8px;font-size:11.5px}
+ .q-top .lang-toggle button{padding:5px 9px;font-size:12px}
+}
