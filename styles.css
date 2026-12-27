@@ -2203,3 +2203,14 @@ body.menu-open{overflow:hidden}
  .td-slimbar .p-headrow h1{font-size:15px}
  .td-slimbar .td-screen-tabs .td-tab-btn{padding:0 10px;font-size:13px}
 }
+
+/* Home skeleton: known account, progress still loading. Same shapes as
+   the R1 dashboard so nothing jumps when data lands. */
+.dash-skel{border-radius:20px;background:var(--surface);border:1px solid var(--line);
+ min-height:220px;position:relative;overflow:hidden}
+.dash-skel-green{min-height:190px;background:var(--green);border-color:transparent;margin-bottom:16px}
+.dash-skel::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(100deg,transparent 30%,rgba(127,127,127,.14) 50%,transparent 70%);
+ animation:dash-skel-shine 1.2s ease-in-out infinite}
+@keyframes dash-skel-shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.dash-skel::after{animation:none}}
