@@ -1056,8 +1056,7 @@ html.theme-anim body *::before,html.theme-anim body *::after{
    transition above otherwise replaces transform/width, so a pill
    switch clicked during (or just after) a theme change jumped
    straight to the target with no animation. */
-html.theme-anim body .nav-glider,html.theme-anim body .pill-glider.sliding,
-html.theme-anim body .bn-glider{
+html.theme-anim body .nav-glider,html.theme-anim body .pill-glider.sliding{
  transition:transform var(--t-slide) var(--ease),width var(--t-slide) var(--ease),
   background-color .32s ease!important}
 #theme-btn svg{transition:transform var(--t-hover) var(--ease)}
@@ -1520,35 +1519,6 @@ a .pill,button .pill,a.pill,button.pill,.filter-btn,.td-tab-btn,.lang-toggle but
 .td-next-part:hover{border-color:var(--line-strong)}
 .td-next-part:active{transform:scale(.96)}
 .td-panel-head .td-close{margin-left:8px}
-/* B4 mobile bottom nav (mobile only; hidden while reading a lesson) */
-.bottom-nav{display:none}
-@media(max-width:760px){
- .bottom-nav{display:flex;position:fixed;left:12px;right:12px;z-index:45;
-  bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  background:var(--surface);border:1px solid var(--line);border-radius:999px;
-  box-shadow:0 10px 32px rgba(10,10,12,.18);padding:6px;gap:2px}
- [data-theme="dark"] .bottom-nav{box-shadow:0 10px 32px rgba(0,0,0,.5)}
- .bottom-nav a{position:relative;z-index:1;flex:1;min-width:0;height:44px;min-height:44px;
-  display:flex;align-items:center;justify-content:center;border-radius:999px;
-  font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;
-  transition:color var(--t-hover,.18s) ease,transform var(--t-press,.12s) var(--ease,ease)}
- .bottom-nav a:active{transform:scale(.96)}
- .bottom-nav a.active{color:var(--bg);font-weight:700}
- .bottom-nav .bn-glider{position:absolute;top:6px;left:0;height:44px;border-radius:999px;
-  background:#14161A;z-index:0;pointer-events:none;
-  transition:transform var(--t-slide,.28s) var(--ease,ease),width var(--t-slide,.28s) var(--ease,ease)}
- [data-theme="dark"] .bottom-nav .bn-glider{background:#F0F2EE}
- .bottom-nav.no-anim .bn-glider{transition:none}
- body.ff-lesson-route .bottom-nav{display:none}
- /* content never hides under the bar; lesson route keeps its own footer space */
- main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- body.ff-lesson-route main{padding-bottom:70px}
- .toast{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- body.ff-lesson-route .toast{bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- /* bottom nav replaces the hamburger on phones (profile/login stay in top bar) */
- .topbar .menu-btn{display:none}
-}
-@media (prefers-reduced-motion:reduce){.bottom-nav .bn-glider{transition:none}}
 
 @media(max-width:760px){
  /* cover must fit the sheet: phase pill + tighter type, learn box stays */
@@ -2024,7 +1994,7 @@ html.ff-td-instant .nav-links,html.ff-td-instant .topbar-in{
 }
 @media(max-width:860px){.dash-grid>.dash-col>*{width:100%;box-sizing:border-box}}
 
-/* 1798110000: dashboard R1 — wide green + ring, 3 columns, animated bars */
+/* 1798111000: dashboard R1 — wide green + ring, 3 columns, animated bars */
 .dash-continue{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px 36px}
 .dash-continue-main{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .dash-continue h2{max-width:22ch}
@@ -2066,3 +2036,170 @@ html.ff-td-instant .nav-links,html.ff-td-instant .topbar-in{
  .dash-r1-grid .dash-phase span{font-size:12px}
 }
 @media(min-width:861px){.dash-r1-grid .dash-phase span{font-size:10px;letter-spacing:-.01em;white-space:nowrap}}
+
+/* 1798111000: mobile side menu replaces bottom navbar (desktop unchanged) */
+body.menu-open{overflow:hidden}
+.slide-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.slide-head .wordmark{margin-bottom:0;padding:10px 2px}
+.slide-close{flex:none}
+.slide-actions{display:flex;flex-direction:column;gap:2px;margin-top:14px;
+ border-top:1px solid var(--line);padding-top:14px}
+.slide-action{display:flex;align-items:center;gap:12px;width:100%;height:var(--ctl,44px);
+ min-height:var(--ctl,44px);padding:0 16px;border-radius:999px;text-align:left;
+ font-size:15px;font-weight:600;color:var(--muted);
+ transition:transform var(--t-press,.12s) var(--ease,ease),
+  background-color var(--t-hover,.18s) ease,color var(--t-hover,.18s) ease}
+.slide-action:hover{color:var(--ink);background:var(--tint)}
+.slide-action:active{transform:scale(.98)}
+.slide-action svg{width:17px;height:17px;flex:none}
+.slide-theme-icon{display:grid;place-items:center;width:17px;height:17px;flex:none}
+.slide-menu .slide-profile{display:flex;align-items:center;gap:10px;width:100%;
+ height:var(--ctl,44px);min-height:var(--ctl,44px);padding:0 14px 0 8px;
+ border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.slide-profile .avatar{width:28px;height:28px;border-radius:50%;background:var(--ink);
+ color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.slide-profile-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slide-profile-go{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.slide-foot .login-pill{width:100%;justify-content:center;height:var(--ctl,44px)}
+.slide-menu{padding-top:calc(14px + env(safe-area-inset-top,0px));
+ padding-left:calc(20px + env(safe-area-inset-left,0px));
+ touch-action:pan-y}
+@media(max-width:760px){
+ /* hamburger joins the top pill bar; wordmark/login shrink to fit one row */
+ .topbar .menu-btn{display:grid}
+ .topbar-in{gap:6px;padding:0 10px}
+ .top-actions{gap:6px}
+ .topbar .wordmark{width:132px;padding:0 8px}
+ .login-pill{width:70px;padding:0 8px}
+ main{padding-bottom:70px}
+}
+@media(max-width:400px){
+ .topbar .wordmark{width:118px;font-size:14px}
+ .login-pill{width:66px}
+}
+@media(prefers-reduced-motion:reduce){
+ .slide-menu,.veil{transition:none}
+ .slide-menu.show #slide-links a,.slide-menu.show .slide-foot{animation:none}
+}
+
+/* 1798114000 responsiveness audit fixes */
+/* 1 Profile name: visible wherever it fits (>=481px), pill sizes to
+   content with ellipsis for long names; avatar-only only on phones. */
+.name-chip{min-width:0;max-width:210px}
+.name-chip .nname{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:132px}
+@media(max-width:480px){
+ .name-chip .nname{display:none}
+ .name-chip{padding:0 6px}
+}
+/* 2 Topbar fits 320px even as guest (login pill present) */
+@media(max-width:360px){
+ .topbar-in{padding:0 8px;gap:4px}
+ .top-actions{gap:4px}
+ .topbar .wordmark{width:104px;font-size:13px;padding:0 6px}
+ .login-pill{width:62px;padding:0 6px;font-size:12.5px}
+}
+/* 3 Green continue: ring stays beside text on tablet/phone, no empty half */
+@media(max-width:860px){
+ .dash-continue{grid-template-columns:minmax(0,1fr) auto;gap:14px 20px}
+ .dash-ring{width:108px;height:108px;justify-self:end}
+ .dash-continue h2{font-size:24px}
+}
+@media(max-width:480px){
+ .dash-continue{padding:20px;gap:12px}
+ .dash-ring{width:92px;height:92px}
+ .dash-ring-center b{font-size:18px}
+ .dash-continue h2{font-size:21px}
+ .dash-btn{padding:0 16px;font-size:14px}
+}
+/* 4 Teardown slimbar tablet: second row full width, tabs never clipped */
+@media(min-width:861px) and (max-width:1080px){
+ .td-slimbar{top:62px;max-width:calc(100vw - 32px);width:max-content}
+ .td-slimbar .p-headrow h1{max-width:220px}
+ body:has(.td-detail) main{padding-top:104px}
+}
+/* 5 Tap targets: visual pills stay, hit area grows to >=38px */
+.dash-go,.dash-revise,.dash-all-quizzes{position:relative}
+.dash-go::after,.dash-revise::after,.dash-all-quizzes::after{
+ content:"";position:absolute;inset:-5px -2px}
+.nav-links a,.lang-toggle button,.connected-pills button,.filter-pill{position:relative}
+.nav-links a::after,.lang-toggle button::after{
+ content:"";position:absolute;inset:-4px 0}
+@media(max-width:480px){
+ .dash-tag{white-space:nowrap;font-size:11.5px;padding:0 10px}
+ .dash-card-head{flex-wrap:nowrap}
+ .dash-card h3{font-size:15px;white-space:nowrap}
+ .dash-plan-count,.dash-all-quizzes{padding:0 9px;font-size:11.5px}
+}
+
+/* 1798114000 regression fixes: settled decisions restored */
+.dash-r1-grid .dash-mbar.weak{display:block;width:44px;flex:none}
+.dash-go,.dash-revise,.dash-all-quizzes{height:38px;min-height:38px}
+.dash-task-text{white-space:normal;overflow:visible;text-overflow:clip}
+.dash-r1-grid .dash-phase span{white-space:normal;overflow-wrap:break-word}
+.phase-dot{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+@media(min-width:861px) and (max-width:1080px){
+ .td-slimbar{top:8px;max-width:calc(100vw - 560px);width:auto}
+ body:has(.td-detail) main{padding-top:0}
+}
+@media(max-width:480px){
+ .topbar .wordmark{width:auto;min-width:0}
+ .login-pill{width:auto;min-width:62px}
+}
+
+/* ===== Tablet teardown 1798115000 (761-1080) =====
+   Slim bar gets its own full-width second row and that row's height is
+   reserved in --td-avail, so tabs are fully visible and the phone is
+   never cropped. Phone column is exactly the scaled phone width:
+   no empty side gap, description takes all remaining width. */
+@media(min-width:761px) and (max-width:1080px){
+ body:has(.td-detail){height:100dvh;overflow:hidden}
+ body:has(.td-detail) .topbar{z-index:42}
+ body:has(.td-detail) .topbar-in{max-width:none;height:54px;padding:0 16px}
+ body:has(.td-detail) main{padding:54px 0 0}
+ body:has(.td-detail) .wrap{max-width:none;padding:0 16px}
+ .td-detail{margin:0}
+ .td-slimbar{position:fixed;top:62px;left:16px;right:16px;width:auto;
+  max-width:none;transform:none;z-index:41;display:flex;align-items:center;
+  gap:12px;pointer-events:auto}
+ .td-slimbar.td-slim-in{animation:none}
+ .td-slimbar .p-head-actions{display:none}
+ .td-slimbar .p-headrow{margin:0;flex:none;min-width:0;flex-wrap:nowrap}
+ .td-slimbar .p-headrow .pill{display:none}
+ .td-slimbar .p-headrow h1{font-size:16px;max-width:none;overflow:visible;
+  text-overflow:clip;white-space:nowrap}
+ .p-wrap .td-slimbar .back-link{display:inline-flex;margin:0;flex:none;
+  width:auto;padding:0 14px;justify-content:center;white-space:nowrap}
+ .td-slimbar .td-back-label{display:inline}
+ .p-wrap .td-slimbar .td-screen-tabs{margin:0 0 0 auto;flex:none;min-width:0;
+  overflow:visible}
+ .td-slimbar .td-screen-tabs .td-tab-btn{padding:0 12px}
+ .td-slimbar .td-tab-count{display:none}
+ .td-detail .td-cols{--td-avail:calc(100dvh - 136px);
+  --td-scale:min(1.22,calc(40vw / 320px),calc(var(--td-avail) / 614px));
+  display:grid;grid-template-columns:calc(320px * var(--td-scale)) minmax(0,1fr);
+  gap:20px;align-items:start;margin-top:12px;height:var(--td-avail)}
+ .td-detail .td-sheet-veil{display:none!important}
+ .td-detail .phone-wrap{grid-column:1;grid-row:1;position:relative;top:auto;
+  width:100%;max-width:none;margin:0;height:var(--td-avail);
+  display:grid;place-items:start center;background:transparent;border:0;
+  box-shadow:none;padding:0;border-radius:0;overflow:visible}
+ [data-theme="dark"] .td-detail .phone-wrap{border:0;box-shadow:none}
+ .td-detail .phone{margin:0;max-width:none;transform:scale(var(--td-scale));
+  transform-origin:top center}
+ .td-detail .td-panel{grid-column:2;grid-row:1;position:relative;left:auto;
+  right:auto;bottom:auto;top:auto;transform:none;visibility:visible;
+  height:var(--td-avail);min-height:0;max-height:none;overflow-y:auto;
+  overscroll-behavior:contain;padding:24px 26px;border-radius:20px;
+  scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
+ .td-detail .td-panel-head{position:sticky;top:-24px;z-index:3;
+  background:var(--surface);padding:16px 0 12px;margin-top:-16px;
+  border-bottom:1px solid var(--line);flex-wrap:nowrap}
+ .td-detail .td-close{display:none}
+ .td-detail .gate{height:calc(100dvh - 136px);margin-top:12px}
+}
+@media(min-width:761px) and (max-width:860px){
+ .td-slimbar .td-back{width:38px;padding:0}
+ .td-slimbar .td-back-label{display:none}
+ .td-slimbar .p-headrow h1{font-size:15px}
+ .td-slimbar .td-screen-tabs .td-tab-btn{padding:0 10px;font-size:13px}
+}

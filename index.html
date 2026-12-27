@@ -18,7 +18,7 @@
 /* FF self-update: heals stale CDN/browser copies of this page.
    BUILT is stamped at build time; version.json always carries the newest. */
 (function(){
-  var BUILT='1798110000';
+  var BUILT='1798115000';
   try{
     var q=new URLSearchParams(location.search);
     if(q.has('_v')) history.replaceState(null,'',location.pathname+location.hash);
@@ -55,7 +55,7 @@ html{background:#f2f2ee}body{margin:0;font-family:"IBM Plex Sans",-apple-system,
 html[data-theme="dark"]{background:#101114}html[data-theme="dark"] body{color:#eceef2}
 html[data-theme="light"]{background:#f2f2ee}html[data-theme="light"] body{color:#17191e}
 </style>
-<link rel="stylesheet" href="styles.css?v=1798110000">
+<link rel="stylesheet" href="styles.css?v=1798115000">
 <script>
 /* Font gate: page stays blank until IBM Plex is ready, so text never
    paints in a fallback font and then swaps. Max wait 3s. */
@@ -69,7 +69,7 @@ html[data-theme="light"]{background:#f2f2ee}html[data-theme="light"] body{color:
 <body>
 <header class="topbar">
   <div class="topbar-in">
-    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-haspopup="dialog" aria-controls="slide-menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <a class="wordmark" href="#/home">Flutter<span>Forward</span></a>
@@ -85,9 +85,20 @@ html[data-theme="light"]{background:#f2f2ee}html[data-theme="light"] body{color:
 </header>
 
 <div class="veil" id="menu-veil"></div>
-<aside class="slide-menu" id="slide-menu" hidden aria-label="Menu">
-  <a class="wordmark" href="#/home">Flutter<span>Forward</span></a>
-  <nav id="slide-links" style="display:flex;flex-direction:column;gap:2px"></nav>
+<aside class="slide-menu" id="slide-menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="slide-head">
+    <a class="wordmark" href="#/home">Flutter<span>Forward</span></a>
+    <button class="icon-btn slide-close" id="menu-close" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav id="slide-links" aria-label="Main" style="display:flex;flex-direction:column;gap:2px"></nav>
+  <div class="slide-actions">
+    <button class="slide-action" id="slide-theme" type="button">
+      <span class="slide-theme-icon" aria-hidden="true"></span>
+      <span class="slide-theme-label">Dark theme</span>
+    </button>
+  </div>
   <div class="slide-foot" id="slide-foot"></div>
 </aside>
 
@@ -103,6 +114,6 @@ html[data-theme="light"]{background:#f2f2ee}html[data-theme="light"] body{color:
 <div class="modal-veil" id="modal-veil"><div class="modal" id="modal-box" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <noscript><div style="min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif"><div style="text-align:center;padding:32px;max-width:420px"><div style="font-size:17px;font-weight:700;margin-bottom:10px">JavaScript is disabled</div><div style="font-size:14px;line-height:1.6">FlutterForward needs JavaScript to run. Please open this site in a browser like Chrome with JavaScript enabled.</div></div></div></noscript>
-<script defer src="app.js?v=1798110000"></script>
+<script defer src="app.js?v=1798115000"></script>
 </body>
 </html>
