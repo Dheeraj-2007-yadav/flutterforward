@@ -2242,3 +2242,103 @@ body.menu-open{overflow:hidden}
  .q-top{gap:6px;flex-wrap:wrap}.q-top .lang-toggle{margin-left:auto}.q-top .pill{padding:5px 8px;font-size:11.5px}
  .q-top .lang-toggle button{padding:5px 9px;font-size:12px}
 }
+
+
+/* ===== 1798119000: side menu polish + phase number contrast ===== */
+.slide-menu{
+  width:min(312px,86vw);
+  padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));
+  border-right:1px solid var(--line);
+  border-radius:0 28px 28px 0;
+  box-shadow:24px 0 64px rgba(8,12,10,.22);
+  transform:translate3d(-104%,0,0);
+  transition:transform .3s cubic-bezier(.22,1,.36,1),visibility 0s .3s;
+  will-change:transform;backface-visibility:hidden;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+}
+.slide-menu.show{transform:translate3d(0,0,0);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.veil{background:rgba(7,10,9,.52);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  transition:opacity .28s ease;will-change:opacity}
+.slide-head{margin:2px 2px 18px}
+.slide-head .wordmark{font-size:18px}
+.slide-close{width:40px;height:40px;border:1px solid var(--line);background:var(--tint)}
+#slide-links{gap:4px!important}
+.slide-menu a{height:48px;min-height:48px;padding:0 16px;font-size:15.5px;border:1px solid transparent}
+.slide-menu a:not(.active):hover{background:var(--tint);color:var(--ink)}
+.slide-menu a.active{background:#0C6633;color:#fff;border-color:#0C6633;
+  box-shadow:0 8px 20px rgba(12,102,51,.24)}
+[data-theme="dark"] .slide-menu a.active{background:#3ECF7A;color:#0B2417;border-color:#3ECF7A;
+  box-shadow:0 8px 20px rgba(62,207,122,.20)}
+.slide-actions{margin-top:16px;padding-top:16px}
+.slide-action{height:48px;min-height:48px;border:1px solid transparent}
+.slide-foot{margin-top:auto;padding-top:16px}
+.slide-menu .slide-profile{height:52px;min-height:52px;background:var(--tint);border-color:var(--line)}
+.slide-profile .avatar{background:#0C6633;color:#fff}
+[data-theme="dark"] .slide-profile .avatar{background:#3ECF7A;color:#0B2417}
+.slide-foot .login-pill{height:48px;background:#14161A;color:#fff;border-color:#14161A}
+[data-theme="dark"] .slide-foot .login-pill{background:#F0F2EE;color:#14161A;border-color:#F0F2EE}
+/* Item entrance: transform/opacity only, short stagger, no layout work */
+.slide-menu.show #slide-links a{animation:menuItem .3s cubic-bezier(.22,1,.36,1) both;
+  animation-delay:calc(var(--i,0)*28ms)}
+@keyframes menuItem{from{opacity:0;transform:translate3d(-14px,0,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}}
+/* Phase numbers: unmistakable in both themes, never dull */
+.phase-dot,.c-dot{
+  width:30px;height:30px;flex:none;
+  background:#0C6633;color:#fff;
+  border:2px solid #0C6633;
+  box-shadow:0 4px 12px rgba(12,102,51,.28),inset 0 0 0 2px rgba(255,255,255,.22);
+  font-size:14px;font-weight:800;line-height:1;
+  font-variant-numeric:tabular-nums;opacity:1;
+}
+[data-theme="dark"] .phase-dot,[data-theme="dark"] .c-dot{
+  background:#3ECF7A;color:#0B2417;border-color:#3ECF7A;
+  box-shadow:0 4px 14px rgba(62,207,122,.30),inset 0 0 0 2px rgba(11,36,23,.18);
+}
+.phase-head h2{color:var(--ink)}
+.phase-head .phase-meta{color:var(--ink);font-weight:700;border:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){
+  .slide-menu,.veil{transition:none}
+  .slide-menu.show #slide-links a,.slide-menu.show .slide-foot{animation:none}
+}
+/* Phase number colour must beat .phase-head span faint rule */
+.phase-head .phase-dot{color:#fff}
+[data-theme="dark"] .phase-head .phase-dot{color:#0B2417}
+/* Backdrop blur is the expensive part on phones; plain veil = 60fps */
+.veil{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(7,10,9,.56)}
+
+/* Guest dashboard: no topics card, remaining cards fill the row */
+.dash-r1-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.dash-r1-grid-2{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Course progress: clean phase rows, no cramped columns */
+.dash-phase-list{display:flex;flex-direction:column;margin-top:8px}
+.dash-phase-row{display:flex;align-items:center;gap:12px;padding:11px 2px;
+  border-bottom:1px solid var(--line)}
+.dash-phase-row:last-child{border-bottom:0}
+.dash-phase-num{width:30px;height:30px;flex:none;border-radius:999px;
+  display:grid;place-items:center;font-size:13px;font-weight:800;
+  background:var(--tint);color:var(--muted);border:1px solid var(--line)}
+.dash-phase-row.now .dash-phase-num,.dash-phase-row.complete .dash-phase-num{
+  background:#0C6633;color:#fff;border-color:#0C6633;
+  box-shadow:0 4px 12px rgba(12,102,51,.25)}
+[data-theme="dark"] .dash-phase-row.now .dash-phase-num,
+[data-theme="dark"] .dash-phase-row.complete .dash-phase-num{
+  background:#3ECF7A;color:#0B2417;border-color:#3ECF7A;
+  box-shadow:0 4px 14px rgba(62,207,122,.28)}
+.dash-phase-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.dash-phase-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.dash-phase-top b{font-size:14.5px;font-weight:700;color:var(--ink);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.dash-phase-top small{font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.dash-phase-track{display:block;height:7px;border-radius:999px;background:var(--tint);
+  overflow:hidden}
+.dash-phase-track i{display:block;height:100%;border-radius:999px;background:var(--green)}
+.dash-phase-now{flex:none;font-size:11.5px;font-weight:800;color:var(--green);
+  background:var(--green-soft);border-radius:999px;padding:4px 9px}
+@media(max-width:480px){
+  .dash-phase-row{gap:10px;padding:10px 0}
+  .dash-phase-top b{font-size:14px}
+  .dash-phase-top small{font-size:12px}
+}
