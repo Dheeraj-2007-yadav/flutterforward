@@ -6,7 +6,7 @@
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from data-teardowns.js/.css;
    data-core.js and Firebase also lazy-load off the first paint. Resources UI lives in this file. */
-var FF_V='1798130000';
+var FF_V='1798140000';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 /* Quiz meta inline so home/list/search render without data-core.js;
@@ -98,6 +98,7 @@ var _uiPrefs=(function(){try{return JSON.parse(localStorage.getItem("ff_ui")||"{
    sent to the server / progress payload. */
 function normalizeProgress(d){d=d||{};return {lessonsDone:d.lessonsDone||{},
   quizzesPassed:d.quizzesPassed||{},quizHistory:d.quizHistory||{},
+  dailyHistory:Array.isArray(d.dailyHistory)?d.dailyHistory:[],
   dailyPlan:d.dailyPlan||null,dailyQuiz:d.dailyQuiz||null}}
 function readUi(){try{return JSON.parse(localStorage.getItem("ff_ui")||"{}")||{}}catch(e){return{}}}
 /* Last known account progress, device-only UI cache (ff_ui). Home paints
@@ -140,7 +141,7 @@ function saveUi(patch){try{var ui={};
   localStorage.setItem("ff_ui",JSON.stringify(ui));}catch(e){}}
 var state={
   user:null, authReady:false, authUnavailable:false,
-  progress:_progressCache||{lessonsDone:{},quizzesPassed:{},quizHistory:{},dailyPlan:null,dailyQuiz:null},
+  progress:_progressCache||{lessonsDone:{},quizzesPassed:{},quizHistory:{},dailyHistory:[],dailyPlan:null,dailyQuiz:null},
   lang:(_uiPrefs.lang==="hi"?"hi":"en"),
   theme:(_uiPrefs.theme==="dark"||_uiPrefs.theme==="light")?_uiPrefs.theme:
     ((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"),
@@ -1732,7 +1733,8 @@ function dailyQuiz(){
   var day=Math.floor((now-start)/86400000);
   var idx=planDailyNum()-1,q=QUIZZES[idx];
   var offset=day%6;
-  return {quiz:q,num:idx+1,questions:quizQuestions(q).slice(offset,offset+5)};
+  return {quiz:q,num:idx+1,offset:offset,
+    questions:quizQuestions(q).slice(offset,offset+5)};
 }
 function viewQuizzes(){
   var passed=quizzesPassedCount();
@@ -1776,12 +1778,14 @@ function quizNotFoundHtml(){
 function startQuiz(kind){
   if(kind==="daily"){
     var d=dailyQuiz();
-    state.quiz={title:T("Daily quiz — lesson ","Roz ka quiz — lesson ")+d.num,questions:d.questions,idx:0,answers:[],picked:null,quizId:null,num:d.num,daily:true};
+    state.quiz={title:T("Daily quiz — lesson ","Roz ka quiz — lesson ")+d.num,questions:d.questions,idx:0,answers:[],picked:null,quizId:null,num:d.num,daily:true,
+      qidx:d.questions.map(function(_,i){return d.offset+i})};
   }else{
     var num=parseInt(kind,10),q=QUIZZES[num-1];
     if(!q){state.quiz=null;return null}
     state.quiz={title:"Quiz "+num+": "+lessonTitle(lessonByNum(num)),
-      questions:quizQuestions(q),idx:0,answers:[],picked:null,quizId:q.id,num:num,daily:false};
+      questions:quizQuestions(q),idx:0,answers:[],picked:null,quizId:q.id,num:num,daily:false,
+      qidx:quizQuestions(q).map(function(_,i){return i})};
   }
   return state.quiz;
 }
@@ -1842,11 +1846,27 @@ function quizResult(s){
   var total=s.questions.length,pct=Math.round(score/total*100),passed=pct>=PASS_PERCENT;
   if(!s.saved){
     s.saved=true;
+    /* Per-question answers (picked option index only) + language +
+       question indices, so the profile history PDF can rebuild the
+       exact attempt from quiz data. Questions are fixed-order; qidx
+       also covers the daily quiz slice. */
+    var attempt={score:score,total:total,pct:pct,at:Date.now(),
+      ans:s.questions.map(function(_,i){
+        return s.answers[i]==null?-1:s.answers[i]}),
+      lang:state.lang==="hi"?"hi":"en",
+      qs:(s.qidx&&s.qidx.length===total)?s.qidx.slice()
+        :s.questions.map(function(_,i){return i})};
     if(state.user&&s.quizId){
       if(passed)state.progress.quizzesPassed[s.quizId]=true;
       var h=state.progress.quizHistory[s.quizId]||[];
-      h.push({score:score,total:total,pct:pct,at:Date.now()});
+      h.push(attempt);
       state.progress.quizHistory[s.quizId]=h;
+      saveProgress();
+    }else if(state.user&&s.daily){
+      if(!Array.isArray(state.progress.dailyHistory))
+        state.progress.dailyHistory=[];
+      state.progress.dailyHistory.push(
+        Object.assign({num:s.num},attempt));
       saveProgress();
     }
     recordQuizActivity(s,score,total,pct);
@@ -2532,6 +2552,274 @@ function clearAuthUnavailable(){
   var old=$("#auth-unavailable");
   if(old&&old.parentNode)old.parentNode.removeChild(old);
 }
+/* ---------- profile quiz history + result PDF ---------- */
+var _pfAttempts=[];
+function quizAttempts(){
+  var out=[];
+  LESSONS.forEach(function(l){
+    (state.progress.quizHistory[l.quizId]||[]).forEach(function(h){
+      out.push({kind:"quiz",num:l.num,quizId:l.quizId,
+        title:"Quiz "+l.num+" · "+l.title,
+        score:h.score,total:h.total,pct:h.pct,at:h.at||0,
+        ans:Array.isArray(h.ans)?h.ans:null,
+        lang:h.lang==="hi"?"hi":"en",
+        qs:Array.isArray(h.qs)?h.qs:null});
+    });
+  });
+  (state.progress.dailyHistory||[]).forEach(function(h){
+    var l=h.num?lessonByNum(h.num):null;
+    out.push({kind:"daily",num:h.num||0,quizId:l?l.quizId:null,
+      title:"Daily quiz"+(l?" · Lesson "+l.num+" · "+l.title:""),
+      score:h.score,total:h.total,pct:h.pct,at:h.at||0,
+      ans:Array.isArray(h.ans)?h.ans:null,
+      lang:h.lang==="hi"?"hi":"en",
+      qs:Array.isArray(h.qs)?h.qs:null});
+  });
+  /* Older builds kept only the latest daily result, without answers
+     or which questions were asked. Show it too, honestly labelled. */
+  var dq=state.progress.dailyQuiz;
+  if(dq&&!out.some(function(e){return e.kind==="daily"&&
+      Math.abs(e.at-dq.at)<60000&&e.score===dq.score&&
+      e.total===dq.total})){
+    out.push({kind:"daily",num:0,quizId:null,title:"Daily quiz",
+      score:dq.score,total:dq.total,pct:dq.pct,at:dq.at||0,
+      ans:null,lang:"en",qs:null});
+  }
+  out.sort(function(a,b){return b.at-a.at});
+  return out;
+}
+function pfDate(at){
+  if(!at)return "";
+  try{return new Date(at).toLocaleDateString("en-IN",
+    {day:"numeric",month:"short",year:"numeric"})}
+  catch(e){return new Date(at).toDateString()}
+}
+function pfHistoryHtml(){
+  _pfAttempts=quizAttempts();
+  var head='<div class="pf-hist-head"><h3>Quiz history</h3>'+
+    (_pfAttempts.length?'<span class="pf-note">'+_pfAttempts.length+
+      (_pfAttempts.length===1?" attempt":" attempts")+"</span>":"")+"</div>";
+  if(!_pfAttempts.length)
+    return head+'<p class="pf-note pf-hist-empty">No quiz attempts yet. '+
+      "Your results will appear here, with a PDF for each one.</p>";
+  var rows=_pfAttempts.map(function(e,i){
+    var passed=e.pct>=PASS_PERCENT;
+    var meta=[pfDate(e.at),
+      (e.score!=null&&e.total!=null)?e.score+"/"+e.total:null,
+      e.pct!=null?e.pct+"%":null].filter(Boolean).join(" · ");
+    return '<div class="pf-hrow'+(i>=5?" pf-hist-extra":"")+'"'+
+      (i>=5?" hidden":"")+'><div class="pf-t"><b>'+esc(e.title)+
+      "</b><span>"+esc(meta)+'</span></div>'+
+      '<span class="pill '+(passed?"pill-current":"pf-pill-fail")+'">'+
+      (passed?"Passed":"Not passed")+"</span>"+
+      '<button class="pf-btn38 pf-pdf-btn" type="button" data-i="'+i+
+      '" aria-label="Download PDF for '+esc(e.title)+'">PDF</button></div>';
+  }).join("");
+  var more=_pfAttempts.length>5?
+    '<button class="pf-btn38 pf-hist-more" id="pf-hist-more" type="button">'+
+    "Show all "+_pfAttempts.length+" attempts</button>":"";
+  return head+'<div class="pf-rows pf-hist-rows">'+rows+"</div>"+more;
+}
+
+/* Hand-built PDF (no library, nothing added to first load).
+   Standard Helvetica, A4, wrapped text, page breaks, footer. */
+var _pdfCtx=null;
+function pdfTextWidth(t,size,bold){
+  if(!_pdfCtx)_pdfCtx=document.createElement("canvas").getContext("2d");
+  _pdfCtx.font=(bold?"700 ":"400 ")+size+"px Helvetica, Arial, sans-serif";
+  return _pdfCtx.measureText(t).width*1.04;
+}
+function pdfWrap(t,size,bold,maxW){
+  var words=String(t).split(/\s+/).filter(Boolean),lines=[],cur="";
+  words.forEach(function(w){
+    while(pdfTextWidth(w,size,bold)>maxW&&w.length>1){
+      var cut=w.length-1;
+      while(cut>1&&pdfTextWidth(w.slice(0,cut),size,bold)>maxW)cut--;
+      if(cur){lines.push(cur);cur=""}
+      lines.push(w.slice(0,cut));w=w.slice(cut);
+    }
+    var next=cur?cur+" "+w:w;
+    if(pdfTextWidth(next,size,bold)<=maxW)cur=next;
+    else{lines.push(cur);cur=w}
+  });
+  if(cur)lines.push(cur);
+  return lines.length?lines:[""];
+}
+function pdfBytes(s){
+  var map={"—":151,"–":150,"‘":145,"’":146,"“":147,"”":148,
+    "•":149,"…":133,"₹":null,"✓":null,"✗":null,"→":null,"·":183};
+  var out=[];
+  for(var i=0;i<s.length;i++){
+    var c=s[i],code=s.charCodeAt(i);
+    if(c==="₹"){out.push(82,115,46);continue}
+    if(c==="✓"){out.push(40,114,105,103,104,116,41);continue}
+    if(c==="✗"){out.push(40,119,114,111,110,103,41);continue}
+    if(c==="→"){out.push(45,62);continue}
+    if(map[c]!=null){out.push(map[c]);continue}
+    out.push(code<256?code:63);
+  }
+  return out;
+}
+function buildPdfBlob(items){
+  var W=595,H=842,ML=48,MR=48,TOP=64,BOT=58,maxW=W-ML-MR;
+  var pages=[[]],y=H-TOP;
+  function newPage(){pages.push([]);y=H-TOP}
+  items.forEach(function(it){
+    if(it.rule){
+      if(y<BOT+20)newPage();
+      y-=it.gap||10;
+      pages[pages.length-1].push({rule:true,y:y,color:it.color});
+      y-=6;return;
+    }
+    var size=it.size||11,leading=it.leading||size*1.45,
+      indent=it.indent||0;
+    var lines=pdfWrap(it.t,size,it.bold,maxW-indent);
+    var need=(it.gap||0)+leading*(it.keep?Math.min(lines.length+2,4)
+      :lines.length);
+    if(y-need<BOT&&pages[pages.length-1].length)newPage();
+    y-=it.gap||0;
+    lines.forEach(function(ln){
+      if(y-leading<BOT)newPage();
+      y-=leading;
+      pages[pages.length-1].push({t:ln,x:ML+indent,y:y,size:size,
+        bold:it.bold,color:it.color||[0.09,0.09,0.1]});
+    });
+  });
+  function escPdf(t){
+    return t.replace(/\\/g,"\\\\").replace(/\(/g,"\\(")
+      .replace(/\)/g,"\\)");
+  }
+  var objects=[];
+  function addObj(body){objects.push(body);return objects.length}
+  var fontId=addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica "+
+    "/Encoding /WinAnsiEncoding >>");
+  var fontBId=addObj("<< /Type /Font /Subtype /Type1 "+
+    "/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  var pageIds=[];
+  pages.forEach(function(lines,pi){
+    var ops=[];
+    lines.forEach(function(ln){
+      var c=ln.color||[0.09,0.09,0.1];
+      if(ln.rule){
+        ops.push(c[0]+" "+c[1]+" "+c[2]+" rg "+ML+" "+ln.y.toFixed(1)+
+          " "+maxW+" 2 re f");
+        return;
+      }
+      ops.push("BT /"+(ln.bold?"F2":"F1")+" "+ln.size+" Tf "+
+        c[0]+" "+c[1]+" "+c[2]+" rg 1 0 0 1 "+ln.x.toFixed(1)+" "+
+        ln.y.toFixed(1)+" Tm ("+escPdf(ln.t)+") Tj ET");
+    });
+    var foot="FlutterForward · Page "+(pi+1)+" of "+pages.length;
+    ops.push("0.85 0.85 0.83 RG 0.7 w "+ML+" 46 m "+(W-MR)+" 46 l S");
+    ops.push("BT /F1 9 Tf 0.45 0.45 0.47 rg 1 0 0 1 "+ML+
+      " 34 Tm ("+escPdf(foot)+") Tj ET");
+    var stream=ops.join("\n");
+    var contentId=addObj("<< /Length "+pdfBytes(stream).length+
+      " >>\nstream\n"+stream+"\nendstream");
+    pageIds.push(addObj("<< /Type /Page /Parent PAGES_ID /MediaBox [0 0 "+
+      W+" "+H+"] /Resources << /Font << /F1 "+fontId+" 0 R /F2 "+
+      fontBId+" 0 R >> >> /Contents "+contentId+" 0 R >>"));
+  });
+  var pagesId=addObj("<< /Type /Pages /Kids ["+
+    pageIds.map(function(id){return id+" 0 R"}).join(" ")+
+    "] /Count "+pageIds.length+" >>");
+  objects=objects.map(function(o){return o.replace("PAGES_ID",pagesId)});
+  var catalogId=addObj("<< /Type /Catalog /Pages "+pagesId+" 0 R >>");
+  var bytes=[],offsets=[];
+  function pushStr(s){pdfBytes(s).forEach(function(b){bytes.push(b)})}
+  pushStr("%PDF-1.4\n");
+  objects.forEach(function(body,i){
+    offsets[i]=bytes.length;
+    pushStr((i+1)+" 0 obj\n"+body+"\nendobj\n");
+  });
+  var xref=bytes.length;
+  pushStr("xref\n0 "+(objects.length+1)+"\n0000000000 65535 f \n");
+  offsets.forEach(function(off){
+    var s=String(off);while(s.length<10)s="0"+s;
+    pushStr(s+" 00000 n \n");
+  });
+  pushStr("trailer\n<< /Size "+(objects.length+1)+" /Root "+catalogId+
+    " 0 R >>\nstartxref\n"+xref+"\n%%EOF");
+  return new Blob([new Uint8Array(bytes)],{type:"application/pdf"});
+}
+function attemptQuestions(e){
+  if(!e.num)return [];
+  var quiz=QUIZZES.filter(function(q){return q.id===e.quizId})[0]||
+    QUIZZES[e.num-1];
+  if(!quiz)return [];
+  var all=(e.lang==="hi"&&window.FF_QUIZ_HI&&FF_QUIZ_HI[quiz.id]&&
+    FF_QUIZ_HI[quiz.id].length)?FF_QUIZ_HI[quiz.id]:quiz.questions_en;
+  if(!all)return [];
+  var idx=e.qs&&e.qs.length?e.qs:
+    all.map(function(_,i){return i}).slice(0,e.total||all.length);
+  return idx.map(function(qi){return all[qi]}).filter(Boolean);
+}
+function downloadAttemptPdf(e,btn){
+  if(btn){btn.disabled=true;btn.textContent="…"}
+  ensureDataCore().then(function(){
+    var hi=e.lang==="hi",passed=e.pct>=PASS_PERCENT;
+    var ink=[0.09,0.09,0.1],muted=[0.4,0.4,0.42],
+      green=[0.05,0.4,0.2],red=[0.7,0.15,0.12];
+    var items=[
+      {t:"FlutterForward",size:20,bold:true,color:ink},
+      {t:hi?"Quiz ka result":"Quiz result",size:11,color:muted,gap:2},
+      {rule:true,color:green,gap:12},
+      {t:e.title,size:15,bold:true,color:ink,gap:8},
+      {t:(hi?"Learner: ":"Learner: ")+userName(),size:11,color:ink,gap:8},
+      {t:(hi?"Date: ":"Date: ")+(pfDate(e.at)||"—"),size:11,color:ink},
+      {t:(hi?"Score: ":"Score: ")+e.score+" / "+e.total+"  ·  "+e.pct+
+        "%  ·  "+(passed?(hi?"Pass":"Passed"):(hi?"Pass nahi hua":"Not passed"))+
+        "  ("+(hi?"pass mark ":"pass mark ")+PASS_PERCENT+"%)",
+       size:12,bold:true,color:passed?green:red,gap:10}
+    ];
+    var questions=attemptQuestions(e);
+    if(!e.ans){
+      items.push({t:hi?
+        "Is attempt ke sawal-jawab save nahi the, isliye neeche sirf sawal aur sahi jawab hain. Tumhara jawab record nahi hai.":
+        "Your answers were not recorded for this attempt, so below you will see each question with the correct answer only.",
+        size:11,color:muted,gap:12});
+    }
+    if(!questions.length){
+      items.push({t:hi?
+        "Is attempt ke sawal ab uplabdh nahi hain, isliye PDF me sirf result summary hai.":
+        "The questions for this attempt are no longer available, so this PDF has the result summary only.",
+        size:11,color:muted,gap:12});
+    }
+    questions.forEach(function(q,i){
+      var picked=e.ans?e.ans[i]:null;
+      var right=picked!=null&&picked>=0&&picked===q.answer;
+      var mark=!e.ans?"":right?(hi?"  [Sahi]":"  [Correct]")
+        :(hi?"  [Galat]":"  [Wrong]");
+      items.push({t:"Q"+(i+1)+". "+q.q+mark,size:11.5,bold:true,
+        color:ink,gap:16,keep:true});
+      items.push({t:(hi?"Tumhara jawab: ":"Your answer: ")+
+        (!e.ans?(hi?"record nahi hai":"not recorded")
+          :picked!=null&&picked>=0&&q.options[picked]!=null
+            ?q.options[picked]:(hi?"jawab nahi diya":"no answer")),
+        size:11,color:right?green:ink,indent:14,gap:3});
+      items.push({t:(hi?"Sahi jawab: ":"Correct answer: ")+
+        q.options[q.answer],size:11,bold:true,color:green,
+        indent:14,gap:2});
+      if(q.explanation)
+        items.push({t:(hi?"Wajah: ":"Why: ")+q.explanation,
+          size:10.5,color:muted,indent:14,gap:2});
+    });
+    var blob=buildPdfBlob(items);
+    var name=e.kind==="daily"?
+      "FlutterForward-Daily-Quiz-Result.pdf":
+      "FlutterForward-Quiz-"+e.num+"-Result.pdf";
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
+    if(btn){btn.disabled=false;btn.textContent="PDF"}
+    toast("PDF downloaded.");
+  }).catch(function(){
+    if(btn){btn.disabled=false;btn.textContent="PDF"}
+    toast("Could not make the PDF. Check your connection and try again.");
+  });
+}
+
 function viewProfile(){
   if(!state.user&&_cachedAuth&&!_authGuestConfirmed&&!state.authUnavailable){
     return '<div class="p-wrap"><div class="profile-head">'+
@@ -2586,7 +2874,7 @@ function viewProfile(){
      '<div class="pf-grid2">'+
       '<section class="pf-card"><h2>Your record</h2>'+
        '<p class="pf-note">Saved on your account, on every device.</p>'+
-       '<div class="pf-rows">'+record+"</div></section>"+
+       '<div class="pf-rows">'+record+"</div>"+pfHistoryHtml()+"</section>"+
       '<section class="pf-card"><h2>Account</h2><div class="pf-rows">'+account+"</div></section>"+
      "</div></div></div>";
   }
@@ -2653,17 +2941,44 @@ function bindProfile(){
     $("#m-save-name").onclick=saveName;
     inp.onkeydown=function(e){if(e.key==="Enter")saveName()};
   };
+  Array.prototype.forEach.call(document.querySelectorAll(".pf-pdf-btn"),
+    function(b){
+      b.onclick=function(){
+        var e=_pfAttempts[parseInt(b.getAttribute("data-i"),10)];
+        if(e)downloadAttemptPdf(e,b);
+      };
+    });
+  var hm=$("#pf-hist-more");
+  if(hm)hm.onclick=function(){
+    var extra=document.querySelectorAll(".pf-hist-extra");
+    var show=extra.length&&extra[0].hidden;
+    Array.prototype.forEach.call(extra,function(r){r.hidden=!show});
+    hm.textContent=show?"Show fewer attempts":
+      "Show all "+_pfAttempts.length+" attempts";
+  };
   var rp=$("#profile-reset-pass");
   if(rp)rp.onclick=function(){
-    if(!auth||!state.user||!state.user.email)return;
-    rp.disabled=true;rp.textContent="Sending\u2026";
-    auth.sendPasswordResetEmail(state.user.email).then(function(){
-      rp.disabled=false;rp.textContent="Reset password";
-      toast("Reset link sent to "+state.user.email+". Check your inbox.");
-    }).catch(function(err){
-      rp.disabled=false;rp.textContent="Reset password";
-      toast(friendlyAuthError(err));
-    });
+    if(!state.user||!state.user.email)return;
+    var email=state.user.email;
+    showModal("<h2>Reset your password?</h2><p>We will email a password "+
+     "reset link to <b>"+esc(email)+"</b>. Your current password keeps "+
+     "working until you use that link.</p>"+
+     '<div class="modal-actions"><button class="btn btn-quiet" '+
+     'id="m-cancel">Cancel</button>'+
+     '<button class="btn" id="m-reset-pass">Send reset link</button></div>');
+    $("#m-cancel").onclick=hideModal;
+    $("#m-reset-pass").onclick=function(){
+      if(!auth)return;
+      var b=$("#m-reset-pass");
+      b.disabled=true;b.textContent="Sending\u2026";
+      auth.sendPasswordResetEmail(email).then(function(){
+        hideModal();
+        toast("Reset link sent to "+email+". Check your inbox.");
+      }).catch(function(err){
+        b.disabled=false;b.textContent="Send reset link";
+        toast(friendlyAuthError(err));
+      });
+    };
   };
   function pfSegBind(id,cur,apply){
     var box=$(id);if(!box)return;
@@ -2759,6 +3074,7 @@ function saveProgress(){
     lessonsDone:state.progress.lessonsDone,
     quizzesPassed:state.progress.quizzesPassed,
     quizHistory:state.progress.quizHistory,
+    dailyHistory:state.progress.dailyHistory||[],
     dailyPlan:state.progress.dailyPlan||null,
     dailyQuiz:state.progress.dailyQuiz||null};
   saveTimer=setTimeout(function(){

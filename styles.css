@@ -2402,6 +2402,29 @@ body.menu-open{overflow:hidden}
 #pf-name-input{width:100%;height:44px;border:1px solid var(--line-strong);border-radius:12px;
   background:var(--surface);color:var(--ink);padding:0 14px;font:inherit;font-size:15px}
 #pf-name-input:focus{border-color:var(--green);outline:none}
+.pf-hist-head{display:flex;align-items:baseline;gap:10px;margin-top:22px;
+  padding-top:18px;border-top:1px solid var(--line)}
+.pf-hist-head h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.pf-hist-empty{margin-top:8px}
+.pf-hist-rows{margin-top:4px}
+.pf-hrow{display:flex;align-items:center;gap:12px;padding:12px 0;
+  border-bottom:1px solid var(--line);min-height:44px}
+.pf-hrow[hidden]{display:none}
+.pf-hrow:last-child{border-bottom:0;padding-bottom:2px}
+.pf-hrow .pf-t{flex:1;min-width:0}
+.pf-hrow .pf-t b{display:block;font-size:14px;font-weight:600;
+  overflow-wrap:anywhere}
+.pf-hrow .pf-t span{display:block;font-size:12.5px;color:var(--muted);
+  margin-top:1px;font-variant-numeric:tabular-nums}
+.pf-hrow .pill{flex:none}
+.pf-pill-fail{background:var(--danger-soft);border-color:transparent;
+  color:var(--danger)}
+.pf-pdf-btn{flex:none;padding:0 14px}
+.pf-hist-more{margin-top:14px}
+@media(max-width:760px){
+  .pf-hrow{flex-wrap:wrap;gap:8px 10px}
+  .pf-hrow .pf-t{flex:1 1 100%}
+}
 @media(max-width:760px){
   .pf-grid2{grid-template-columns:1fr}
   .pf-idrow{flex-wrap:wrap;gap:12px}
