@@ -2402,8 +2402,23 @@ body.menu-open{overflow:hidden}
 #pf-name-input{width:100%;height:44px;border:1px solid var(--line-strong);border-radius:12px;
   background:var(--surface);color:var(--ink);padding:0 14px;font:inherit;font-size:15px}
 #pf-name-input:focus{border-color:var(--green);outline:none}
-.pf-hist-head{display:flex;align-items:baseline;gap:10px;margin-top:22px;
-  padding-top:18px;border-top:1px solid var(--line)}
+.pf-expand-row{width:100%;background:none;border:0;
+  border-bottom:1px solid var(--line);font:inherit;color:inherit;
+  text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-expand-row:hover .pf-chev{border-color:var(--ink);color:var(--ink)}
+.pf-expand-row:focus-visible{outline:2px solid var(--green);
+  outline-offset:2px;border-radius:8px}
+.pf-chev{flex:none;width:30px;height:30px;border:1px solid var(--line);
+  border-radius:999px;display:inline-flex;align-items:center;
+  justify-content:center;color:var(--muted);
+  transition:transform .28s ease,color .2s ease,border-color .2s ease}
+.pf-expand-row[aria-expanded="true"] .pf-chev{transform:rotate(180deg)}
+.pf-hist-panel{overflow:hidden;transition:height .3s ease;
+  border-bottom:1px solid var(--line)}
+.pf-hist-panel[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){
+  .pf-chev,.pf-hist-panel{transition:none}}
+.pf-hist-head{display:flex;align-items:baseline;gap:10px;margin-top:14px}
 .pf-hist-head h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
 .pf-hist-empty{margin-top:8px}
 .pf-hist-rows{margin-top:4px}
@@ -2421,6 +2436,19 @@ body.menu-open{overflow:hidden}
   color:var(--danger)}
 .pf-pdf-btn{flex:none;padding:0 14px}
 .pf-hist-more{margin-top:14px}
+.pf-topics{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.pf-topics h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.pf-topic-sect{margin:14px 0 2px;font-size:12.5px;font-weight:700;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pf-trow{display:flex;align-items:center;gap:12px;padding:11px 0;
+  border-bottom:1px solid var(--line);min-height:44px}
+.pf-trow:last-child{border-bottom:0;padding-bottom:2px}
+.pf-trow .pf-t{flex:1;min-width:0}
+.pf-trow .pf-t b{display:block;font-size:14px;font-weight:600;
+  overflow-wrap:anywhere}
+.pf-trow .pf-t span{display:block;font-size:12.5px;color:var(--muted);
+  margin-top:1px}
+.pf-trow .pill{flex:none}
 @media(max-width:760px){
   .pf-hrow{flex-wrap:wrap;gap:8px 10px}
   .pf-hrow .pf-t{flex:1 1 100%}
