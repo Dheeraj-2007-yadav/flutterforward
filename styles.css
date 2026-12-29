@@ -4052,3 +4052,93 @@ a.mini-card:hover .mini-arrow{background:var(--tint);color:var(--ink);
 .search-overlay{background:rgba(31,35,40,.5)}
 /* c-27 */
 [data-theme="dark"] .search-overlay{background:rgba(1,4,9,.7)}
+
+/* ===== 1798230000 user screenshot fixes (11 issues) ===== */
+/* 1. Buttons flat: no shadow/highlight line above, no divider line
+   glued to the pager buttons. */
+.btn,.btn-quiet,.back-link,.book-nav-btn,.dash-go,.dash-revise,
+.dash-all-quizzes,.see-all,.filter-btn,.td-prev-part,.td-next-part,
+.pf-btn38,.pf-pdf-btn,.open-btn,.google-btn,.login-pill,.icon-btn,
+.search-btn,.page-ind,.mini-arrow{box-shadow:none}
+.book-footer{border-top:0;padding-top:0;margin-top:14px}
+/* 2. Teardown screen tabs: no outer box, tabs stand alone. */
+.td-screen-tabs{border:0;background:none;padding:0;box-shadow:none}
+.td-screen-tabs .td-tab-btn{border:1px solid transparent;border-radius:6px;
+  background:none;color:var(--muted);padding:0 12px}
+.td-screen-tabs .td-tab-btn.active{background:var(--tint);
+  border-color:var(--line);color:var(--ink);font-weight:600}
+.td-screen-tabs.has-glider .pill-glider{display:none}
+.td-screen-tabs.has-glider .td-tab-btn.active{background:var(--tint)}
+/* 3. Search is an icon at every width (box removed from header). */
+@media(min-width:1081px){.topbar .search-btn{display:grid}}
+/* 4. Log out is red: profile button + confirm modal. */
+.pf-logout{color:var(--danger);border-color:var(--danger-line);
+  background:var(--danger-soft)}
+.pf-logout:hover{background:var(--danger);border-color:var(--danger);
+  color:#fff}
+#m-logout{background:var(--danger);border-color:var(--danger);color:#fff}
+#m-logout:hover{background:var(--danger);filter:brightness(.94)}
+[data-theme="dark"] #m-logout,[data-theme="dark"] .pf-logout:hover{
+  background:#DA3633;border-color:#DA3633;color:#fff}
+/* 5. History opens a popup: View history button, no chevron. */
+.pf-hist-open{display:inline-flex;align-items:center;height:30px;
+  padding:0 12px;border:1px solid var(--line);border-radius:6px;
+  background:var(--ghost-bg);color:var(--ink);font-size:13px;
+  font-weight:600;white-space:nowrap}
+.pf-expand-row:hover .pf-hist-open{border-color:var(--line-strong)}
+.pf-grid2>.pf-card:first-child .pf-rrow{
+  grid-template-columns:minmax(0,1fr) 88px auto}
+.pf-grid2>.pf-card:first-child .pf-rrow .pf-hist-open{grid-column:3}
+@media(max-width:480px){
+  .pf-grid2>.pf-card:first-child .pf-rrow{
+    grid-template-columns:minmax(0,1fr) 64px auto;column-gap:8px}
+  .pf-hist-open{padding:0 9px;font-size:12px}
+}
+/* 6. Hover never looks like the active pill. */
+.nav-links a:hover,.slide-menu a:hover,.slide-menu .slide-action:hover,
+.filter-btn:hover:not(.active),.td-tab-btn:hover:not(.active),
+.lang-toggle button:hover:not(.active),.pf-seg button:hover:not(.on){
+  background:none}
+.nav-links a.active:hover,.slide-menu a.active:hover,
+.filter-btn.active:hover,.td-tab-btn.active:hover,
+.lang-toggle button.active:hover,.pf-seg button.on:hover{
+  background:var(--tint)}
+/* 7. Tags join the 6px system (avatars/dots/tracks stay round). */
+.pill,.dash-plan-count,.dash-phase-now,.progress-pill,.demo-tag,
+.price-tag,.td-part-count,.sr-type,.dash-tag,.td-hint,
+.td-panel .widget-name{border-radius:6px}
+/* 8. Teardown description box fits its content: short part = short
+   box, long part scrolls inside the available height. Columns are
+   centred so no dead space piles up on the right. */
+@media(min-width:861px){
+  .td-detail .td-cols{grid-template-columns:calc(340px * var(--td-scale)) minmax(0,720px);
+    justify-content:center}
+  .td-detail .td-panel{height:auto;max-height:var(--td-avail);
+    max-width:720px;width:100%}
+}
+@media(min-width:761px) and (max-width:860px){
+  .td-detail .td-panel{height:auto;max-height:var(--td-avail)}
+}
+/* 9. Current card unmistakable: green border back, Current tag solid
+   green, Done tag soft green. */
+.mini-card.current-card{border:1px solid var(--green-line);
+  background:var(--green-soft)}
+[data-theme="dark"] .mini-card.current-card{border-color:var(--green-line)}
+.mini-card .pill-cur{background:var(--green-btn);
+  border:1px solid var(--green-btn);color:#fff}
+.mini-card .pill-done{background:var(--green-soft);
+  border:1px solid var(--green-line);color:var(--green)}
+/* 10. Quiz instructions popup list. */
+.quiz-intro-list{margin:12px 0 18px;padding:0;list-style:none}
+.quiz-intro-list li{padding:8px 0;border-bottom:1px solid var(--row-line);
+  font-size:14px;color:var(--muted)}
+.quiz-intro-list li:last-child{border-bottom:0}
+.quiz-intro-list b{color:var(--ink)}
+/* 8b. Panel uses the full description column (no dead right space);
+   reading measure stays sane inside it. */
+@media(min-width:861px){
+  .td-detail .td-cols{grid-template-columns:calc(340px * var(--td-scale)) minmax(0,1fr)}
+  .td-detail .td-panel{max-width:none}
+  .td-panel .code-block,.td-panel .tree,.td-panel .td-tree-list{max-width:760px}
+  .td-panel p{max-width:72ch}
+}
