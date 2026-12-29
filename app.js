@@ -6,7 +6,7 @@
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from data-teardowns.js/.css;
    data-core.js and Firebase also lazy-load off the first paint. Resources UI lives in this file. */
-var FF_V='1798210000';
+var FF_V='1798220000';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 /* Quiz meta inline so home/list/search render without data-core.js;
@@ -607,17 +607,39 @@ function toast(msg){var t=$("#toast");t.textContent=msg;
   t.classList.remove("show");void t.offsetHeight;t.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
 
-var _modalTimer=null;
+var _modalTimer=null,_modalReturn=null;
+function modalFocusables(){
+  return Array.prototype.filter.call(
+    $("#modal-box").querySelectorAll(
+      "button:not([disabled]),input:not([disabled]),a[href]"),
+    function(el){return el.offsetParent!==null})}
 function showModal(html){var v=$("#modal-veil");clearTimeout(_modalTimer);
+  if(!v.classList.contains("show"))_modalReturn=document.activeElement;
   v.classList.remove("closing");$("#modal-box").innerHTML=html;
-  v.classList.remove("show");void v.offsetHeight;v.classList.add("show")}
+  v.classList.remove("show");void v.offsetHeight;v.classList.add("show");
+  var first=$("#m-cancel")||$("#pf-hist-close")||modalFocusables()[0];
+  if(first)first.focus({preventScroll:true})}
 function hideModal(){var v=$("#modal-veil");
   if(!v.classList.contains("show")){$("#modal-box").className="modal";return}
   v.classList.add("closing");
   clearTimeout(_modalTimer);
   _modalTimer=setTimeout(function(){v.classList.remove("show","closing");
-    $("#modal-box").className="modal"},reducedMotion()?0:150)}
+    $("#modal-box").className="modal";
+    if(_modalReturn&&document.contains(_modalReturn))
+      _modalReturn.focus({preventScroll:true});
+    _modalReturn=null},reducedMotion()?0:150)}
 $("#modal-veil").addEventListener("click",function(e){if(e.target===this)hideModal()});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Tab"||!$("#modal-veil").classList.contains("show"))return;
+  var list=modalFocusables();
+  if(!list.length){e.preventDefault();return}
+  var first=list[0],last=list[list.length-1];
+  if(e.shiftKey&&document.activeElement===first){
+    e.preventDefault();last.focus({preventScroll:true})}
+  else if(!e.shiftKey&&document.activeElement===last){
+    e.preventDefault();first.focus({preventScroll:true})}
+  else if(list.indexOf(document.activeElement)<0){
+    e.preventDefault();first.focus({preventScroll:true})}});
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){hideModal();closeSearch();closeMenu();
     if(window.innerWidth<=860&&typeof closeTdSheet==="function")closeTdSheet()}});
@@ -694,6 +716,11 @@ function renderAuthArea(){
   if(sig===_authSig&&$("#auth-area").innerHTML)return;
   _authSig=sig;
   var area=$("#auth-area"),foot=$("#slide-foot");
+  /* c-22: chip/login nav ke neeche, theme row se pehle —
+     beech ki khaali jagah khatam (CSS .slide-foot margin) */
+  var acts=$(".slide-actions");
+  if(acts&&foot.parentNode&&foot.nextSibling!==acts)
+    foot.parentNode.insertBefore(foot,acts);
   if(name){
     var initial=name.charAt(0).toUpperCase()||"L";
     area.innerHTML='<a class="name-chip" href="#/profile" aria-label="Open profile">'+
@@ -805,7 +832,7 @@ function searchScope(){
   if(r.name==="resources")return "resources";
   return "all";
 }
-function searchPlaceholder(scope){return {lessons:"Search lessons",quizzes:"Search quizzes",teardowns:"Search app teardowns",resources:"Search resources",all:"Search lessons, quizzes, teardowns, resources"}[scope]}
+function searchPlaceholder(scope){return {lessons:"Search lessons",quizzes:"Search quizzes",teardowns:"Search teardowns",resources:"Search resources",all:"Search lessons, quizzes\u2026"}[scope]}
 function openSearch(){var o=$("#search-overlay");clearTimeout(_searchTimer);
   o.classList.remove("closing");o.classList.add("show","fresh");
   var i=$("#search-input");i.value="";
@@ -864,7 +891,9 @@ function renderSearch(q){
     RESOURCES.forEach(function(r){if(match(r.title+" "+r.cat+" "+r.kind+" resource"))
       items.push({t:r.title,type:"Resource",resource:r.title})});
   items=items.slice(0,14);_searchIdx=-1;
-  $("#search-results").innerHTML=(items.length?items.map(function(it,i){
+  $("#search-results").innerHTML=(items.length?
+    '<div class="sr-label">'+(q?"Results":"Browse all")+"</div>"+
+    items.map(function(it,i){
     var attr=it.resource?'data-resource-open="'+esc(it.resource)+'"':'data-href="'+it.href+'"';
     return '<button style="--i:'+Math.min(i,8)+'" '+attr+'><span class="sr-title">'+esc(it.t)+
       '</span><span class="sr-type">'+it.type+"</span></button>"}).join("")
@@ -1158,7 +1187,7 @@ function viewHome(){
       href="#/quiz/"+task.num;action="Start";
     }else if(task.type==="revise"){
       title="Revise "+esc(l.title);
-      sub2=st.detail||("Your lowest score · "+quizBest(task.num)+"% · retake Quiz "+task.num);
+      sub2=st.detail||("Lowest score "+quizBest(task.num)+"% · retake Quiz "+task.num);
       href="#/lesson/"+task.num;action="Revise";
     }else{
       title="Daily quiz";
@@ -1233,9 +1262,22 @@ function viewLessons(){
 var _book={num:0,lang:"en",pages:[],page:0,scale:1,blocks:[],meta:null,flip:false,raf:0};
 var _bookMeasurer=null,_bookResizeTimer=null;
 
+/* English promise line for lessons whose html_en promise was saved
+   in Hinglish (4, 13-18); Hinglish mode uses LESSON_HI[][2]. */
+var LESSON_PROMISE_EN={
+ 4:"After this lesson, you will be able to look at any screen and say which widgets it is made of.",
+ 13:"After this lesson, your app will not just show — it will also change on tap.",
+ 14:"When one value is needed across the whole app, setState alone is not enough.",
+ 15:"The most direct way to handle shared state — the Flutter team's recommended starting point.",
+ 16:"Provider's modern successor — safer, more testable, free of context.",
+ 17:"The strictest, most testable way to keep business logic separate from the UI.",
+ 18:"Three tools, one package — and an honest look at its cost."};
 function lessonContentHtml(num,l){
   var d=lessonData(num);
-  if(d){if(state.lang!=="hi")return d.html_en;
+  if(d){if(state.lang!=="hi"){
+      var _en=LESSON_PROMISE_EN[num];
+      return _en?d.html_en.replace(/<p class="promise">[\s\S]*?<\/p>/,
+        '<p class="promise">'+esc(_en)+"</p>"):d.html_en}
     var _h=d.html_hi.replace(/<p class="promise">[\s\S]*?<\/p>/,
       '<p class="promise">'+esc(LESSON_HI[num-1]?LESSON_HI[num-1][2]:"")+"</p>");
     return _h.replace(/Common mistake:/g,"Aam galti:")}
@@ -1432,9 +1474,9 @@ function bookSyncNav(){
   if(prev)prev.disabled=cur===0;
   if(next){
     if(cur===total-1){next.disabled=false;next.dataset.endAction="quiz";
-      next.textContent=T("Take quiz \u2192","Quiz do \u2192")}
+      next.innerHTML=T('<span class="bn-long">Take quiz</span><span class="bn-short">Quiz</span> \u2192','<span class="bn-long">Quiz do</span><span class="bn-short">Quiz</span> \u2192')}
     else{next.disabled=false;delete next.dataset.endAction;
-      next.textContent=T("Next page \u2192","Agla page \u2192")}
+      next.innerHTML=T('<span class="bn-long">Next page</span><span class="bn-short">Next</span> \u2192','<span class="bn-long">Agla page</span><span class="bn-short">Agla</span> \u2192')}
   }
   var sw=$("#bookSheetWrap");
   if(sw){sw.classList.toggle("book-at-start",cur===0);
@@ -1580,10 +1622,10 @@ function viewLesson(num){
    '<span class="book-zone-ind book-zone-ind--prev" aria-hidden="true">‹</span>'+
    '<span class="book-zone-ind book-zone-ind--next" aria-hidden="true">›</span></div>'+
    '<div class="book-footer">'+
-   '<button type="button" class="btn btn-quiet book-nav-btn" id="book-prev">← '+T("Previous page","Pichhla page")+'</button>'+
+   '<button type="button" class="btn btn-quiet book-nav-btn" id="book-prev">← '+T('<span class="bn-long">Previous page</span><span class="bn-short">Prev</span>','<span class="bn-long">Pichhla page</span><span class="bn-short">Pichhla</span>')+'</button>'+
    '<div class="book-foot-center">'+
    '<span class="page-ind" id="bookPageLabel"></span></div>'+
-   '<button type="button" class="btn book-nav-btn" id="book-next">'+T("Next page →","Agla page →")+'</button>'+
+   '<button type="button" class="btn book-nav-btn" id="book-next">'+T('<span class="bn-long">Next page</span><span class="bn-short">Next</span>','<span class="bn-long">Agla page</span><span class="bn-short">Agla</span>')+' →</button>'+
    "</div></div>";
 }
 function lessonActions(l){
@@ -1795,12 +1837,16 @@ function viewQuiz(kind){
      '<a class="btn" href="#/profile">Log in</a></div></div>';
   }
   if(!_dataCoreReady){
-    return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← '+T("All quizzes","Saare quizzes")+'</a>'+
+    return '<div class="quiz-col p-wrap">'+(kind==="daily"
+       ?'<a class="back-link" href="#/home">← Home</a>'
+       :'<a class="back-link" href="#/quizzes">← '+T("All quizzes","Saare quizzes")+'</a>')+
      '<section class="quiz-card"><span class="load-note" id="quiz-loading">'+
      '<span class="load-dot"></span>Loading questions…</span></section></div>';
   }
   if(state.lang==="hi"&&!window.FF_QUIZ_HI){
-    return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← '+T("All quizzes","Saare quizzes")+'</a>'+
+    return '<div class="quiz-col p-wrap">'+(kind==="daily"
+       ?'<a class="back-link" href="#/home">← Home</a>'
+       :'<a class="back-link" href="#/quizzes">← '+T("All quizzes","Saare quizzes")+'</a>')+
      '<section class="quiz-card"><span class="load-note" id="quiz-loading">'+
      '<span class="load-dot"></span>Loading Hinglish questions…</span></section></div>';
   }
@@ -1825,9 +1871,11 @@ function viewQuiz(kind){
       esc(q.explanation)+'</p></div><div class="q-next"><button class="btn" id="q-next">'+
       (s.idx===s.questions.length-1?T("See result","Result dekho"):T("Next question","Agla sawal"))+"</button></div>";
   }
-  return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← '+T("All quizzes","Saare quizzes")+'</a>'+
-   '<section class="quiz-card'+(_quizJustAnswered?" just-answered":"")+'"><div class="q-top"><span class="pill">'+
-   (s.daily?T("Daily quiz","Roz ka quiz"):"Quiz "+s.num)+'</span><span class="pill neutral">'+T("Question ","Sawal ")+(s.idx+1)+T(" of "," / ")+s.questions.length+"</span>"+langToggleHtml()+"</div>"+
+  return '<div class="quiz-col p-wrap">'+(s.daily
+     ?'<a class="back-link" href="#/home">← Home</a>'
+     :'<a class="back-link" href="#/quizzes">← '+T("All quizzes","Saare quizzes")+'</a>')+
+   '<section class="quiz-card'+(_quizJustAnswered?" just-answered":"")+'"><div class="q-top">'+
+   (s.daily?"":'<span class="pill">Quiz '+s.num+"</span>")+'<span class="pill neutral">'+T("Question ","Sawal ")+(s.idx+1)+T(" of "," / ")+s.questions.length+"</span>"+langToggleHtml()+"</div>"+
    "<h1>"+esc(s.title)+"</h1>"+
    '<div class="q-progress"><div class="progress-track" role="progressbar" aria-valuenow="'+pct+
    '" aria-valuemin="0" aria-valuemax="100" aria-label="Quiz progress"><div class="progress-fill" style="width:'+
@@ -1879,7 +1927,9 @@ function quizResult(s){
   var saveNote=state.user?(s.daily?T("Today's plan now shows the daily quiz as done.","Aaj ke plan me roz ka quiz ho gaya dikhega.")
       :T("Your score is saved on your account.","Tumhara score account me save ho gaya hai."))
     :T("Log in to save this score on your account.","Score account me save karne ke liye log in karo.");
-  return '<div class="quiz-col p-wrap"><a class="back-link" href="#/quizzes">← '+T("All quizzes","Saare quizzes")+'</a>'+
+  return '<div class="quiz-col p-wrap">'+(s.daily
+     ?'<a class="back-link" href="#/home">← Home</a>'
+     :'<a class="back-link" href="#/quizzes">← '+T("All quizzes","Saare quizzes")+'</a>')+
    '<section class="quiz-card"><div class="result">'+
    '<span class="pill'+(passed?"":" retry")+'">'+(passed?statusLabel("Passed")+" ✓":T("Pass mark ","Pass mark ")+PASS_PERCENT+"%")+"</span>"+
    "<h1>"+(passed?T("Quiz passed.","Quiz pass ho gaya."):T("Keep going.","Lage raho."))+"</h1>"+
@@ -2079,8 +2129,7 @@ function tdScreenTabs(app){
   return '<div class="td-screen-tabs" role="group" aria-label="Screens">'+
    screens.map(function(s){
      return '<button type="button" class="td-tab-btn'+(state.tdScreen===s[0]?" active":"")+
-      '" data-td-screen="'+s[0]+'">'+esc(s[1])+
-      '<span class="td-tab-count">'+s[2]+' widgets</span></button>';
+      '" data-td-screen="'+s[0]+'">'+esc(s[1])+"</button>";
    }).join("")+"</div>";
 }
 function tdLiveNode(key){
@@ -2421,9 +2470,9 @@ function viewResources(){
   var rows=items.map(function(r,i){
     return '<div class="mini-card"><span class="mini-top"><span class="demo-tag">Demo</span>'+
      '<span class="price-tag">'+esc(r.price)+"</span></span>"+
-     "<h3>"+esc(r.title)+"</h3><p>"+esc(r.cat)+" · "+esc(r.kind)+
+     "<h3>"+esc(r.title)+"</h3><p>"+esc(useFor[r.cat]||"Study resource")+
      " — opens in the in-site viewer.</p>"+
-     '<span class="mini-foot"><span>'+esc(useFor[r.cat]||"Study resource")+" \u00b7 "+esc(r.kind)+"</span>"+
+     '<span class="mini-foot"><span>'+esc(r.cat)+" · "+esc(r.kind)+"</span>"+
      '<button class="btn btn-quiet open-btn" data-resource="'+esc(r.title)+'" aria-label="Open '+esc(r.title)+'">Open</button></span></div>';
   }).join("");
   return '<div class="p-wrap"><div class="p-headrow"><h1>Resources</h1>'+
@@ -2517,6 +2566,12 @@ function bindAuthRetry(){
    screen: same input elements, same typed text, same focus. Only the
    cached-account placeholder (no form yet) gets a single render, and
    bindProfile's auto-load is cooldown-guarded so it cannot loop. */
+function setAuthActionsDisabled(off){
+  ["#auth-submit","#auth-google"].forEach(function(sel){
+    var el=$(sel);if(el)el.disabled=off});
+  var f=$("#auth-form");
+  if(f)f.setAttribute("aria-disabled",off?"true":"false");
+}
 function markAuthUnavailable(){
   state.authUnavailable=true;state.authReady=true;
   /* Firebase unreachable is not proof of sign-out: a known account
@@ -2535,17 +2590,21 @@ function markAuthUnavailable(){
     var rb=$("#auth-retry");
     if(rb){rb.disabled=false;rb.textContent="Try again"}
     bindAuthRetry();
+    setAuthActionsDisabled(true);
     return;
   }
   var holder=document.createElement("div");
   holder.innerHTML=authUnavailableHtml();
   form.parentNode.insertBefore(holder.firstChild,form);
   bindAuthRetry();
+  setAuthActionsDisabled(true);
 }
 function clearAuthUnavailable(){
   state.authUnavailable=false;
   var old=$("#auth-unavailable");
   if(old&&old.parentNode)old.parentNode.removeChild(old);
+  if(typeof _authSubmitting==="undefined"||!_authSubmitting)
+    setAuthActionsDisabled(false);
 }
 /* ---------- profile quiz history + result PDF ---------- */
 var _pfAttempts=[];
@@ -3006,6 +3065,7 @@ var _authSubmitting=false;
 function bindProfile(){
   ensureFirebase();
   bindAuthRetry();
+  setAuthActionsDisabled(!!state.authUnavailable&&!auth);
   ["#auth-name","#auth-email","#auth-pass"].forEach(function(sel){
     var el=$(sel);
     if(el)el.addEventListener("input",captureAuthDraft);
@@ -3106,6 +3166,11 @@ function bindProfile(){
   var form=$("#auth-form");
   if(form)form.onsubmit=function(e){
     e.preventDefault();
+    if(state.authUnavailable&&!auth){
+      toast("Login could not load. Tap Try again.");
+      var rb=$("#auth-retry");if(rb)rb.focus();
+      return;
+    }
     var email=$("#auth-email").value.trim();
     var btn=$("#auth-submit");btn.disabled=true;_authSubmitting=true;
     btn.textContent=state.authMode==="signup"?"Creating account\u2026":
@@ -3113,7 +3178,7 @@ function bindProfile(){
     if(!auth){ensureFirebase(true).then(function(){
       if(auth){if(form.requestSubmit)form.requestSubmit();
         else form.dispatchEvent(new Event("submit",{cancelable:true}))}
-      else{_authSubmitting=false;btn.disabled=false;
+      else{_authSubmitting=false;btn.disabled=true;
         btn.textContent=state.authMode==="signup"?"Create account":
           state.authMode==="reset"?"Send reset link":"Log in";
         markAuthUnavailable()}

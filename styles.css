@@ -3011,7 +3011,7 @@ h1,h2,h3{letter-spacing:-.01em}
 @media(max-width:760px){.td-panel{border-radius:6px 6px 0 0}}
 
 /* ============================================================
-   1798210000: mockup B ditto (user: "ditto vaisa hi bna de").
+   1798220000: mockup B ditto (user: "ditto vaisa hi bna de").
    Exact tokens measured from github-feel.html option B:
    wrap 1180/24, header full-width pad 10/24, nav 6/10 r6,
    search box 210, icon 32, avatar 28, h1 24/600, sub 13
@@ -3182,14 +3182,14 @@ body{line-height:1.5}
   .topbar .wordmark{font-size:14px}
   .login-pill{padding:0 8px;font-size:13px}
 }
-/* 1798210000 nav glider ditto: active block = link box only (29px),
+/* 1798220000 nav glider ditto: active block = link box only (29px),
    tint both themes, never full header height. */
 .nav-links{align-self:center;height:29px;position:relative}
 .nav-links.has-glider .nav-glider{top:0;height:29px;background:var(--tint);border-radius:6px}
 [data-theme="dark"] .nav-links.has-glider .nav-glider{background:#21262D}
 .nav-links{position:relative;left:auto;transform:none}
 
-/* 1798210000 dark readability: old dark active rules (white block, dark
+/* 1798220000 dark readability: old dark active rules (white block, dark
    text) outranked the B-ditto tint rules by specificity, leaving dark
    text on the dark tint block (nav active 1.19:1). Active = tint block
    + ink text in both themes, GitHub dark style. Layout unchanged. */
@@ -3205,3 +3205,850 @@ body{line-height:1.5}
 :root{--faint2:#656D76}
 [data-theme="dark"]{--faint2:#9198A1}
 input::placeholder,textarea::placeholder{color:var(--faint);opacity:1}
+
+/* ===== 1798220000 UI audit fixes (72 issues, user: chal fixes apply kr) ===== */
+/* ============================================================
+   UI audit group A fixes (a-01..a-22), staging 1798220000.
+   Append at the END of styles.css (later rules win).
+   GitHub B look kept: 6px radius, flat 1px borders, dense.
+   Companion JS/text changes: fix-patch-a-js.md (a-03, a-15, a-19).
+   ============================================================ */
+
+/* a-22: one control-height token for every actionable control on
+   Home / Lessons / Lesson. Info pills (tag/plan-count/pill) are not
+   buttons and stay small. Icon buttons keep their 32px B visual;
+   a-04 below grows only their hit area to 44px. */
+:root{--ctl-h:34px}
+.btn,.btn-quiet,.back-link,.book-nav-btn,.dash-btn,.dash-go,.dash-revise,
+.dash-all-quizzes,.see-all,.login-pill,.search-box-btn,.page-ind,
+.progress-pill,.lang-toggle{
+  height:var(--ctl-h);min-height:var(--ctl-h)}
+.lang-toggle{display:inline-flex;align-items:center}
+.lang-toggle button{height:28px;min-height:28px}
+.back-link,.see-all,.dash-all-quizzes{padding:0 14px;font-size:13px}
+.dash-go,.dash-revise{padding:0 14px;font-size:13px}
+.page-ind{display:inline-flex;align-items:center;padding:0 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--surface);
+  box-shadow:none;font-size:12.5px}
+
+/* a-01: mobile stat strip 2x2 grid, labels on one line each
+   (was 4 squeezed columns, every label wrapping to 2 lines). */
+@media(max-width:760px){
+  .dash-stats{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .dash-stats .dash-stat{flex:none;padding:10px 14px;min-width:0}
+  .dash-stats .dash-stat:nth-child(odd){border-left:0}
+  .dash-stats .dash-stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .dash-stats .dash-stat span{white-space:nowrap;font-size:12px;line-height:1.4}
+}
+
+/* a-02: "Now" pill out of the track line — pill sits on the title
+   line (absolute), title row reserves room for it, so the Now track
+   is the same full width as every other phase track. */
+.dash-phase-row{position:relative}
+.dash-phase-now{position:absolute;right:0;top:9px;border-radius:6px}
+.dash-phase-row.now .dash-phase-top{padding-right:52px}
+
+/* a-03: plan sub-text wraps instead of clipping mid-word
+   ("retake Quiz 13" was cut). Text also shortened in JS patch. */
+.dash-task-text b,.dash-task-text span{
+  white-space:normal;overflow:visible;text-overflow:clip}
+.dash-task{align-items:center}
+
+/* a-04: topbar hit areas 44px, visuals stay B-sized (32px icons,
+   28px avatar, 34px pills). ::after grows the tappable box only. */
+.topbar .icon-btn,.topbar .search-btn,.topbar .login-pill,
+.topbar .search-box-btn,.nav-links a{position:relative}
+.topbar .icon-btn::after,.topbar .search-btn::after{
+  content:"";position:absolute;inset:-6px;border-radius:6px}
+.topbar .login-pill::after,.topbar .search-box-btn::after{
+  content:"";position:absolute;inset:-5px 0}
+.nav-links a::after{content:"";position:absolute;inset:-8px 0}
+.topbar .wordmark{display:inline-flex;align-items:center;min-height:44px}
+.name-chip{min-width:44px;min-height:44px;height:44px;
+  justify-content:center}
+
+/* a-05: continue card desktop — progress is a real second column
+   (full column width, divider, vertically centred), not a lone
+   230px bar in the right corner with an empty middle. */
+@media(min-width:861px){
+  .dash-continue{grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);
+    gap:24px 48px}
+  .dash-continue .dash-cont-progress{width:100%;align-self:center;
+    border-left:1px solid var(--row-line);padding-left:32px}
+}
+
+/* a-06: one search control per width (box on desktop, icon on
+   mobile/tablet — see a-10) and topbar inner aligned to the
+   1180px content column instead of running wider than it. */
+.topbar-in{max-width:1180px;margin:0 auto}
+.topbar .wordmark{width:auto}
+@media(min-width:1081px){
+  .topbar .search-btn{display:none}
+}
+
+/* a-07: dark theme — wordmark green was #1A7F37 in both themes
+   (4.04:1 on the dark header); use the dark green token.
+   Dark surface one step above the page bg so cards separate
+   from the canvas (GitHub #161B22 on #0D1117); code bg drops
+   back to page level so code blocks stay inset in the sheet. */
+[data-theme="dark"] .wordmark span{color:#3FB950}
+[data-theme="dark"]{--surface:#161B22;--code-bg:#0D1117}
+
+/* a-08: guest home banner gets card padding (text was glued to
+   the border, padding 0). */
+.note.c-note{padding:12px 16px;margin:16px 0 36px;line-height:1.55}
+
+/* a-09: tablet (761-860) continue card uses the same two-column
+   layout as desktop instead of the third stacked layout with a
+   230px bar and an empty right half. */
+@media(min-width:761px) and (max-width:860px){
+  .dash-continue{grid-template-columns:minmax(0,1fr) 240px;gap:16px 32px;
+    padding:20px 24px}
+  .dash-continue .dash-cont-progress{width:100%;align-self:center;
+    border-left:1px solid var(--row-line);padding-left:24px}
+}
+@media(max-width:760px){
+  .dash-continue .dash-cont-progress{width:100%}
+}
+
+/* a-10: 761-1080 nav no longer vanishes leaving a big empty gap:
+   nav shows (auto width, tighter links), menu button hides, and
+   search collapses to the icon so everything fits at 768. */
+@media(min-width:761px) and (max-width:1080px){
+  .topbar .menu-btn{display:none}
+  .topbar .nav-links{display:flex;width:auto;margin-left:6px}
+  .nav-links a{flex:none;padding:6px 8px;font-size:13.5px}
+  .topbar .search-box-btn{display:none}
+  .topbar .search-btn{display:grid}
+  .topbar-in{padding:10px 16px;gap:10px}
+  .name-chip .nname{display:none}
+}
+
+/* a-11: "14/40 done" pill — 6px radius + real border, no float. */
+.progress-pill{border-radius:6px;border:1px solid var(--line);
+  background:var(--surface);box-shadow:none;padding:0 12px}
+.p-headrow .pill{border-radius:6px;border:1px solid var(--green-line);
+  height:auto;min-height:0;padding:2px 9px;font-size:12px;line-height:1.5}
+
+/* a-12: phase meta — small 6px tag instead of a round pill;
+   on mobile it sits tight under the phase title, head is shorter. */
+.phase-head .phase-meta{border-radius:6px;border:1px solid var(--line);
+  background:var(--ghost-bg);box-shadow:none;height:auto;min-height:0;
+  padding:2px 9px;font-size:12px;line-height:1.5;font-weight:600}
+.phase-head .phase-dot{width:24px;height:24px;border-radius:6px;font-size:12px}
+@media(max-width:760px){
+  .phase-head{row-gap:6px;margin-bottom:10px}
+  .phase-head .phase-meta{margin-left:35px;font-size:11.5px;padding:1px 8px}
+}
+
+/* a-13: lesson card description clamps at 3 lines (was cut
+   mid-word at 2), Done/Current pill 6px, arrow 28px flat. */
+.mini-card p{-webkit-line-clamp:3;line-clamp:3}
+.mini-card .pill,.lesson-pills .pill{border-radius:6px;height:auto;
+  min-height:0;padding:2px 9px;font-size:12px;line-height:1.5}
+.mini-card .pill{border:1px solid var(--line)}
+.mini-card .pill-current{border-color:var(--green-line)}
+.mini-top{min-height:0}
+.mini-arrow{width:28px;height:28px;border-radius:6px;
+  background:var(--ghost-bg);border:1px solid var(--line);font-size:14px}
+a.mini-card:hover .mini-arrow{background:var(--tint);color:var(--ink);
+  border-color:var(--line-strong)}
+[data-theme="dark"] a.mini-card:hover .mini-arrow{background:var(--tint);
+  color:var(--ink)}
+
+/* a-14: odd-count phase — last card spans both columns instead
+   of leaving a whole empty slot beside it. */
+@media(min-width:761px){
+  .phase .card-grid>.mini-card:last-child:nth-child(odd){grid-column:1/-1}
+}
+
+/* a-15: lesson pager fits 320 — equal 34px heights (a-22 token),
+   buttons share the row 1fr/auto/1fr and never overflow; the
+   short label spans come from the JS patch (.bn-short). */
+.book-footer{gap:10px}
+.book-nav-btn{white-space:nowrap;justify-content:center}
+.bn-short{display:none}
+@media(max-width:480px){
+  .book-footer{display:grid;grid-template-columns:1fr auto 1fr;gap:8px}
+  .book-footer .book-nav-btn{width:100%;min-width:0;padding:0 8px;
+    font-size:13px;overflow:hidden;text-overflow:ellipsis}
+  .book-foot-center{justify-content:center;min-width:0}
+  .page-ind{padding:0 8px;font-size:12px;white-space:nowrap}
+  .bn-long{display:none}
+  .bn-short{display:inline}
+}
+
+/* a-16: side page arrows never sit on content — hidden below
+   900px (bottom pager is the control there), and in the gutter
+   outside the sheet on wider screens. Flat 6px, B style. */
+.book-zone-ind{width:36px;height:36px;border-radius:6px;
+  background:var(--surface);border:1px solid var(--line);
+  color:var(--muted);font-size:18px}
+@media(max-width:899px){
+  .book-zone-ind{display:none}
+}
+@media(min-width:900px){
+  .book-zone-ind--prev{left:-52px}
+  .book-zone-ind--next{right:-52px}
+}
+
+/* a-17: cover part rows 6px at every width (mobile was 14px);
+   cover pills 6px via a-13 (.lesson-pills .pill). */
+.book-cover-card,
+.book-cover-grid-5 .book-cover-card,
+.book-cover-grid-6 .book-cover-card{border-radius:6px}
+
+/* a-18: cover sheet — meta sits under the parts (not alone at
+   the bottom via margin-top:auto) and the cover block centres
+   in the sheet; sheet height trimmed 660 -> 620. */
+.book-sheet-wrap{height:min(620px,calc(100dvh - 222px))}
+.book-cover-b{justify-content:center}
+.book-cover-foot{margin-top:26px;padding-top:0}
+
+/* a-19 (CSS half): shorter sheet so a short first page does not
+   leave the bottom half empty. Intro-line language is JS patch.
+   Per-page content height was NOT done: pagination is measured
+   against the fixed sheet height, so resizing per page would
+   make the sheet jump on every flip. */
+@media(max-width:760px){
+  .book-sheet-wrap{height:min(580px,calc(100dvh - 236px));min-height:400px}
+}
+
+/* a-20: code block — wraps on mobile instead of cutting off
+   (403px content in a 302px box), smaller mono, comment colour
+   lightened (#697098 was ~3.3:1 on the code bg, now ~6.4:1).
+   Inner bottom shadow hints when a long block scrolls inside
+   its 320px cap. */
+.tok-c{color:#9AA7B4}
+.book-sheet-inner pre{box-shadow:inset 0 -18px 18px -18px rgba(0,0,0,.55)}
+@media(max-width:760px){
+  .book-sheet-inner pre{font-size:12.5px;line-height:1.55;padding:14px 16px;
+    white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden}
+}
+
+/* a-21: callout box joins the system — 6px radius + 1px border
+   (was 16px, border 0). Figure box matched. */
+.lesson-body .box{border-radius:6px;border:1px solid var(--green-line)}
+.lesson-body .box.warn{border-color:var(--line)}
+.lesson-body .fig{border-radius:6px;border:1px solid var(--line)}
+/* ============================================================
+   FlutterForward UI audit group B fixes (b-01..b-23)
+   Append at the END of styles.css (staging-1798220000).
+   CSS only: b-08 / b-21 / b-23 ke JS hisse fix-patch-b-js.md me.
+   Teardown phone-mock ke andar ki UI (.td-live) untouched hai;
+   data-teardowns.css me panel/slimbar rules hain hi nahi
+   (grep: 0), isliye alag td patch file nahi bani.
+   GitHub B look: 6px, flat, dense. Dark + light dono.
+   ============================================================ */
+
+/* b-01 Resources "Open" button light me gayab tha: ditto layer me
+   .btn-quiet{background:var(--ghost-bg)} ne .open-btn ka green bg
+   override kar diya, text safed reh gaya (1.06:1). Audit FIX
+   "text dark" ki jagah asal root fix: B-layer wala green primary
+   wapas (audit se deviation, jaan-bujh kar — Open primary action
+   hai, baaki .btn jaisa). .btn.open-btn specificity .btn-quiet
+   aur .btn-quiet:hover dono se upar rakhi hai. */
+.btn.open-btn{background:var(--green-btn);color:#fff;
+  border:1px solid rgba(31,35,40,.15)}
+.btn.open-btn:hover{background:var(--green-btn);color:#fff;
+  border-color:rgba(31,35,40,.15);filter:brightness(.96)}
+
+/* b-02 Teardown desktop slimbar header ke peeche chhupi thi:
+   slimbar z-index 41, opaque header (body:has(.td-detail)
+   .topbar) z-index 42, slimbar top:8px header row ke andar hi
+   design hui thi (nav usi row me hide hota hai). top:62px par
+   bhejne se poora desktop layout (--td-avail) badal jata, isliye
+   z-index sahi kiya: slimbar + uska exit ghost header se upar. */
+@media(min-width:861px){
+  .td-slimbar{z-index:43}
+  .td-slimbar.td-slim-ghost{z-index:43}
+}
+
+/* b-03 Quiz pass "All correct" box gulabi/laal tha: .wrong-list
+   hamesha danger-soft. All-correct state me andar .wrong-ok
+   hota hai, :has() se wahi box green tint. Radius bhi 6px. */
+.wrong-list:has(.wrong-ok){background:var(--green-soft);
+  border:1px solid var(--green-line);border-radius:6px}
+
+/* b-04 Quiz result double card: .quiz-card ke andar .result bhi
+   card style (border + 20/24 padding) le raha tha. Ek frame:
+   bahar wala quiz-card; andar wala sirf content. */
+.quiz-card>.result{border:0;padding:0;background:none;
+  border-radius:0;box-shadow:none}
+
+/* b-05 Wrong list items chipke the, container 20px gol
+   (var(--card-r) = 20px), pehle item ki border alag. Container
+   6px + danger border, items ke beech 10px gap, border grey. */
+.wrong-list{border:1px solid var(--danger-line);border-radius:6px;
+  padding:16px;margin-top:20px}
+.wrong-list h2{font-size:15px;font-weight:600;margin:0}
+.wrong-list .wrong-item{margin-top:10px;border:1px solid var(--line);
+  border-radius:6px;background:var(--surface);padding:12px 14px}
+.wrong-list .wrong-ok{margin-top:6px;font-size:13.5px}
+
+/* b-06 + b-07 Filter row mobile par kata tha (Media aadha,
+   Utility/Checklist bahar, scroll hint nahi): mobile par wrap,
+   saare filter ek saath dikhte hain. Glider offsetLeft/offsetTop
+   use karta hai (app.js setupPillGroup), wrap par bhi sahi
+   jagah slide hota hai. Desktop scroll-x waisa hi. */
+@media(max-width:760px){
+  .filter-row{display:flex;flex-wrap:wrap;height:auto;width:100%;
+    overflow:visible}
+  .filter-row .filter-btn{flex:1 0 auto;justify-content:center}
+  .res-tools .filter-row{flex:1 1 100%}
+}
+
+/* b-08 Teardown 320 tabs kate the: count ("28 widgets") JS se
+   hataya gaya hai (fix-patch-b-js.md), saath me mobile par tabs
+   wrap taaki 3-4 screen wale apps (Spotify/Settings) bhi kate
+   nahi. Desktop/tablet slimbar ke andar scroll-x waisa hi. */
+@media(max-width:760px){
+  .td-screen-tabs{display:flex;flex-wrap:wrap;height:auto;
+    overflow:visible}
+  .td-screen-tabs .td-tab-btn{flex:1 0 auto;justify-content:center}
+}
+
+/* b-09 Teardown sheet 320 controls do line, close beech me
+   latka: header grid — pehli line Part count + close top-right,
+   dusri line Previous | Next barabar aadhe-aadhe. */
+@media(max-width:860px){
+  .td-panel-head{display:grid;grid-template-columns:1fr 1fr;
+    gap:8px;align-items:center}
+  .td-panel-head .td-part-count{justify-self:start}
+  .td-panel-head .td-close{justify-self:end;margin-left:0}
+  .td-panel-head .td-prev-part{margin-left:0;width:100%;
+    justify-content:center}
+  .td-panel-head .td-next-part{margin-left:0;width:100%;
+    justify-content:center}
+}
+
+/* b-10 Teardown tablet panel radius 20px (.td-detail .td-panel
+   specificity B-layer ke .td-panel{border-radius:6px} se upar
+   thi), tree 16px: har width 6px + tree/props par border. */
+@media(min-width:761px) and (max-width:1080px){
+  .td-detail .td-panel{border-radius:6px;padding:20px 22px}
+}
+.td-tree-list,.td-panel .tree{border:1px solid var(--line);
+  border-radius:6px}
+.td-prop{border-radius:6px}
+
+/* b-11 Teardown desktop panel 871px chauda, code box aadha
+   khaali: panel max-width 620px (audit range 560-620). */
+@media(min-width:761px){
+  .td-detail .td-panel{max-width:620px}
+}
+
+/* b-12 Quiz mobile top patti do line, toggle dusri line right:
+   ek line. "Question x of 10" pill mobile par hide (neeche
+   "x of 10 answered" wahi baat kehta hai) — lekin daily me
+   wahi ek pill hai (b-23 ke baad), isliye :has() se sirf tab
+   hide jab dusra pill bhi ho; 400px ke neeche hamesha hide
+   warna 320 par toggle ke saath fit nahi hota. */
+.q-top{flex-wrap:nowrap}
+.q-top .pill{flex:none}
+.q-top .lang-toggle{flex:none;margin-left:auto}
+@media(max-width:560px){
+  .q-top:has(>.pill:not(.neutral)) .pill.neutral{display:none}
+  .q-top .lang-toggle button{padding:0 10px}
+}
+@media(max-width:400px){
+  .q-top .pill.neutral{display:none}
+}
+
+/* b-13 "0 of 10 answered" text progress track par chadha tha:
+   root cause B-layer ka .q-progress{height:8px;background:...}
+   — .q-progress asal me flex container hai (track + label),
+   track nahi. Container ko wapas normal karo, asli track
+   .progress-track hai. Dark override ki specificity barabar
+   hai, isliye dark rule alag se bhi likha hai. */
+.quiz-card .q-progress{height:auto;background:none;border-radius:0;
+  overflow:visible;display:flex;align-items:center;gap:12px}
+[data-theme="dark"] .quiz-card .q-progress{background:none}
+.q-progress .progress-track{flex:1;min-width:0}
+.q-progress span{flex:none;white-space:nowrap;font-size:13px;
+  color:var(--faint);font-variant-numeric:tabular-nums}
+
+/* b-14 Tap target chhote (filter/tabs 28, toggle/back/
+   prev-next/open 30, btn 34): mobile par visual height bhi
+   40-44. Desktop GitHub-dense waisa hi. .btn 44 global hai
+   (c-13 se bhi mel khata hai); .open-btn uske baad 40 rakha
+   hai taaki card foot zyada uncha na ho. */
+@media(max-width:760px){
+  .btn{height:44px;min-height:44px}
+  .btn.open-btn{height:40px;min-height:40px}
+  .back-link{height:40px;min-height:40px}
+  .filter-row .filter-btn,.td-screen-tabs .td-tab-btn{
+    height:40px;min-height:40px}
+  .lang-toggle{height:auto}
+  .lang-toggle button,.q-top .lang-toggle button{
+    height:40px;min-height:40px}
+  .td-prev-part,.td-next-part{height:40px;min-height:40px}
+  .td-close{width:40px;height:40px;min-height:40px}
+}
+
+/* b-15 Radius mel nahi (pill 999, andar button 4, card 6,
+   arrow 999): ek 6px system group-B surfaces par. Connected
+   group ka container 8px taaki andar ke 6px button sahi
+   baithein; glider ka purana 4px !important bhi override. */
+.q-top .pill,.result .pill,.mini-card .pill,.p-headrow .pill,
+.td-panel .pill,.td-part-count,.demo-tag,.price-tag,
+.progress-pill,.td-panel .widget-name,.td-hint{border-radius:6px}
+.filter-row,.td-screen-tabs,.lang-toggle{border-radius:8px}
+.filter-row .filter-btn,.td-screen-tabs .td-tab-btn,
+.lang-toggle button{border-radius:6px}
+.has-glider .pill-glider{border-radius:6px!important}
+.mini-arrow,.td-close{border-radius:6px}
+
+/* b-16 "Up next" card arrow ghaira gayab (current-card green
+   tint par safed arrow bina border): bhara ghaira + halki
+   green border. Baaki cards ke arrow par bhi halki border. */
+.mini-arrow{border:1px solid var(--line);background:var(--tint);
+  color:var(--muted)}
+.current-card .mini-arrow{background:var(--surface);
+  border:1px solid var(--green-line);color:var(--green)}
+
+/* b-17 Mini-cards khaali jagah zyada, arrow kone me akela:
+   khaali jagah equal-height stretch + margin-top:auto se aati
+   thi (min-height pehle se 0 hai). Card content-height ka,
+   foot title/desc ke turant neeche. NOTE: ye purane settled
+   "equal height per row" (styles.css ~1846) ko ulta karta hai
+   — audit FIX yahi kehta hai, parent chahe to ye block hata
+   sakta hai. Lessons cards par bhi lagega (wahi component). */
+.card-grid{align-items:start}
+.mini-card{height:auto;min-height:0}
+.mini-top{min-height:0;margin-bottom:8px}
+.mini-foot{margin-top:10px;padding-top:0}
+
+/* b-18 Card hover bada soft shadow + arrow kaala: hover sirf
+   border/bg. Purana a.mini-card:hover (specificity zyada) B
+   layer ke .mini-card:hover ko hara raha tha, isliye wahi
+   selector yahan. Arrow hover green tint, kaala nahi. */
+@media(hover:hover) and (pointer:fine){
+  a.mini-card:hover{transform:none;box-shadow:none;
+    border-color:var(--line-strong);background:var(--ghost-bg)}
+  a.mini-card.current-card:hover{background:var(--green-soft)}
+  a.mini-card:hover .mini-arrow{transform:none;
+    background:var(--green-soft);color:var(--green);
+    border-color:var(--green-line)}
+}
+
+/* b-19 Jawab select karte hi card 241px lamba, Next fold ke
+   neeche: Next sticky bottom (CSS se, JS nahi chahiye) +
+   feedback compact taaki lambaai bhi kam ho. Sticky parent
+   .quiz-card ke andar hai; card khatm hote hi apni jagah
+   ruk jata hai. */
+.q-feedback{padding:12px 14px;margin-top:14px}
+.q-feedback p{font-size:14px;line-height:1.55}
+.q-next{position:sticky;bottom:max(12px,env(safe-area-inset-bottom,0px));
+  z-index:5;margin-top:14px;padding:8px 0;background:var(--surface)}
+
+/* b-20 Teardown mobile phone se pehle 180px header card:
+   slimbar mobile par card nahi, ek-line toolbar — back +
+   title ek line, tabs dusri line full-width (b-08 wrap),
+   category pill aur "Tap any part" hint hide. ~180px se
+   ~94px. 560px ke neeche back sirf arrow (label aria me hai). */
+@media(max-width:760px){
+  .td-slimbar{display:flex;flex-wrap:wrap;align-items:center;
+    gap:8px;background:none;border:0;border-radius:0;
+    padding:0;margin-bottom:12px;box-shadow:none}
+  .td-slimbar .back-link{flex:none;margin:0}
+  .td-slimbar .p-headrow{flex:1;min-width:0;margin:0;
+    flex-wrap:nowrap}
+  .td-slimbar .p-headrow h1{font-size:18px;font-weight:600;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .td-slimbar .p-headrow .pill{display:none}
+  .td-slimbar .p-head-actions{display:none}
+  .td-slimbar .td-screen-tabs{flex:1 1 100%;margin:0}
+}
+@media(max-width:560px){
+  .td-slimbar .td-back{width:40px;padding:0;justify-content:center}
+  .td-slimbar .td-back-label{display:none}
+}
+
+/* b-21 Resources card "PDF" teen baar, pills bojh, header pill
+   style alag: meta ek line JS se (fix-patch-b-js.md); yahan
+   Demo/price pill-bojh khatm (plain text), header ka neutral
+   pill baaki pills jaisa tint+border, Open hamesha right. */
+.demo-tag{background:none;border:0;padding:0;color:var(--faint);
+  font-size:12px;font-weight:600}
+.price-tag{background:none;padding:0;font-size:13.5px;
+  font-weight:600;color:var(--ink)}
+.p-headrow .pill.neutral{background:var(--tint);
+  border:1px solid var(--line);color:var(--muted);box-shadow:none}
+.mini-foot .open-btn{margin-left:auto;flex:none}
+
+/* b-22 Dark wordmark dull 4.04:1 (ditto layer #1A7F37 dono
+   theme me), header bg body se alag patti: dark me wordmark
+   green #3FB950 (a-07 wala), header bg = body bg, aur card
+   surface ek step upar #161B22 taaki dark cards page se alag
+   dikhein (a-07 overlap — group A patch me bhi ho to ek hi
+   rakho, dono same value hain isliye takraav nahi). */
+[data-theme="dark"] .wordmark span{color:#3FB950}
+[data-theme="dark"]{--header-bg:#0D1117;--surface:#161B22}
+
+/* b-23 Daily pill + title me "Daily quiz" do baar, back link
+   All quizzes: JS fix hai (fix-patch-b-js.md) — pill hatao,
+   back Home. CSS hissa kuch nahi; q-top ka ek-line layout
+   b-12 me sambhala hai. */
+/* ============================================================
+   FlutterForward UI audit group C fixes (c-01..c-27)
+   Append this whole block at the END of styles.css
+   (staging-1798220000). Companion JS/HTML changes:
+   fix-patch-c-js.md (c-15, c-17, c-18, c-22, c-23).
+   GitHub B look kept: 6px flat, 1px borders, both themes.
+   Settled history tag/PDF size 96x38 NOT touched (c-03 = rang
+   only). Profile C layout unchanged.
+   ============================================================ */
+
+/* c-01: hidden history rows were shown because
+   .pf-hist-modal .pf-hrow{display:grid} (later, same
+   specificity) beat .pf-hrow[hidden]{display:none}.
+   Higher-specificity hidden rule wins again. */
+/* c-01 */
+.pf-hist-modal .pf-hrow[hidden]{display:none}
+
+/* c-02: history popup — header solid + fixed above the scroll
+   area, visible scrollbar, bottom fade as scroll hint.
+   Extra bottom padding lets the last row / Show-all button
+   scroll clear of the fade instead of sitting under it. */
+/* c-02 */
+.pf-hist-head{flex:none;background:var(--surface);
+  border-bottom:1px solid var(--row-line);padding-bottom:12px}
+/* c-02 */
+.pf-hist-body{scrollbar-gutter:stable;scrollbar-width:thin;
+  scrollbar-color:var(--line-strong) transparent;
+  padding-bottom:36px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
+/* c-02 */
+.pf-hist-body::-webkit-scrollbar{width:10px}
+/* c-02 */
+.pf-hist-body::-webkit-scrollbar-thumb{background:var(--line-strong);
+  border:2px solid transparent;border-radius:999px;background-clip:padding-box}
+
+/* c-03: Passed / Not passed tag rang only (size 96x38 settled,
+   untouched). Generic .pill tint was overriding both. */
+/* c-03 */
+.pf-hist-tag.pill-current{background:var(--green-soft);
+  border-color:var(--green-line);color:var(--green)}
+/* c-03 */
+.pf-hist-tag.pf-pill-fail{background:var(--danger-soft);
+  border-color:var(--danger-line);color:var(--danger)}
+
+/* c-04: history close was 32x38 (old min-height:38 survived);
+   make it 32x32 square, ring only on keyboard focus. */
+/* c-04 */
+.pf-hist-x{width:32px;height:32px;min-height:32px;border-radius:6px;flex:none}
+/* c-04 */
+.pf-hist-x:focus:not(:focus-visible){outline:none}
+
+/* c-05: history row 113px with dead space — drop forced
+   min-height, tighter padding/gap (tag+PDF stay 38px each),
+   meta one line, smaller on narrow screens. */
+/* c-05 */
+.pf-hist-modal .pf-hrow{min-height:0;padding:10px 0;align-items:center}
+/* c-05 */
+.pf-hist-side{gap:6px}
+/* c-05 */
+.pf-hist-modal .pf-t{min-width:0}
+/* c-05 */
+.pf-hist-modal .pf-t b{line-height:1.35}
+/* c-05 */
+.pf-hist-modal .pf-t span{white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;font-size:12.5px}
+/* c-05 */
+@media(max-width:480px){
+  .pf-hist-modal .pf-t span{font-size:11.5px}
+}
+
+/* c-06: record values in one fixed right column; the
+   Quizzes-passed row's chevron gets its own column so
+   "12 of 40" lines up with every other value. Record card
+   is the first card in .pf-grid2 (Account is second). */
+/* c-06 */
+.pf-grid2>.pf-card:first-child .pf-rrow{display:grid;
+  grid-template-columns:minmax(0,1fr) 88px 28px;column-gap:12px;
+  align-items:center}
+/* c-06 */
+.pf-grid2>.pf-card:first-child .pf-rrow .pf-t{min-width:0}
+/* c-06 */
+.pf-grid2>.pf-card:first-child .pf-rrow .pf-val{grid-column:2;
+  margin-left:0;text-align:right;white-space:nowrap}
+/* c-06 */
+.pf-grid2>.pf-card:first-child .pf-rrow .pf-chev{grid-column:3;justify-self:end}
+/* c-06 */
+@media(max-width:480px){
+  .pf-grid2>.pf-card:first-child .pf-rrow{
+    grid-template-columns:minmax(0,1fr) 76px 28px;column-gap:10px}
+}
+
+/* c-07: desktop Account card — content-height (align start)
+   and sticky while the taller Record card scrolls past, so
+   the grey gap below it is not dead space mid-scroll.
+   (Fully removing the gap needs Record/topics split across
+   columns = Profile C layout change, not done here.) */
+/* c-07 */
+.pf-grid2{align-items:start}
+/* c-07 */
+.pf-grid2>.pf-card{align-self:start}
+/* c-07 */
+@media(min-width:761px){
+  .pf-grid2>.pf-card:last-child{position:sticky;top:69px}
+}
+
+/* c-08: mobile identity strip — avatar + name/email in one
+   row, Log out beside them (no full-width stack below);
+   name weight 600 instead of 800. */
+/* c-08 */
+.pf-idrow h1{font-weight:600}
+/* c-08 */
+@media(max-width:760px){
+  .pf-idrow{flex-wrap:nowrap;gap:12px;align-items:center}
+  .pf-avatar{width:48px;height:48px;flex:none}
+  .pf-idrow>div{min-width:0;flex:1}
+  .pf-idrow h1{font-size:20px;line-height:1.25}
+  .pf-idrow p{font-size:13px;line-height:1.4}
+  .pf-idrow .pf-sp{margin-left:auto;width:auto;flex:none}
+  .pf-idrow .pf-btn38{height:38px;min-height:38px;padding:0 12px}
+}
+/* c-08 */
+@media(max-width:380px){
+  .pf-idrow h1{font-size:19px}
+  .pf-idrow .pf-btn38{padding:0 10px;font-size:13px}
+}
+
+/* c-09: rank journey — remove the inner bordered card;
+   green line stops at the current rank's node (grey after
+   it, towards the not-yet-reached rank); no line stub
+   running past the last rank. */
+/* c-09 */
+.pf-journey{border:0;padding:0;background:transparent;
+  box-shadow:none;margin-top:14px}
+/* c-09 */
+.pf-jstep.current::before{background:linear-gradient(to right,
+  var(--green) 0 14px,var(--line) 14px)}
+/* c-09 */
+.pf-jstep:last-child::before{right:auto;width:7px}
+
+/* c-10: mobile journey — 13px names, equal row heights
+   (two-line name space reserved for every step). */
+/* c-10 */
+@media(max-width:760px){
+  .pf-jstep{min-height:78px}
+  .pf-jstep b{font-size:13px;min-height:34px}
+  .pf-jstep span{font-size:12px;white-space:nowrap}
+}
+
+/* c-11: Strong = green dot, Needs revision = red dot;
+   heading weights unified at 600. The two sections share
+   .pf-topic-sect with no distinguishing class, so the weak
+   one is picked by :has() — its first row carries the
+   Revise button, strong rows never do. */
+/* c-11 */
+.pf-topics h3{font-size:15px;font-weight:600}
+/* c-11 */
+.pf-topic-sect{display:flex;align-items:center;gap:7px;font-weight:600}
+/* c-11 */
+.pf-topic-sect::before{content:"";width:8px;height:8px;flex:none;
+  border-radius:50%;background:var(--green-btn)}
+/* c-11 */
+.pf-topic-sect:has(+ .pf-trow .pf-btn38)::before{background:var(--danger)}
+
+/* c-12: account toggles/buttons — hover actually changes
+   bg + border (Edit name / Reset password included);
+   mobile tap height 36-38px. Old ::after hit-area
+   expanders removed on mobile so they cannot overlap
+   neighbouring rows at the new height. */
+/* c-12 */
+.pf-btn38:hover{background:var(--surface);
+  border-color:var(--line-strong);color:var(--ink)}
+/* c-12 */
+.pf-seg button:hover:not(.on){background:var(--ghost-bg);color:var(--ink)}
+/* c-12 */
+@media(max-width:760px){
+  .pf-seg button{height:36px;min-height:36px;padding:0 14px}
+  .pf-seg button::after{content:none}
+  .pf-grid2 .pf-btn38{height:38px;min-height:38px}
+  .pf-btn38::after{content:none}
+}
+
+/* c-13: auth error/ok radius 6px; one button height (36px)
+   across submit / Google / retry / alt links. */
+/* c-13 */
+.auth-error,.auth-ok{border-radius:6px;padding:12px 14px;
+  font-size:13.5px;line-height:1.5}
+/* c-13 */
+#auth-submit,.google-btn,#auth-retry{height:36px;min-height:36px;font-size:14px}
+/* c-13 */
+.auth-alt{margin-top:14px}
+/* c-13 */
+.auth-alt button{height:36px;min-height:36px;padding:0 6px;
+  font-size:13.5px;border-radius:6px}
+/* c-13 */
+.auth-alt button:hover{background:var(--tint);color:var(--ink)}
+
+/* c-14: 320px guest links stay on one row, space-between,
+   smaller font instead of stacking with a big gap. */
+/* c-14 */
+@media(max-width:480px){
+  .auth-alt{flex-wrap:nowrap;gap:8px}
+  .auth-alt button{font-size:12px;padding:0 2px;white-space:nowrap}
+}
+
+/* c-15: login-unavailable state — submit/Google disabled
+   look (JS in fix-patch-c-js.md does the disabling;
+   inputs stay enabled so typed text/draft is not lost). */
+/* c-15 */
+#auth-submit:disabled,.google-btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* c-16: mobile inputs 16px (no iOS zoom) + 42px tall;
+   focus ring deep green instead of pale green-soft
+   (was ~1.11:1). */
+/* c-16 */
+.field input:focus{border-color:var(--green);
+  outline:2px solid var(--green);outline-offset:1px;box-shadow:none}
+/* c-16 */
+.search-box input:focus{border-bottom-color:var(--green);
+  box-shadow:inset 0 -2px 0 var(--green);outline:none}
+/* c-16 */
+@media(max-width:860px){
+  .field input{height:42px;font-size:16px;padding:0 12px}
+  .search-box input{height:42px;font-size:16px}
+  #auth-submit,.google-btn,#auth-retry,.auth-alt button{height:42px;min-height:42px}
+}
+
+/* c-17: search title no longer crushed by the type pill —
+   pill smaller, title wraps to two lines on mobile.
+   (Shorter placeholder is JS: fix-patch-c-js.md.) */
+/* c-17 */
+.sr-title{flex:1;min-width:0}
+/* c-17 */
+.sr-type{flex:none;padding:1px 7px;font-size:11px;height:auto;line-height:1.5}
+/* c-17 */
+@media(max-width:560px){
+  .search-results button{align-items:center}
+  .sr-title{white-space:normal;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+
+/* c-18: search results — bottom fade + visible scrollbar
+   as scroll hint, label row style for the JS-added
+   "Browse all / Results" label (fix-patch-c-js.md). */
+/* c-18 */
+.search-results{max-height:min(55vh,332px);scrollbar-gutter:stable;
+  scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;
+  padding-bottom:28px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 24px),transparent);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 24px),transparent)}
+/* c-18 */
+.search-results::-webkit-scrollbar{width:10px}
+/* c-18 */
+.search-results::-webkit-scrollbar-thumb{background:var(--line-strong);
+  border:2px solid transparent;border-radius:999px;background-clip:padding-box}
+/* c-18 */
+.sr-label{padding:8px 10px 4px;font-size:12px;font-weight:600;
+  color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+
+/* c-19: search type pill radius 6 (not 999), title weight
+   500. (Bold matched text needs JS highlighting — not in
+   this patch, see report.) */
+/* c-19 */
+.sr-type{border-radius:6px}
+/* c-19 */
+.sr-title{font-weight:500}
+
+/* c-20: "No matches" — remove inner bordered box; the
+   search box itself is the only frame. */
+/* c-20 */
+.search-empty{border:0;background:none}
+/* c-20 */
+.search-results .empty{border:0;background:transparent;
+  border-radius:0;color:var(--faint)}
+
+/* c-21: side menu — nav links and theme row identical
+   (40px, 14px, weight 400, radius 6); close button square
+   32px; guest Log in and logged-in profile chip one CTA
+   style (44px, radius 6, ghost bg) in both themes. */
+/* c-21 */
+.slide-menu a,.slide-menu .slide-action{height:40px;min-height:40px;
+  padding:0 10px;border-radius:6px;font-size:14px;font-weight:400;
+  color:var(--ink);border:1px solid transparent}
+/* c-21 */
+.slide-menu .slide-action{display:flex;align-items:center;gap:10px;
+  width:100%;text-align:left;background:none}
+/* c-21 */
+.slide-menu a:hover,.slide-menu .slide-action:hover{background:var(--tint);color:var(--ink)}
+/* c-21 */
+.slide-menu a.active{background:var(--tint);color:var(--ink);font-weight:600}
+/* c-21 */
+.slide-close{width:32px;height:32px;min-height:32px;border-radius:6px;flex:none}
+/* c-21 */
+.slide-close:focus:not(:focus-visible){outline:none}
+/* c-21 */
+.slide-head .wordmark{font-size:16px}
+/* c-21 */
+.slide-menu .slide-profile,.slide-foot .login-pill{height:44px;min-height:44px;
+  width:100%;border-radius:6px;background:var(--ghost-bg);
+  border:1px solid var(--line);color:var(--ink);
+  font-size:14px;font-weight:600;box-shadow:none}
+/* c-21 */
+[data-theme="dark"] .slide-foot .login-pill{background:var(--ghost-bg);
+  border-color:var(--line);color:var(--ink)}
+/* c-21 */
+.slide-menu .slide-profile{padding:0 12px 0 8px}
+/* c-21 */
+.slide-profile-name{font-size:14px;font-weight:600}
+/* c-21 */
+.slide-profile-go{font-size:13px;font-weight:500;color:var(--faint)}
+
+/* c-22: side menu empty middle — profile/login chip moves
+   up under the nav (JS reorder in fix-patch-c-js.md);
+   CSS side: no margin-top:auto pushing it to the bottom,
+   one divider only. Works gracefully even before the JS
+   reorder is applied (gap then sits below the chip). */
+/* c-22 */
+.slide-foot{margin-top:14px;padding-top:14px;align-items:stretch}
+/* c-22 */
+.slide-actions{border-top:0;margin-top:8px;padding-top:0}
+
+/* c-24: edit-name input like the auth inputs — radius 6,
+   surface bg, 1px border, same height (36 desktop /
+   42 + 16px mobile, matching c-16). */
+/* c-24 */
+#pf-name-input{height:36px;border:1px solid var(--line);border-radius:6px;
+  background:var(--surface);color:var(--ink);padding:0 12px;font-size:14px}
+/* c-24 */
+#pf-name-input:focus{border-color:var(--green);
+  outline:2px solid var(--green);outline-offset:1px}
+/* c-24 */
+#modal-box .field{margin-bottom:16px}
+/* c-24 */
+@media(max-width:860px){
+  #pf-name-input{height:42px;font-size:16px}
+}
+
+/* c-25: mobile modal buttons auto-width (not half-half);
+   Log out = danger outline, not green primary. */
+/* c-25 */
+#m-logout{background:var(--surface);color:var(--danger);
+  border-color:var(--danger-line)}
+/* c-25 */
+#m-logout:hover{background:var(--danger-soft);filter:none}
+/* c-25 */
+@media(max-width:760px){
+  .modal-actions{flex-wrap:nowrap}
+  .modal-actions .btn,.modal-actions .btn-quiet{flex:0 1 auto;padding:0 14px}
+}
+
+/* c-26: profile note in faint rang (dark me hadd safed
+   muted tha, heading ke barabar lagta tha). */
+/* c-26 */
+.pf-note{color:var(--faint);font-size:13px}
+
+/* c-27: search backdrop same veil as modal (header bhi
+   utna hi dim; overlay z-70 already sits above the
+   sticky header z-40, only the colour was lighter). */
+/* c-27 */
+.search-overlay{background:rgba(31,35,40,.5)}
+/* c-27 */
+[data-theme="dark"] .search-overlay{background:rgba(1,4,9,.7)}
