@@ -6,7 +6,7 @@
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from data-teardowns.js/.css;
    data-core.js and Firebase also lazy-load off the first paint. Resources UI lives in this file. */
-var FF_V='1798250000';
+var FF_V='1798260000';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 /* Quiz meta inline so home/list/search render without data-core.js;
@@ -905,6 +905,348 @@ function renderSearch(q){
     b.onmouseenter=function(){setSearchIdx(i)}});
 }
 
+/* ---------- Dash mascot reactions (1798260000) ----------
+   One fixed canvas, lazy-loaded on idle after first paint. Home: Dash
+   sits in a reserved slot beside the greeting (58px desktop, 46px
+   mobile). Any other page: he flies (arc, ~700ms) to a small slot
+   beside the navbar wordmark and stays there. Lesson complete = jump
+   + fast flap; quiz pass = hop + fast flap; quiz fail = slow calm
+   flap. Nothing else: no helper, no chat. If three.js or the model
+   fails to load, both slots collapse and the site is exactly as
+   before. Reduced motion: no flight/jump, flap held still. */
+var _ffDashPendingReact=null,_ffDashPendingAt=0;
+var _ffDash={ready:false,failed:false,loading:false,mode:"home",
+  pos:null,flight:null,react:null,intro:0,opacity:0,shadowO:0,
+  flap:0.55,flapTarget:0.55,flapHoldUntil:0,tilt:0,jumpY:0,squash:1,
+  wrap:null,shadow:null,renderer:null,scene:null,camera:null,
+  mixer:null,action:null,model:null,hemi:null,key:null,fill:null,
+  theme:"",lastT:0,lastRender:0,routeSeen:false};
+var FF_DASH_CALM=0.55,FF_DASH_FAST=2.1,FF_DASH_FAIL=0.3,FF_DASH_FLY=1.35;
+function ffDashMobile(){
+  return !!(window.matchMedia&&matchMedia("(max-width:760px)").matches)}
+function ffDashHomeSize(){return ffDashMobile()?46:58}
+function ffDashNavSize(){return innerWidth<=360?30:ffDashMobile()?34:38}
+function ffDashSlotNav(){return document.getElementById("ff-dash-slot-nav")}
+function ffDashSlotHome(){return document.querySelector(".ff-dash-slot-home")}
+function ffDashSetNavSlot(w){
+  var s=ffDashSlotNav();if(s)s.style.width=Math.max(0,w)+"px";
+}
+function ffDashTarget(mode){
+  if(mode==="home"){
+    var hs=ffDashSlotHome();
+    if(hs){var r=hs.getBoundingClientRect();
+      return {x:r.left,y:r.top,w:ffDashHomeSize()}}
+  }
+  var ns=ffDashSlotNav();if(!ns)return null;
+  var nr=ns.getBoundingClientRect(),w=ffDashNavSize();
+  return {x:nr.left,y:nr.top+(nr.height-w)/2,w:w};
+}
+function ffDashEaseFly(t){
+  /* cubic-bezier(0.42,0,0.18,1): gentle take-off, soft landing */
+  var x1=0.42,y1=0,x2=0.18,y2=1,u=t;
+  for(var i=0;i<5;i++){
+    var iu=1-u;
+    var x=3*iu*iu*u*x1+3*iu*u*u*x2+u*u*u;
+    var dx=3*iu*iu*x1+6*iu*u*(x2-x1)+3*u*u*(1-x2);
+    if(Math.abs(dx)<1e-6)break;
+    u-=(x-t)/dx;u=Math.max(0,Math.min(1,u));
+  }
+  var iv=1-u;
+  return 3*iv*iv*u*y1+3*iv*u*u*y2+u*u*u;
+}
+function ffDashApply(){
+  var d=_ffDash;if(!d.wrap||!d.pos)return;
+  d.wrap.style.width=d.pos.w+"px";
+  d.wrap.style.height=d.pos.w+"px";
+  d.wrap.style.opacity=d.opacity.toFixed(3);
+  d.wrap.style.zIndex=(d.flight||d.mode==="nav")?"45":"39";
+  d.wrap.style.transform="translate3d("+d.pos.x.toFixed(2)+"px,"+
+    (d.pos.y+d.jumpY).toFixed(2)+"px,0) rotate("+d.tilt.toFixed(2)+
+    "deg) scale("+(2-d.squash).toFixed(3)+","+d.squash.toFixed(3)+")";
+  if(d.shadow){
+    var lift=Math.max(0,-d.jumpY);
+    var sc=Math.max(0.55,1-lift/90);
+    d.shadow.style.opacity=(d.shadowO*(1-lift/160)).toFixed(3);
+    d.shadow.style.transform="scaleX("+sc.toFixed(3)+")";
+  }
+}
+function ffDashFlyTo(mode,durOverride){
+  var d=_ffDash,target=ffDashTarget(mode);
+  if(!target||!d.pos)return;
+  d.mode=mode;
+  var dx=(target.x+target.w/2)-(d.pos.x+d.pos.w/2);
+  var dy=(target.y+target.w/2)-(d.pos.y+d.pos.w/2);
+  var dist=Math.sqrt(dx*dx+dy*dy);
+  if(reducedMotion()||dist<2){
+    d.flight=null;d.pos=target;d.tilt=0;
+    ffDashSetNavSlot(mode==="nav"?ffDashNavSize():0);
+    ffDashApply();return;
+  }
+  var navFrom=ffDashSlotNav()?
+    parseFloat(ffDashSlotNav().style.width)||0:0;
+  d.flight={t0:performance.now(),
+    dur:durOverride||Math.round(640+Math.min(160,dist*0.25)),
+    from:{x:d.pos.x,y:d.pos.y,w:d.pos.w},to:target,
+    arc:durOverride?Math.min(18,dist*0.06)
+      :Math.max(26,Math.min(84,dist*0.18)),
+    navFrom:navFrom,navTo:mode==="nav"?ffDashNavSize():0,
+    dir:dx>=0?1:-1,glide:!!durOverride};
+}
+function ffDashOnRoute(name,routeChanged){
+  var d=_ffDash;
+  var mode=name==="home"?"home":"nav";
+  var first=!d.routeSeen;d.routeSeen=true;
+  if(d.failed)return;
+  if(!d.ready){d.mode=mode;return}
+  if(d.flight){ffDashFlyTo(mode)}
+  else if(routeChanged&&!first){ffDashFlyTo(mode)}
+  else{
+    /* Same-route re-render (auth/progress landing): follow the slot.
+       A real move glides briefly; a scroll is tracked in the loop. */
+    var target=ffDashTarget(mode);
+    if(target&&d.pos){
+      var dx=target.x-d.pos.x,dy=target.y-d.pos.y;
+      if(Math.abs(target.w-d.pos.w)>1||Math.sqrt(dx*dx+dy*dy)>6)
+        ffDashFlyTo(mode,340);
+      else{d.mode=mode;d.pos=target;ffDashApply()}
+    }
+  }
+  if(_ffDashPendingReact&&Date.now()-_ffDashPendingAt<6000){
+    var r=_ffDashPendingReact;_ffDashPendingReact=null;
+    ffDashReact(r);
+  }
+}
+function ffDashReact(type){
+  var d=_ffDash;
+  if(d.failed)return;
+  if(!d.ready){
+    _ffDashPendingReact=type;_ffDashPendingAt=Date.now();return;
+  }
+  if(reducedMotion())return;
+  var now=performance.now();
+  if(type==="lesson"){
+    d.react={type:type,t0:now,dur:780};
+    d.flapTarget=FF_DASH_FAST;d.flapHoldUntil=now+1500;
+  }else if(type==="quiz-pass"){
+    d.react={type:type,t0:now,dur:640};
+    d.flapTarget=FF_DASH_FAST;d.flapHoldUntil=now+1400;
+  }else if(type==="quiz-fail"){
+    d.react={type:type,t0:now,dur:900};
+    d.flapTarget=FF_DASH_FAIL;d.flapHoldUntil=now+2600;
+  }
+}
+function ffDashFail(){
+  var d=_ffDash;d.failed=true;d.ready=false;
+  document.documentElement.classList.add("ff-dash-off");
+  ffDashSetNavSlot(0);
+  if(d.wrap&&d.wrap.parentNode)d.wrap.parentNode.removeChild(d.wrap);
+  d.wrap=null;
+}
+function ffDashThemeLights(){
+  var d=_ffDash;
+  var theme=document.documentElement.getAttribute("data-theme")==="dark"
+    ?"dark":"light";
+  if(theme===d.theme||!d.hemi)return;
+  d.theme=theme;
+  if(theme==="dark"){
+    d.hemi.intensity=1.5;d.key.intensity=1.95;d.fill.intensity=0.9;
+  }else{
+    d.hemi.intensity=1.5;d.key.intensity=2.0;d.fill.intensity=0.55;
+  }
+}
+function ffDashLoop(now){
+  var d=_ffDash;
+  if(!d.ready)return;
+  requestAnimationFrame(ffDashLoop);
+  if(document.hidden){d.lastT=now;return}
+  var dt=Math.min(0.05,(now-(d.lastT||now))/1000);d.lastT=now;
+  ffDashThemeLights();
+  /* flap speed eases toward its target: quick to excite, slow to calm */
+  if(now>d.flapHoldUntil)
+    d.flapTarget=d.flight&&!d.flight.glide?FF_DASH_FLY:FF_DASH_CALM;
+  var rate=d.flapTarget>d.flap?7:3.4;
+  d.flap+=(d.flapTarget-d.flap)*Math.min(1,dt*rate);
+  /* intro fade/rise */
+  if(d.intro<1){
+    d.intro=Math.min(1,d.intro+dt/0.45);
+    var ie=1-Math.pow(1-d.intro,3);
+    d.opacity=ie;d.shadowO=ie;
+    if(d.mode==="nav")ffDashSetNavSlot(ffDashNavSize()*ie);
+    var t0=ffDashTarget(d.mode);
+    if(t0&&!d.flight)
+      d.pos={x:t0.x,y:t0.y+(1-ie)*7,w:t0.w*(0.92+0.08*ie)};
+  }else if(!d.flight){
+    d.opacity=1;
+    /* resting: track the slot (home scroll, layout shifts) */
+    var target=ffDashTarget(d.mode);
+    if(target&&d.pos&&
+       (Math.abs(target.x-d.pos.x)>0.5||
+        Math.abs(target.y-d.pos.y)>0.5||
+        Math.abs(target.w-d.pos.w)>0.5)){
+      d.pos=target;
+      if(d.mode==="nav")ffDashSetNavSlot(ffDashNavSize());
+    }
+    d.shadowO+=(1-d.shadowO)*Math.min(1,dt*6);
+  }
+  /* flight along a shallow arc, size easing with the path */
+  if(d.flight){
+    var f=d.flight;
+    var t=Math.min(1,(now-f.t0)/f.dur),e=ffDashEaseFly(t);
+    var c0x=f.from.x+f.from.w/2,c0y=f.from.y+f.from.w/2;
+    var c2x=f.to.x+f.to.w/2,c2y=f.to.y+f.to.w/2;
+    var c1x=(c0x+c2x)/2,c1y=(c0y+c2y)/2-f.arc;
+    var iu=1-e;
+    var cx=iu*iu*c0x+2*iu*e*c1x+e*e*c2x;
+    var cy=iu*iu*c0y+2*iu*e*c1y+e*e*c2y;
+    var w=f.from.w+(f.to.w-f.from.w)*e;
+    d.pos={x:cx-w/2,y:cy-w/2,w:w};
+    d.tilt=f.glide?0:f.dir*7*Math.sin(Math.PI*t);
+    d.shadowO=f.glide?1:Math.abs(2*t-1)*0.9;
+    ffDashSetNavSlot(f.navFrom+(f.navTo-f.navFrom)*e);
+    if(t>=1){
+      d.flight=null;d.pos=f.to;d.tilt=0;
+      ffDashSetNavSlot(d.mode==="nav"?ffDashNavSize():0);
+      if(!f.glide&&!reducedMotion())
+        d.react={type:"land",t0:now,dur:220};
+    }
+  }
+  /* reactions: jump/hop with a soft squash on landing */
+  d.jumpY=0;d.squash=1;
+  var droop=0;
+  if(d.react){
+    var rt=(now-d.react.t0)/d.react.dur;
+    var scale=(d.pos?d.pos.w:38)/58;
+    if(rt>=1){d.react=null}
+    else if(d.react.type==="lesson"){
+      if(rt<0.46)d.jumpY=-17*scale*Math.sin(Math.PI*rt/0.46);
+      else if(rt<0.8)d.jumpY=-10*scale*Math.sin(Math.PI*(rt-0.46)/0.34);
+      else d.squash=1-0.05*Math.sin(Math.PI*(rt-0.8)/0.2);
+    }else if(d.react.type==="quiz-pass"){
+      if(rt<0.72)d.jumpY=-14*scale*Math.sin(Math.PI*rt/0.72);
+      else d.squash=1-0.045*Math.sin(Math.PI*(rt-0.72)/0.28);
+    }else if(d.react.type==="quiz-fail"){
+      droop=Math.sin(Math.PI*Math.min(1,rt))*1;
+      d.jumpY=2.5*scale*droop;
+    }else if(d.react.type==="land"){
+      d.squash=1-0.04*Math.sin(Math.PI*rt);
+    }
+  }
+  /* gentle idle bob; fail droops a touch, then recovers */
+  if(d.model&&!reducedMotion()){
+    var bt=now/1000;
+    d.model.position.y=Math.sin(bt*2.4)*0.03-droop*0.05;
+    d.model.rotation.z=Math.sin(bt*1.7)*0.02-droop*0.07;
+  }
+  ffDashApply();
+  /* render: 60fps while moving, ~30fps calm; skip when scrolled away */
+  var busy=!!(d.flight||d.react||d.intro<1||d.flap>0.9);
+  var offscreen=d.mode==="home"&&!d.flight&&d.pos&&
+    (d.pos.y+d.pos.w<-4||d.pos.y>innerHeight+4);
+  if(!offscreen&&(busy||now-d.lastRender>=33)){
+    d.lastRender=now;
+    if(d.mixer&&!reducedMotion())d.mixer.update(dt*d.flap);
+    d.renderer.render(d.scene,d.camera);
+  }
+}
+function ffDashSchedule(){
+  var d=_ffDash;
+  if(d.loading||d.ready||d.failed)return;
+  var conn=navigator.connection;
+  if(conn&&conn.saveData){ffDashFail();return}
+  d.loading=true;
+  var start=function(){
+    if(window.requestIdleCallback)
+      requestIdleCallback(ffDashLoad,{timeout:1800});
+    else setTimeout(ffDashLoad,600);
+  };
+  /* home paints first; Dash arrives on idle, never blocking it */
+  setTimeout(start,350);
+}
+function ffDashLoad(){
+  var d=_ffDash;
+  Promise.all([
+    import("three"),
+    import("./three-gltf-loader.js?v="+FF_V),
+    import("./meshopt-decoder.js?v="+FF_V)
+  ]).then(function(mods){
+    var THREE=mods[0],GLTFLoader=mods[1].GLTFLoader;
+    var MeshoptDecoder=mods[2].MeshoptDecoder;
+    var wrap=document.createElement("div");
+    wrap.id="ff-dash";wrap.setAttribute("aria-hidden","true");
+    var shadow=document.createElement("div");
+    shadow.className="ff-dash-shadow";
+    wrap.appendChild(shadow);
+    document.body.appendChild(wrap);
+    d.wrap=wrap;d.shadow=shadow;
+    var renderer;
+    try{
+      renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,
+        powerPreference:"low-power"});
+    }catch(e){ffDashFail();return}
+    renderer.setPixelRatio(1);
+    renderer.setSize(144,144,false);
+    wrap.appendChild(renderer.domElement);
+    d.renderer=renderer;
+    d.scene=new THREE.Scene();
+    d.camera=new THREE.PerspectiveCamera(34,1,0.1,50);
+    d.camera.position.set(0.55,0.28,3.55);
+    d.camera.lookAt(0,-0.02,0);
+    d.hemi=new THREE.HemisphereLight(0xffffff,0xd8e2ec,1.5);
+    d.scene.add(d.hemi);
+    d.key=new THREE.DirectionalLight(0xffffff,2.0);
+    d.key.position.set(2.2,3.2,2.8);d.scene.add(d.key);
+    d.fill=new THREE.DirectionalLight(0xbcd7ff,0.55);
+    d.fill.position.set(-2.6,1.1,-2.2);d.scene.add(d.fill);
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(
+      "flutter-dash.glb?v="+FF_V,
+      function(g){
+        var box=new THREE.Box3().setFromObject(g.scene);
+        var center=box.getCenter(new THREE.Vector3());
+        var size=box.getSize(new THREE.Vector3());
+        var s=1.92/Math.max(size.x,size.y,size.z);
+        var inner=new THREE.Group();
+        g.scene.position.set(-center.x,-center.y,-center.z);
+        inner.add(g.scene);inner.scale.setScalar(s);
+        var model=new THREE.Group();model.add(inner);
+        d.scene.add(model);d.model=model;
+        d.mixer=new THREE.AnimationMixer(g.scene);
+        if(g.animations&&g.animations.length){
+          d.action=d.mixer.clipAction(g.animations[0]);
+          d.action.play();
+          if(reducedMotion())d.mixer.setTime(0.25);
+        }
+        var target=ffDashTarget(d.mode)||ffDashTarget("nav");
+        if(!target){ffDashFail();return}
+        d.pos=target;d.intro=reducedMotion()?1:0;
+        d.opacity=reducedMotion()?1:0;
+        d.shadowO=reducedMotion()?1:0;
+        if(d.mode==="nav")
+          ffDashSetNavSlot(reducedMotion()?ffDashNavSize():0);
+        d.ready=true;d.theme="";
+        ffDashThemeLights();ffDashApply();
+        requestAnimationFrame(ffDashLoop);
+        if(_ffDashPendingReact&&Date.now()-_ffDashPendingAt<5000){
+          var r=_ffDashPendingReact;_ffDashPendingReact=null;
+          setTimeout(function(){ffDashReact(r)},200);
+        }
+      },
+      undefined,
+      function(){ffDashFail()});
+  }).catch(function(){ffDashFail()});
+}
+window.addEventListener("resize",function(){
+  var d=_ffDash;if(!d.ready)return;
+  if(d.flight)ffDashFlyTo(d.mode);
+  else{
+    var target=ffDashTarget(d.mode);
+    if(target){d.pos=target;ffDashApply()}
+    if(d.mode==="nav")ffDashSetNavSlot(ffDashNavSize());
+  }
+});
+document.addEventListener("visibilitychange",function(){
+  _ffDash.lastT=performance.now();
+});
+
 /* ---------- home ---------- */
 function rankPathHtml(){
   var ri=rankIndex(),d=rankDoneCount();
@@ -1052,7 +1394,8 @@ function viewHome(){
     var skHour=new Date().getHours();
     var skGreet=skHour<12?"Good morning":skHour<17?"Good afternoon":"Good evening";
     return '<div class="dash-greet"><div class="dash-greet-text"><h1>'+
-     skGreet+", "+esc(name.split(" ")[0])+'</h1><p>Loading your progress…</p></div></div>'+
+     skGreet+", "+esc(name.split(" ")[0])+'</h1><p>Loading your progress…</p></div>'+
+     '<span class="ff-dash-slot-home" aria-hidden="true"></span></div>'+
      '<div class="dash-skeleton" aria-busy="true" aria-label="Loading your dashboard">'+
      '<div class="dash-skel dash-skel-green"></div>'+
      '<div class="dash-r1-grid"><div class="dash-skel"></div>'+
@@ -1072,7 +1415,7 @@ function viewHome(){
     head=greet+(name?", "+esc(name.split(" ")[0]):"");
     /* Phase/lessons-done sub-line removed 2026-12-29 (user screenshot). */
   }else{
-    head="";sub="";
+    head=greet;sub="";
   }
   var stats="";
   if(logged){
@@ -1082,8 +1425,9 @@ function viewHome(){
      '<div class="dash-stat"><b data-dash-count="'+quizzesPassedCount()+'" data-dash-den="/40">'+quizzesPassedCount()+'<small>/40</small></b><span>Quizzes passed</span></div>'+
      '<div class="dash-stat"><b'+(avg==null?"":' data-dash-count="'+avg+'" data-dash-suffix="%"')+'>'+(avg==null?"—":avg+"%")+'</b><span>Average score</span></div></div>';
   }
-  var greetHtml=head?('<div class="dash-greet"><div class="dash-greet-text"><h1>'+head+'</h1>'+
-    (sub?'<p>'+sub+'</p>':"")+'</div>'+stats+'</div>'):"";
+  var greetHtml='<div class="dash-greet"><div class="dash-greet-text"><h1>'+head+'</h1>'+
+    (sub?'<p>'+sub+'</p>':"")+'</div>'+
+    '<span class="ff-dash-slot-home" aria-hidden="true"></span>'+stats+'</div>';
 
   /* green card: major info only — current lesson, where you stopped, continue */
   var green;
@@ -1635,6 +1979,7 @@ function bindMarkDone(num){
       T("Progress is saved on your account, so it follows you to any device. Log in first, then mark this lesson done.","Progress tumhare account me save hota hai, isliye har device par saath rehta hai. Pehle log in karo, phir lesson ho gaya mark karo."));return}
     var l=lessonByNum(num);state.progress.lessonsDone[l.id]=true;saveProgress();
     toast(isHi()?("Lesson "+num+" ho gaya."):("Lesson "+num+" done."));render();
+    ffDashReact("lesson");
   };
 }
 function bindLesson(num){
@@ -1924,6 +2269,8 @@ function quizResult(s){
   var total=s.questions.length,pct=Math.round(score/total*100),passed=pct>=PASS_PERCENT;
   if(!s.saved){
     s.saved=true;
+    _ffDashPendingReact=passed?"quiz-pass":"quiz-fail";
+    _ffDashPendingAt=Date.now();
     /* Per-question answers (picked option index only) + language +
        question indices, so the profile history PDF can rebuild the
        exact attempt from quiz data. Questions are fixed-order; qidx
@@ -3536,6 +3883,7 @@ function render(){
   if(r.name==="home"&&state.user)_dashSkeletonShown=false;
   _prevRouteName=r.name;
   enhanceMotion(routeChanged&&!_historyNav,routeChanged||dashDataArrived);
+  ffDashOnRoute(r.name,routeChanged);
 }
 window.addEventListener("hashchange",function(){
   var key=routeKeyOf(parseRoute());
@@ -3554,6 +3902,7 @@ window.addEventListener("hashchange",function(){
 });
 applyTheme();
 render();
+ffDashSchedule();
 /* Known account (cached login) or profile: Firebase starts now, in
    parallel with first paint -- home data must not wait out a timer.
    Pure guest: idle time, it only confirms there is no session. */
