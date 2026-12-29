@@ -4142,3 +4142,35 @@ a.mini-card:hover .mini-arrow{background:var(--tint);color:var(--ink);
   .td-panel .code-block,.td-panel .tree,.td-panel .td-tree-list{max-width:760px}
   .td-panel p{max-width:72ch}
 }
+
+
+/* ===== 1798240000 user screenshot fixes (5 issues) ===== */
+/* 1. Current card: white surface (not washed green-soft), deep green
+   border + solid green tag/arrow so it reads alive in light, and the
+   same surface treatment in dark instead of a dull tint block. */
+.mini-card.current-card{background:var(--surface);
+  border:1px solid var(--green-btn)}
+[data-theme="dark"] .mini-card.current-card{background:var(--surface);
+  border-color:var(--green-btn)}
+.mini-card.current-card .mini-arrow{background:var(--green-btn);
+  border:1px solid var(--green-btn);color:#fff}
+@media(hover:hover) and (pointer:fine){
+  a.mini-card.current-card:hover{background:var(--surface);
+    border-color:var(--green-btn)}
+  a.mini-card.current-card:hover .mini-arrow{background:var(--green-btn);
+    border-color:var(--green-btn);color:#fff}
+}
+/* 2. Teardown slimbar: no outer box at any width — back button, title
+   and tabs sit directly on the page/header background. */
+.td-slimbar{background:none;border:0;border-radius:0;box-shadow:none;
+  padding:0}
+/* 3. Search overlay: no thick green line under the input; focus is a
+   quiet 1px neutral border only. Resources search input likewise. */
+.search-box input:focus{border-bottom-color:var(--line);
+  box-shadow:none;outline:none}
+.search-input:focus{border-color:var(--line-strong);
+  box-shadow:none;outline:none}
+/* 4. Input focus outline thin + light (was 2px solid green + offset,
+   reading as a double bold frame) on edit-name and all field inputs. */
+.field input:focus,#pf-name-input:focus{border-color:var(--green-btn);
+  outline:1px solid var(--green-line);outline-offset:0;box-shadow:none}
