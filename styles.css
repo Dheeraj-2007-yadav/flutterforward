@@ -4174,3 +4174,45 @@ a.mini-card:hover .mini-arrow{background:var(--tint);color:var(--ink);
    reading as a double bold frame) on edit-name and all field inputs. */
 .field input:focus,#pf-name-input:focus{border-color:var(--green-btn);
   outline:1px solid var(--green-line);outline-offset:0;box-shadow:none}
+
+/* ===== 1798250000 popup animation A: scale pop =====
+   Demo pick A, exact timing: modal opens in 280ms from scale .82
+   with a small 1.03 overshoot, closes in 160ms to scale .9, and the
+   backdrop fades with it. Search is top-anchored, so it uses the
+   same spring language more gently from its top edge. */
+.modal-veil.show{animation:veilIn .22s ease both}
+.modal-veil.closing{animation:veilOut .16s ease both}
+.modal-veil.show .modal{
+  animation:ffModalPopIn .28s cubic-bezier(.2,1.4,.4,1) both;
+  transform-origin:center}
+.modal-veil.closing .modal{
+  animation:ffModalPopOut .16s ease-in both;
+  transform-origin:center}
+@keyframes ffModalPopIn{
+  from{opacity:0;transform:scale(.82)}
+  60%{opacity:1;transform:scale(1.03)}
+  to{opacity:1;transform:scale(1)}}
+@keyframes ffModalPopOut{
+  from{opacity:1;transform:scale(1)}
+  to{opacity:0;transform:scale(.9)}}
+.search-overlay.show{animation:veilIn .22s ease both}
+.search-overlay.closing{animation:veilOut .16s ease both}
+.search-overlay.show .search-box{
+  animation:ffSearchPopIn .24s cubic-bezier(.2,1.4,.4,1) both;
+  transform-origin:top center}
+.search-overlay.closing .search-box{
+  animation:ffSearchPopOut .16s ease-in both;
+  transform-origin:top center}
+@keyframes ffSearchPopIn{
+  from{opacity:0;transform:scale(.96)}
+  60%{opacity:1;transform:scale(1.01)}
+  to{opacity:1;transform:scale(1)}}
+@keyframes ffSearchPopOut{
+  from{opacity:1;transform:scale(1)}
+  to{opacity:0;transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){
+  .modal-veil.show,.modal-veil.closing,
+  .modal-veil.show .modal,.modal-veil.closing .modal,
+  .search-overlay.show,.search-overlay.closing,
+  .search-overlay.show .search-box,
+  .search-overlay.closing .search-box{animation:none!important}}
