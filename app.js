@@ -6,7 +6,7 @@
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from data-teardowns.js/.css;
    data-core.js and Firebase also lazy-load off the first paint. Resources UI lives in this file. */
-var FF_V='1798260000';
+var FF_V='1798340000';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 /* Quiz meta inline so home/list/search render without data-core.js;
@@ -86,12 +86,7 @@ var TD_CATEGORIES={"WhatsApp":"Chat","Instagram":"Social","Swiggy-style":"Food",
  "Login":"Utility","YouTube":"Media","Spotify":"Media","Amazon":"Shopping","Gmail":"Utility",
  "Netflix":"Media","Calculator":"Utility","Notes":"Utility","Tasks":"Utility"};
 var RESOURCES=[
- {title:"Widget cheat sheet",cat:"Cheat sheet",kind:"PDF",price:"Free"},
- {title:"Dart basics one-page notes",cat:"Notes",kind:"PDF",price:"Free"},
- {title:"Layout patterns handbook",cat:"Guide",kind:"PDF",price:"₹199"},
- {title:"State management decision guide",cat:"Guide",kind:"PDF",price:"₹149"},
- {title:"Interview questions bank",cat:"Notes",kind:"PDF",price:"₹299"},
- {title:"App publishing checklist",cat:"Checklist",kind:"PDF",price:"Free"}];
+ {title:"Zero to APK \u2014 The 21-Day Flutter Book",cat:"Book",kind:"PDF",price:"\u20b949"}];
 
 var _uiPrefs=(function(){try{return JSON.parse(localStorage.getItem("ff_ui")||"{}")||{}}catch(e){return{}}})();
 /* B1: last-read page per lesson, device-local in ff_ui only. Never
@@ -2843,44 +2838,110 @@ function bindTeardowns(){
 }
 
 /* ---------- resources ---------- */
-function viewResources(){
-  var cats=["All","Cheat sheet","Notes","Guide","Checklist"];
-  var items=RESOURCES.filter(function(r){
-    return state.resFilter==="All"||r.cat===state.resFilter});
-  var useFor={"Cheat sheet":"For quick revision","Notes":"For revision notes",
-   "Guide":"Step-by-step guide","Checklist":"Tick-off checklist"};
-  var rows=items.map(function(r,i){
-    return '<div class="mini-card"><span class="mini-top"><span class="demo-tag">Demo</span>'+
-     '<span class="price-tag">'+esc(r.price)+"</span></span>"+
-     "<h3>"+esc(r.title)+"</h3><p>"+esc(useFor[r.cat]||"Study resource")+
-     " — opens in the in-site viewer.</p>"+
-     '<span class="mini-foot"><span>'+esc(r.cat)+" · "+esc(r.kind)+"</span>"+
-     '<button class="btn btn-quiet open-btn" data-resource="'+esc(r.title)+'" aria-label="Open '+esc(r.title)+'">Open</button></span></div>';
-  }).join("");
-  return '<div class="p-wrap"><div class="p-headrow"><h1>Resources</h1>'+
-   '<div class="p-head-actions"><span class="pill neutral">Demo until launch</span></div></div>'+
-   '<div class="res-tools">'+
-   '<div class="filter-row" role="group" aria-label="Filter resources">'+
-   cats.map(function(c){return '<button class="filter-btn'+(state.resFilter===c?" active":"")+
-     '" data-res-filter="'+c+'">'+c+"</button>"}).join("")+"</div></div>"+
-   (rows?'<div class="card-grid">'+rows+"</div>"
-     :'<p class="empty">Nothing matches. Pick another category.</p>')+"</div>";
+/* Payment lives on the secure store server (UPI + book file never on
+   this static site). Buy opens the server payment page, which creates
+   the order and redirects to QR / Pay with UPI app / timer. */
+var BOOK_BUY_URL="https://rankupstudy.pythonanywhere.com/buy/zero-to-apk";
+var _bookPopupNext=false,_previewPage=1,_previewZoom=false;
+function bookTitleHTML(){
+  return '<div class="res-book-text">' +
+   '<h3>Zero to APK \u2014 The 21-Day Flutter Book</h3>' +
+   '<p class="res-book-tagline">21 days. 5 real apps. One APK you can share.</p></div>';
 }
+function bookActionsHTML(){
+  return '<div class="res-book-actions">' +
+   '<button class="btn btn-quiet" data-book-details>Details</button>' +
+   '<button class="btn btn-quiet" data-book-preview>Preview</button>' +
+   '<a class="btn btn-primary open-btn" href="'+BOOK_BUY_URL+'" aria-label="Buy Zero to APK for \u20b949">Buy</a></div>';
+}
+function viewResources(){
+  var head='<div class="res-book-head">' +
+    '<img class="res-book-cover" src="zero-to-apk-cover.jpg?v='+FF_V+'" alt="Zero to APK book cover" width="560" height="792">' +
+    bookTitleHTML() +
+    '<span class="res-book-price">\u20b949</span></div>';
+  var body=head+
+    '<div class="res-book-foot">' +
+     '<span class="res-book-kind">Book \u00b7 PDF</span>' +
+     bookActionsHTML() +
+    '</div>';
+  return '<div class="p-wrap"><div class="p-headrow"><h1>Resources</h1></div>' +
+   '<div class="card-grid"><div class="mini-card res-book-card" id="book-card">' +
+   body+'</div></div></div>';
+}
+function bindBookButtons(root){
+  Array.prototype.forEach.call(root.querySelectorAll("[data-book-details]"),function(b){
+    b.onclick=openBookDetails});
+  Array.prototype.forEach.call(root.querySelectorAll("[data-book-preview]"),function(b){
+    b.onclick=openBookPreview});
+}
+function openBookDetails(){
+  $("#modal-box").className="modal bk-modal";
+  showModal('<div class="bk-pop">' +
+   '<img class="bk-pop-cover" src="zero-to-apk-cover.jpg?v='+FF_V+'" alt="Zero to APK book cover" width="560" height="792">' +
+   '<div class="bk-pop-text"><h2>Zero to APK \u2014 The 21-Day Flutter Book</h2>' +
+   '<p class="bk-pop-meta">135 pages \u00b7 21 chapters \u00b7 5 apps \u00b7 PDF</p>' +
+   '<p class="bk-pop-price">\u20b949</p></div>' +
+   '<button class="bk-close" id="bk-close" aria-label="Close details">\u00d7</button></div>' +
+   '<h4 class="bk-h">What you will learn</h4>' +
+   '<ul class="bk-list">' +
+    '<li>Dart \u2014 only what you need to start</li>' +
+    '<li>Layout, lists, navigation, state and forms</li>' +
+    '<li>Data from the internet and saving data on the phone</li>' +
+    '<li>Clean design, reading errors without fear</li>' +
+    '<li>Making and sharing your APK</li></ul>' +
+   '<p class="bk-note">This book builds your foundation. It does not make you a full ' +
+    'Flutter developer in 21 days. Provider, Firebase and Play Store are brief here; ' +
+    'they come in Level 2.</p>' +
+   '<div class="modal-actions bk-pop-actions">' +
+   '<button class="btn btn-quiet" data-book-preview>Preview</button>' +
+   '<a class="btn btn-primary" href="'+BOOK_BUY_URL+'">Buy \u00b7 \u20b949</a></div>');
+  $("#bk-close").onclick=hideModal;
+  bindBookButtons($("#modal-box"));
+}
+function previewPageHTML(){
+  return '<img class="bk-viewer-page'+(_previewZoom?" zoomed":"")+'" ' +
+   'src="zero-to-apk-preview-page-'+_previewPage+'.jpg?v='+FF_V+'" ' +
+   'alt="Zero to APK free preview, page '+_previewPage+' of 5">';
+}
+function openBookPreview(){
+  _previewPage=1;_previewZoom=false;
+  $("#modal-box").className="modal bk-viewer-modal";
+  showModal('<div class="bk-viewer-head">' +
+   '<div><h2>Zero to APK</h2><p>Free preview</p></div>' +
+   '<button class="bk-close" id="bk-close" aria-label="Close preview">\u00d7</button></div>' +
+   '<div class="bk-viewer-body" id="bk-viewer-body">'+previewPageHTML()+'</div>' +
+   '<div class="bk-viewer-foot">' +
+   '<button class="btn btn-quiet" id="bk-prev">Previous</button>' +
+   '<span class="bk-viewer-count" id="bk-count">Page 1 of 5</span>' +
+   '<button class="btn btn-quiet" id="bk-zoom" aria-pressed="false">Zoom</button>' +
+   '<button class="btn btn-quiet" id="bk-next">Next</button></div>');
+  function paint(){
+    $("#bk-viewer-body").innerHTML=previewPageHTML();
+    $("#bk-count").textContent="Page "+_previewPage+" of 5";
+    $("#bk-prev").disabled=_previewPage<=1;
+    $("#bk-next").disabled=_previewPage>=5;
+    $("#bk-zoom").setAttribute("aria-pressed",_previewZoom?"true":"false");
+    $("#bk-viewer-body").scrollTop=0;
+  }
+  $("#bk-close").onclick=hideModal;
+  $("#bk-prev").onclick=function(){if(_previewPage>1){_previewPage--;paint()}};
+  $("#bk-next").onclick=function(){if(_previewPage<5){_previewPage++;paint()}};
+  $("#bk-zoom").onclick=function(){_previewZoom=!_previewZoom;paint()};
+  paint();
+}
+document.addEventListener("keydown",function(e){
+  if(!document.querySelector(".bk-viewer-modal")||
+     !$("#modal-veil").classList.contains("show"))return;
+  if(e.key==="ArrowRight"){var n=$("#bk-next");if(n&&!n.disabled)n.click()}
+  if(e.key==="ArrowLeft"){var p=$("#bk-prev");if(p&&!p.disabled)p.click()}
+});
 function openResource(title){
-  $("#modal-box").className="modal viewer-modal";
-  showModal("<h2>"+esc(title)+"</h2>"+
-   "<p>Demo resource. The in-site viewer opens the real file here after launch \u2014 no download links leave the site.</p>"+
-   '<div class="viewer-body">Viewer preview<br><span class="note">Pages render inside FlutterForward.</span></div>'+
-   '<div class="modal-actions"><button class="btn btn-quiet" id="m-close">Close</button></div>');
-  $("#m-close").onclick=hideModal;
+  if((location.hash||"")==="#/resources")openBookDetails();
+  else{_bookPopupNext=true;location.hash="#/resources"}
 }
 function bindResources(){
-  Array.prototype.forEach.call(document.querySelectorAll("[data-res-filter]"),function(b){
-    b.onclick=function(){if(state.resFilter===b.getAttribute("data-res-filter"))return;
-      capturePill(b);_animCardsNext=true;
-      state.resFilter=b.getAttribute("data-res-filter");render()}});
-  Array.prototype.forEach.call(document.querySelectorAll("[data-resource]"),function(b){
-    b.onclick=function(){openResource(b.getAttribute("data-resource"))}});
+  bindBookButtons(document);
+  if(_bookPopupNext){_bookPopupNext=false;openBookDetails()}
 }
 
 /* ---------- profile and auth ---------- */
