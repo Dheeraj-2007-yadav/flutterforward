@@ -4298,7 +4298,7 @@ a.mini-card:hover .mini-arrow{background:var(--tint);color:var(--ink);
   .bk-actions .btn-primary{flex:1 1 100%}
 }
 
-/* ===== 1798340000 book buttons / detail popup / preview viewer ===== */
+/* ===== 1798350000 book buttons / detail popup / preview viewer ===== */
 .res-book-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
 .res-book-actions .btn{height:34px;min-height:34px;font-size:14px;padding-left:16px;padding-right:16px;white-space:nowrap}
 .bk-modal{max-width:560px;position:relative;max-height:calc(100dvh - 32px);overflow-y:auto}
@@ -4338,4 +4338,32 @@ a.mini-card:hover .mini-arrow{background:var(--tint);color:var(--ink);
 @media(max-width:380px){
   .res-book-kind{display:none}
   .res-book-actions{margin-left:0;width:100%;justify-content:flex-end}
+}
+
+/* ===== 1798350000 preview scroll viewer ===== */
+.bk-viewer-body{scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.bk-viewer-page+.bk-viewer-page{border-top:8px solid var(--bg)}
+.bk-viewer-foot{justify-content:space-between}
+.bk-viewer-count{flex:none;text-align:left}
+
+/* one preview page fills the frame, scroll snaps page to page */
+.bk-viewer-body{height:min(68dvh,760px);max-height:none;scroll-snap-type:y mandatory}
+.bk-viewer-page{height:100%;object-fit:contain;scroll-snap-align:start;scroll-snap-stop:always}
+.bk-viewer-page+.bk-viewer-page{border-top:0}
+.bk-viewer-page.zoomed{width:160%;height:auto;scroll-snap-align:none}
+@media(max-width:760px){.bk-viewer-body{height:min(66dvh,640px)}}
+
+/* ===== universal button/tag height = site standard 34px ===== */
+.btn,.btn.open-btn,.back-link,.pf-btn38,.pf-idrow .pf-btn38,
+.pf-grid2 .pf-btn38,.pf-seg button,#auth-submit,.google-btn,
+#auth-retry,.auth-alt button,.td-prev-part,.td-next-part,
+.modal-actions .btn,.pf-hist-more,.book-nav-btn{
+  height:34px;min-height:34px}
+.pf-hist-side .pill,.pf-pdf-btn,.pf-hist-tag{
+  height:34px;min-height:34px}
+@media(max-width:760px){
+  .btn,.btn.open-btn,.back-link,.pf-btn38,.pf-seg button,
+  #auth-submit,.google-btn,#auth-retry,.auth-alt button,
+  .td-prev-part,.td-next-part,.modal-actions .btn{
+    height:34px;min-height:34px}
 }
