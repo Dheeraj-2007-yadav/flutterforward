@@ -4213,43 +4213,6 @@ a.mini-card:hover .mini-arrow{background:var(--tint);color:var(--ink);
   .search-overlay.show .search-box,
   .search-overlay.closing .search-box{animation:none!important}}
 
-/* ===== 1798260000 Dash mascot reactions =====
-   Greeting row becomes flex so Dash sits right beside the greeting
-   text (A2 mockup) with stats pushed right; mobile wraps stats below
-   and Dash to the row's right end. Slots reserve Dash's space so
-   nothing shifts when he arrives; if the model fails to load the
-   ff-dash-off class collapses them and the layout is as before. */
-.dash-greet{display:flex;align-items:center;gap:18px}
-.dash-greet-text{min-width:0}
-.dash-stats{margin-left:auto}
-.ff-dash-slot-home{flex:none;width:58px;height:58px}
-.ff-dash-slot-nav{flex:none;width:0;height:38px;margin-left:-8px;
-  margin-right:-6px}
-.ff-dash-off .ff-dash-slot-home,.ff-dash-off .ff-dash-slot-nav{display:none}
-#ff-dash{position:fixed;left:0;top:0;pointer-events:none;z-index:45;
-  opacity:0;will-change:transform;transform-origin:50% 88%}
-#ff-dash canvas{display:block;width:100%;height:100%}
-.ff-dash-shadow{position:absolute;left:20%;right:20%;bottom:1.5%;
-  height:11%;border-radius:50%;opacity:0;
-  background:radial-gradient(ellipse at center,
-    rgba(13,25,38,.30) 0%,rgba(13,25,38,.15) 45%,transparent 72%);
-  filter:blur(1.5px)}
-[data-theme="dark"] .ff-dash-shadow{
-  background:radial-gradient(ellipse at center,
-    rgba(0,0,0,.55) 0%,rgba(0,0,0,.28) 45%,transparent 72%)}
-@media(max-width:760px){
-  .dash-greet{flex-wrap:wrap;gap:12px}
-  .ff-dash-slot-home{width:46px;height:46px;margin-left:auto}
-  .dash-stats{width:100%;margin-left:0}
-  .ff-dash-slot-nav{height:34px;margin-left:-4px;margin-right:-8px}
-}
-@media print{#ff-dash{display:none}}
-
-@media(max-width:360px){
-  .ff-dash-slot-nav{height:30px;margin-left:-6px;margin-right:-10px}
-}
-
-
 /* ===== 1798310000 Zero to APK book listing =====
    Old mini-card shape: cover extended up and right, title at the
    top to the right of the cover, price top right, foot unchanged. */
