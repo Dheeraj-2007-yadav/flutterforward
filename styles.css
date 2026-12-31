@@ -3356,11 +3356,7 @@ a.mini-card:hover .mini-arrow{background:var(--tint);color:var(--ink);
 [data-theme="dark"] a.mini-card:hover .mini-arrow{background:var(--tint);
   color:var(--ink)}
 
-/* a-14: odd-count phase — last card spans both columns instead
-   of leaving a whole empty slot beside it. */
-@media(min-width:761px){
-  .phase .card-grid>.mini-card:last-child:nth-child(odd){grid-column:1/-1}
-}
+/* Odd-count phase last card stays one column wide (user revert 2026-12-31). */
 
 /* a-15: lesson pager fits 320 — equal 34px heights (a-22 token),
    buttons share the row 1fr/auto/1fr and never overflow; the
@@ -4530,3 +4526,17 @@ a.mini-card:hover .mini-arrow{background:var(--tint);color:var(--ink);
   .td-detail .td-cols{--td-scale:min(1.05,calc(var(--td-avail) / 614px))}
 }
 .wa-composer .td-sel-tag{top:-26px}
+
+/* Tree box scroll (user 2026-12-31): tree ka apna vertical scroll,
+   wheel/touch tree ke andar chale; kinare par panel scroll aage
+   badhe (overscroll contain wheel rok raha tha). */
+.td-panel .td-tree-list{max-height:min(440px,58dvh);overflow-y:auto;
+  overflow-x:auto;overscroll-behavior:auto;
+  -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;
+  scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
+.td-panel .td-tree-list::-webkit-scrollbar{width:8px;height:8px}
+.td-panel .td-tree-list::-webkit-scrollbar-thumb{background:var(--muted);
+  border-radius:99px}
+@media(max-width:860px){
+  .td-panel .td-tree-list{max-height:42dvh}
+}
