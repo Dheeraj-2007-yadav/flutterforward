@@ -6,7 +6,7 @@
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from data-teardowns.js/.css;
    data-core.js and Firebase also lazy-load off the first paint. Resources UI lives in this file. */
-var FF_V='1798360000';
+var FF_V='1798380000';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 /* Quiz meta inline so home/list/search render without data-core.js;
@@ -140,7 +140,7 @@ var state={
   lang:(_uiPrefs.lang==="hi"?"hi":"en"),
   theme:(_uiPrefs.theme==="dark"||_uiPrefs.theme==="light")?_uiPrefs.theme:
     ((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"),
-  lessonPage:0, tdSelected:"appbar", tdInstance:"", tdSheet:false, tdFilter:"All", tdTab:"samjho", resFilter:"All", resQuery:"",
+  lessonPage:0, tdSelected:"appbar", tdInstance:"", tdSheet:false, tdFilter:"All", tdTab:"understand", resFilter:"All", resQuery:"",
   tdApp:null, tdScreen:null, tdNode:null,
   quiz:null, authMode:"login", authError:"", authOk:""
 };
@@ -915,7 +915,7 @@ var _ffDash={ready:false,failed:false,loading:false,mode:"home",
   flap:0.55,flapTarget:0.55,flapHoldUntil:0,tilt:0,jumpY:0,squash:1,
   wrap:null,shadow:null,renderer:null,scene:null,camera:null,
   mixer:null,action:null,model:null,hemi:null,key:null,fill:null,
-  theme:"",lastT:0,lastRender:0,routeSeen:false};
+  theme:"The whole app's colours and style from one place.",lastT:0,lastRender:0,routeSeen:false};
 var FF_DASH_CALM=0.55,FF_DASH_FAST=2.1,FF_DASH_FAIL=0.3,FF_DASH_FLY=1.35;
 function ffDashMobile(){
   return !!(window.matchMedia&&matchMedia("(max-width:760px)").matches)}
@@ -2428,7 +2428,7 @@ function viewTeardowns(){
      "<h3>"+esc(app)+"</h3>"+
      "<p>"+screens.map(function(s){return esc(s[0])}).join(", ")+"</p>"+
      '<span class="mini-foot"><span><b>'+(TD_PART_COUNTS[app]||screens.length)+
-     " hisse seekhoge</b> · "+screens.length+(screens.length===1?" screen":" screens")+
+     " parts to learn</b> · "+screens.length+(screens.length===1?" screen":" screens")+
      '</span><span class="mini-arrow" aria-hidden="true">→</span></span></span></a>';
   }).join("");
   var totalScreens=tdApps().reduce(function(a,app){return a+TEARDOWN_APPS[app].length},0);
@@ -2459,10 +2459,10 @@ var WA_COMPONENTS={
    code:"Container(\n  padding: EdgeInsets.symmetric(\n      horizontal: 10, vertical: 4),\n  decoration: BoxDecoration(\n    color: Color(0xFFFDF3C6),\n    borderRadius:\n        BorderRadius.circular(8),\n  ),\n  child: Text('Today'),\n)"},
  "bubble-in":{title:"Incoming message",widget:"Align + Container",tree:"Scaffold > body > Column > Align (left)",
    use:"Messages from the other person sit on the left in white. Align pushes the bubble to one side; the Container gives it colour, padding and the rounded shape.",
-   code:"Align(\n  alignment: Alignment.centerLeft,\n  child: Container(\n    padding: EdgeInsets.all(10),\n    decoration: BoxDecoration(\n      color: Colors.white,\n      borderRadius:\n          BorderRadius.circular(10),\n    ),\n    child: Text('Kal milte hain?'),\n  ),\n)"},
+   code:"Align(\n  alignment: Alignment.centerLeft,\n  child: Container(\n    padding: EdgeInsets.all(10),\n    decoration: BoxDecoration(\n      color: Colors.white,\n      borderRadius:\n          BorderRadius.circular(10),\n    ),\n    child: Text('See you tomorrow?'),\n  ),\n)"},
  "bubble-out":{title:"Your message",widget:"Align + Container",tree:"Scaffold > body > Column > Align (right)",
    use:"Your messages sit on the right in green. Same widgets as the incoming bubble — only the alignment and colour change. One small widget, reused with different settings.",
-   code:"Align(\n  alignment: Alignment.centerRight,\n  child: Container(\n    padding: EdgeInsets.all(10),\n    decoration: BoxDecoration(\n      color: Color(0xFFD9FDD3),\n      borderRadius:\n          BorderRadius.circular(10),\n    ),\n    child: Text('Haan, pakka.'),\n  ),\n)"},
+   code:"Align(\n  alignment: Alignment.centerRight,\n  child: Container(\n    padding: EdgeInsets.all(10),\n    decoration: BoxDecoration(\n      color: Color(0xFFD9FDD3),\n      borderRadius:\n          BorderRadius.circular(10),\n    ),\n    child: Text('Yes, for sure.'),\n  ),\n)"},
  "composer":{title:"Message box",widget:"TextField inside a rounded Container",tree:"Scaffold > bottomNavigationBar > Row > TextField",
    use:"Where you type. A TextField with no border, inside a white rounded box. Forms, search bars and comment boxes all start from this same widget.",
    code:"Expanded(\n  child: TextField(\n    decoration: InputDecoration(\n      hintText: 'Message',\n      border: InputBorder.none,\n    ),\n  ),\n)"},
@@ -2507,15 +2507,15 @@ function waPhone(){
      '<span class="wa-status">online</span>'+innerTag("name")+'</span></span>',"wa-bar-wrap")+
    '<div class="wa-body">'+
    tap("date",'<span class="wa-date">Today</span>',"","align-self:center;width:auto")+
-   tap("bubble-in",'<span class="wa-bubble wa-in">Bhai, kal ka plan pakka hai?'+
+   tap("bubble-in",'<span class="wa-bubble wa-in">Hey, is tomorrow plan fixed?'+
      '<span class="wa-time" style="display:block">9:41 am</span></span>',"","align-self:flex-start;width:auto;max-width:82%","in1")+
-   tap("bubble-out",'<span class="wa-bubble wa-out">Haan, 10 baje milte hain. Main code bhi le aaunga.'+
+   tap("bubble-out",'<span class="wa-bubble wa-out">Yes, let us meet at 10. I will bring the code too.'+
      '<span class="wa-time" style="display:block">9:42 am ✓✓</span></span>',"","align-self:flex-end;width:auto;max-width:82%","out1")+
-   tap("bubble-in",'<span class="wa-bubble wa-in">Perfect. Laptop charge kar lena.'+
+   tap("bubble-in",'<span class="wa-bubble wa-in">Perfect. Charge your laptop.'+
      '<span class="wa-time" style="display:block">9:43 am</span></span>',"","align-self:flex-start;width:auto;max-width:82%","in2")+
-   tap("bubble-out",'<span class="wa-bubble wa-out">Done. Tu bas time par aa jana.'+
+   tap("bubble-out",'<span class="wa-bubble wa-out">Done. Just reach on time.'+
      '<span class="wa-time" style="display:block">9:44 am ✓✓</span></span>',"","align-self:flex-end;width:auto;max-width:82%","out2")+
-   tap("bubble-in",'<span class="wa-bubble wa-in">Pakka. Kal milte hain phir.'+
+   tap("bubble-in",'<span class="wa-bubble wa-in">For sure. See you tomorrow then.'+
      '<span class="wa-time" style="display:block">9:45 am</span></span>',"","align-self:flex-start;width:auto;max-width:82%","in3")+
    "</div>"+
    '<div class="wa-composer">'+
@@ -2584,175 +2584,175 @@ function tdPropsHtml(node){
    camelCase tod kar seedhi baat. Beginner ko koi shabd bina samjhaaye
    nahi chhodna. */
 var TD_PROP_FALLBACK={
- controller:"Is box me likha text padhne aur badalne ka remote control.",
- keyboardType:"Phone par kis type ka keyboard khulega — number, email ya aam.",
- obscureText:"Password ke akshar chhupata hai, taaki koi padh na sake.",
- textInputAction:"Keyboard ke neeche wale button ka kaam — Next, Done ya Search.",
- onChanged:"Har akshar likhne par ye code chalta hai.",
- onSubmitted:"Enter/Done dabane par ye code chalta hai.",
- validator:"Form bhejne se pehle galti pakadta hai, jaise khaali email.",
- autovalidateMode:"Galti kab dikhani hai — likhte hi ya submit par.",
- focusNode:"Is box ko keyboard ka dhyaan (focus) dene-lene ka control.",
- maxLines:"Kitni line tak text badh sakta hai.",
- minLines:"Kam se kam kitni line ki jagah hamesha rahegi.",
- maxLength:"Zyada se zyada kitne akshar likh sakte ho.",
- hintText:"Khaali box me halka sa ishara, jaise 'Email likho'.",
- labelText:"Box ke upar chhota naam jo batata hai kya likhna hai.",
- prefixIcon:"Box ke andar shuru me dikhne wala chhota icon.",
- suffixIcon:"Box ke andar aakhir me dikhne wala chhota icon, jaise aankh.",
- border:"Box ke chaaron taraf ki rekha kaisi dikhegi.",
- filled:"Box ke peeche halka rang bharna hai ya nahi.",
- fillColor:"Box ke peeche bhara jaane wala rang.",
- contentPadding:"Box ke andar text ke chaaron taraf ki khaali jagah.",
- backgroundColor:"Peeche ka rang.",
- foregroundColor:"Upar dikhne wale text/icon ka rang.",
- elevation:"Widget kitna utha hua lagega — parchaai kitni gehri hogi.",
- shape:"Widget ki aakriti — gol kone, chaukor ya gol.",
- side:"Kinare ki rekha ka rang aur motai.",
- minimumSize:"Button kam se kam kitna bada hoga, taaki ungli se dab sake.",
- tapTargetSize:"Ungli se dabane ki jagah kitni badi rakhi jaye.",
- visualDensity:"Cheezein kitni paas-paas ya door-door dikhengi.",
- itemCount:"List me kul kitni cheezein hain.",
- itemBuilder:"Har number par kaunsi cheez banegi, ye batane wala code.",
- gridDelegate:"Grid me kitne column honge aur beech me kitni jagah hogi.",
- crossAxisCount:"Ek line me kitni cheezein aayengi.",
- mainAxisSpacing:"Upar-neeche ki lineon ke beech ki jagah.",
- crossAxisSpacing:"Side-by-side cheezon ke beech ki jagah.",
- childAspectRatio:"Har dabbe ki chaudi aur unchai ka hisaab.",
- scrollDirection:"Scroll kis disha me hoga — upar-neeche ya side me.",
- physics:"Scroll rukne par kaisa mehsoos hoga — uchhalega ya seedha rukega.",
- shrinkWrap:"List sirf utni jagah le jitni uske andar ki cheezon ko chahiye.",
- reverse:"List ulti disha se shuru hogi, aakhri cheez pehle.",
- slivers:"Scroll hone wale hisse, ek ke baad ek.",
- delegate:"Upar chipke rehne wale hisse ka aakar aur bartav tay karta hai.",
- extent:"Is hisse ki lambai/unchai kitni hogi.",
- center:"Beech me kaunsi cheez rakhi jayegi.",
- leadingWidth:"Shuru wale hisse (back button) ke liye kitni chaudi jagah.",
- toolbarHeight:"Upar wali patti ki unchai.",
- bottom:"Patti ke neeche chipka hissa, jaise tab wali line.",
- flexibleSpace:"Patti ke peeche failne wala hissa, aksar badi tasveer.",
- stretch:"Neeche kheenchne par ye hissa failta hai ya nahi.",
- snap:"Scroll chhodte hi patti poori khul ya band ho jati hai.",
- collapsedHeight:"Band haalat me patti kitni unchi rahegi.",
- image:"Dikhai jaane wali tasveer.",
- imageUrl:"Internet se tasveer laane ka pata.",
- placeholder:"Asli tasveer aane tak dikhne wali halki jagah.",
- errorWidget:"Tasveer na mile to uski jagah kya dikhega.",
- fit:"Tasveer dabbe me kaise bharegi — kategi, failegi ya poori dikhegi.",
- repeat:"Tasveer dohraai jayegi ya ek hi baar dikhegi.",
- opacity:"Kitna saaf ya kitna halka (dhundhla) dikhega.",
- duration:"Badlaav kitni der me poora hoga.",
- curve:"Badlaav ki raftaar — shuru me tez, aakhir me dheere, aisa hisaab.",
- transform:"Widget ko ghumana, bada-chhota karna ya khiskana.",
- clipBehavior:"Kinare se bahar nikla hissa katega ya dikhega.",
- overflow:"Jagah kam padne par bahar nikla hissa kya karega.",
- softWrap:"Lambi line agli line me toote gi ya ek hi line me rahegi.",
- maxLinesText:"Text zyada se zyada kitni line lega.",
- textAlign:"Text kis taraf chipkega — baayein, beech me ya daayein.",
- overflowText:"Jagah kam pade to text katega, dots aayenge ya chhota hoga.",
- fontSize:"Aksharon ka aakar.",
- fontWeight:"Akshar kitne mote (bold) honge.",
- letterSpacing:"Aksharon ke beech ki jagah.",
- heightText:"Line ki unchai ka hisaab.",
- value:"Abhi ki keemat/haalat jo dikh rahi hai.",
- groupValue:"Poore group me abhi chuni hui keemat.",
- onChangedValue:"Keemat badalne par chalne wala code.",
- activeColor:"Chuni hui haalat ka rang.",
- inactiveColor:"Na chuni haalat ka rang.",
- thumbColor:"Ghundi (gol hisse) ka rang.",
- trackColor:"Ghundi ke peeche wali patti ka rang.",
- min:"Sabse chhoti keemat.",
- max:"Sabse badi keemat.",
- divisions:"Slider kitne kadmon me ruk-ruk kar chalega.",
- label:"Upar dikhne wala chhota naam.",
- selected:"Ye chuna hua hai ya nahi.",
- onTap:"Tap karne par chalne wala code.",
- onLongPress:"Der tak dabaye rakhne par chalne wala code.",
- trailing:"Line ke aakhir me dikhne wali cheez, jaise teer ya switch.",
- subtitle:"Naam ke neeche wali chhoti line.",
- dense:"Line thodi si patli (kam unchi) ho jayegi.",
- isThreeLine:"Teen line ki jagah rakhi jaye ya nahi.",
- contentPaddingTile:"Line ke andar chaaron taraf ki jagah.",
- tileColor:"Line ke peeche ka rang.",
- selectedTileColor:"Chuni hui line ke peeche ka rang.",
- heroTag:"Ek screen se dusri screen jaate waqt is cheez ki pehchan.",
- tag:"Is cheez ki pehchan wala naam.",
- key:"Widget ki pehchan, taaki Flutter use sahi jagah rakhe.",
- routes:"Kaunsi screen kis naam se khulegi, uski list.",
- initialRoute:"App khulte hi sabse pehle kaunsi screen dikhegi.",
+ controller:"The remote control to read and change the text typed in this box.",
+ keyboardType:"Which keyboard opens on the phone — number, email or normal.",
+ obscureText:"Hides the password characters so nobody can read them.",
+ textInputAction:"What the keyboard's bottom button does — Next, Done or Search.",
+ onChanged:"This code runs on every character typed.",
+ onSubmitted:"This code runs when Enter or Done is pressed.",
+ validator:"Catches mistakes before the form is sent, like an empty email.",
+ autovalidateMode:"When mistakes are shown — while typing or on submit.",
+ focusNode:"The control that gives or takes keyboard focus from this box.",
+ maxLines:"How many lines the text can grow to.",
+ minLines:"How many lines of space always stay reserved.",
+ maxLength:"The most characters you can type.",
+ hintText:"A light hint in the empty box, like 'Enter email'.",
+ labelText:"The small name above the box that says what to type.",
+ prefixIcon:"The small icon shown at the start inside the box.",
+ suffixIcon:"The small icon shown at the end inside the box, like an eye.",
+ border:"How the outline around the box looks.",
+ filled:"Whether a light colour fills behind the box.",
+ fillColor:"The colour filled behind the box.",
+ contentPadding:"The empty space around the text inside the box.",
+ backgroundColor:"The colour behind it.",
+ foregroundColor:"The colour of the text or icon shown on top.",
+ elevation:"How raised the widget looks — how deep its shadow is.",
+ shape:"The widget's shape — rounded corners, square or round.",
+ side:"The colour and thickness of the edge outline.",
+ minimumSize:"The smallest the button can be, so a finger can tap it.",
+ tapTargetSize:"How big the finger tap area is kept.",
+ visualDensity:"How close together or far apart things look.",
+ itemCount:"How many items the list has in total.",
+ itemBuilder:"The code that says which item is built at each number.",
+ gridDelegate:"How many columns the grid has and how much space sits between them.",
+ crossAxisCount:"How many items fit in one row.",
+ mainAxisSpacing:"The space between rows, top to bottom.",
+ crossAxisSpacing:"The space between side-by-side items.",
+ childAspectRatio:"The width-to-height ratio of each box.",
+ scrollDirection:"Which way scrolling goes — up-down or sideways.",
+ physics:"How scrolling feels when it stops — it bounces or stops straight.",
+ shrinkWrap:"The list takes only as much space as its items need.",
+ reverse:"The list starts from the other end, last item first.",
+ slivers:"The scrolling parts, one after another.",
+ delegate:"Decides the size and behaviour of the part that stays pinned on top.",
+ extent:"How long or tall this part is.",
+ center:"Which item sits in the middle.",
+ leadingWidth:"How much width is kept for the starting part (back button).",
+ toolbarHeight:"The height of the top bar.",
+ bottom:"The part pinned below the bar, like a tab row.",
+ flexibleSpace:"The part that spreads behind the bar, often a big image.",
+ stretch:"Whether this part stretches when pulled down.",
+ snap:"The bar fully opens or closes as soon as scrolling stops.",
+ collapsedHeight:"How tall the bar stays when closed.",
+ image:"The image that is shown.",
+ imageUrl:"The address the image is loaded from on the internet.",
+ placeholder:"The light space shown until the real image arrives.",
+ errorWidget:"What shows in place of the image if it cannot load.",
+ fit:"How the image fills the box — cropped, stretched or shown in full.",
+ repeat:"Whether the image repeats or shows only once.",
+ opacity:"How solid or how faint it looks.",
+ duration:"How long the change takes to finish.",
+ curve:"The speed of the change — fast at the start, slow at the end.",
+ transform:"Rotating, scaling or shifting the widget.",
+ clipBehavior:"Whether the part sticking out past the edge is cut or shown.",
+ overflow:"What the sticking-out part does when space runs short.",
+ softWrap:"Whether a long line breaks to the next line or stays on one line.",
+ maxLinesText:"The most lines the text can take.",
+ textAlign:"Which side the text sticks to — left, centre or right.",
+ overflowText:"When space runs short, whether text is cut, gets dots or shrinks.",
+ fontSize:"The size of the letters.",
+ fontWeight:"How thick (bold) the letters are.",
+ letterSpacing:"The space between letters.",
+ heightText:"The line height ratio.",
+ value:"The current value or state being shown.",
+ groupValue:"The value currently chosen in the whole group.",
+ onChangedValue:"The code that runs when the value changes.",
+ activeColor:"The colour of the chosen state.",
+ inactiveColor:"The colour of the unchosen state.",
+ thumbColor:"The colour of the round knob.",
+ trackColor:"The colour of the bar behind the knob.",
+ min:"The smallest value.",
+ max:"The biggest value.",
+ divisions:"How many steps the slider stops at as it moves.",
+ label:"The small name shown on top.",
+ selected:"Whether this is chosen or not.",
+ onTap:"The code that runs when tapped.",
+ onLongPress:"The code that runs when pressed and held.",
+ trailing:"The item shown at the end of the row, like an arrow or switch.",
+ subtitle:"The small line below the name.",
+ dense:"The row becomes a little thinner (less tall).",
+ isThreeLine:"Whether space for three lines is kept.",
+ contentPaddingTile:"The space all around inside the row.",
+ tileColor:"The colour behind the row.",
+ selectedTileColor:"The colour behind the chosen row.",
+ heroTag:"This item's identity while moving from one screen to another.",
+ tag:"The identity name of this item.",
+ key:"The widget's identity, so Flutter keeps it in the right place.",
+ routes:"The list of which screen opens by which name.",
+ initialRoute:"Which screen shows first when the app opens.",
  theme:"Poore app ke rang aur style ek jagah se.",
- darkTheme:"Dark mode ke rang aur style.",
- themeMode:"Light chalega, dark chalega, ya phone ki setting chalegi.",
- debugShowCheckedModeBanner:"Upar kone wala 'DEBUG' wala nishan dikhana hai ya nahi.",
- home:"App ki pehli screen.",
- body:"Screen ka beech wala bada hissa.",
- appBar:"Upar wali patti.",
- bottomNavigationBar:"Neeche chipki patti, aksar tab wale button.",
- floatingActionButton:"Tairta hua gol button, aksar neeche kone me.",
- drawer:"Side se khisak kar aane wala menu.",
- endDrawer:"Dusri side se khisak kar aane wala menu.",
- bottomSheet:"Neeche se upar aane wali sheet.",
- backgroundColorScaffold:"Screen ke peeche ka rang.",
- resizeToAvoidBottomInset:"Keyboard khulne par screen sikudegi ya nahi.",
- extendBody:"Body neeche wali patti ke peeche tak failegi ya nahi.",
- extendBodyBehindAppBar:"Body upar wali patti ke peeche tak failegi ya nahi.",
- primary:"Ye scroll hissa screen ka mukhya scroll hai ya nahi.",
- textDirection:"Padhne ki disha — baayein se daayein ya ulti.",
- locale:"Bhasha aur ilaake ki setting.",
- supportedLocales:"App kin bhashaon me chal sakta hai.",
- localizationsDelegates:"Bhasha ke shabd laane wale hisse.",
- builder:"Ye hissa kaise banega, woh code.",
- transitionBuilder:"Screen badalte waqt kaisa badlaav dikhega.",
- pageBuilder:"Nayi screen kaise banegi, woh code.",
- maintainState:"Screen peeche jaane par uski haalat yaad rahegi ya nahi.",
- fullscreenDialog:"Screen poori bhar kar khulegi, band karne ka nishan upar.",
- allowSnapshotting:"Badlaav ke waqt purani tasveer rakhi jaye ya nahi.",
- barrierDismissible:"Bahar tap karne se band hoga ya nahi.",
- barrierColor:"Peeche dhundhla karne wala rang.",
- useSafeArea:"Notch/status bar se bach kar jagah chhodi jaye ya nahi.",
- isScrollControlled:"Sheet kitni unchi ja sakti hai, iski chhoot.",
- enableDrag:"Sheet ko ungli se kheench kar band kar sakte ho ya nahi.",
- showDragHandle:"Sheet ke upar pakadne wali chhoti patti dikhegi ya nahi.",
- constraints:"Aakar ki seema — kam se kam aur zyada se zyada kitna bada.",
- flex:"Bachi hui jagah me is hisse ka hissa kitna hoga.",
- fitFlex:"Hissa poori jagah bharega ya sirf utni jitni chahiye.",
- direction:"Cheezein kis disha me lagengi — aade ya khade.",
- spacing:"Cheezon ke beech ki jagah.",
- runSpacing:"Lineon ke beech ki jagah.",
- wrapAlignment:"Line ke andar cheezein kis taraf chipkengi.",
- textBaseline:"Aksharon ki neeche wali rekha ek seedh me rahegi.",
- baseline:"Rekha se kitni door rakha jaye.",
- baselineType:"Kaunsi rekha ka hisaab chalega.",
- left:"Baayein kinare se kitni door.",
- right:"Daayein kinare se kitni door.",
- top:"Upar ke kinare se kitni door.",
- bottomPos:"Neeche ke kinare se kitni door.",
- widthFactor:"Chaudi asal se kitni guna hogi.",
- heightFactor:"Unchai asal se kitni guna hogi.",
- alignmentFactor:"Hissa apni jagah ke andar kis taraf chipkega.",
- size:"Aakar kitna hoga.",
- preferBelow:"Upar dikhega ya neeche, pehli pasand.",
- verticalOffset:"Upar-neeche kitna khiskaya jaye.",
- marginTooltip:"Kinaron se kitni jagah chhodi jaye.",
- message:"Dikhaya jaane wala sandesh.",
- waitDuration:"Kitni der rukne par ishara dikhega.",
- showDuration:"Ishara kitni der dikhta rahega.",
- triggerMode:"Ishara kab dikhega — der tak dabane par ya tap par.",
- enableFeedback:"Tap par halki si thartharahat/awaaz hogi ya nahi.",
- splashColor:"Tap karne par failne wale rang ki jhalak.",
- highlightColor:"Dabaye rakhne par dikhne wala rang.",
- hoverColor:"Mouse upar laane par dikhne wala rang.",
- focusColor:"Keyboard ka dhyaan aane par dikhne wala rang.",
- autofocus:"Screen khulte hi ispar dhyaan (focus) aa jaye ya nahi.",
- canRequestFocus:"Ispar dhyaan ja sakta hai ya nahi.",
- skipTraversal:"Tab dabane par ye chhod diya jaye ya nahi.",
- descendantsAreFocusable:"Iske andar ki cheezon par dhyaan ja sakta hai ya nahi.",
- descendantsAreTraversable:"Tab se andar ki cheezon tak pahuncha ja sakta hai ya nahi.",
+ darkTheme:"The colours and style for dark mode.",
+ themeMode:"Whether light runs, dark runs, or the phone setting decides.",
+ debugShowCheckedModeBanner:"Whether the 'DEBUG' mark in the top corner is shown.",
+ home:"The app's first screen.",
+ body:"The big middle part of the screen.",
+ appBar:"The top bar.",
+ bottomNavigationBar:"The bar pinned at the bottom, often with tab buttons.",
+ floatingActionButton:"The floating round button, often in the bottom corner.",
+ drawer:"The menu that slides in from the side.",
+ endDrawer:"The menu that slides in from the other side.",
+ bottomSheet:"The sheet that comes up from the bottom.",
+ backgroundColorScaffold:"The colour behind the screen.",
+ resizeToAvoidBottomInset:"Whether the screen shrinks when the keyboard opens.",
+ extendBody:"Whether the body stretches behind the bottom bar.",
+ extendBodyBehindAppBar:"Whether the body stretches behind the top bar.",
+ primary:"Whether this scrolling part is the screen's main scroll.",
+ textDirection:"The reading direction — left to right or reversed.",
+ locale:"The language and region setting.",
+ supportedLocales:"Which languages the app can run in.",
+ localizationsDelegates:"The parts that bring in the language words.",
+ builder:"The code for how this part is built.",
+ transitionBuilder:"How the change looks while the screen switches.",
+ pageBuilder:"The code for how the new screen is built.",
+ maintainState:"Whether the screen remembers its state when it goes behind.",
+ fullscreenDialog:"The screen opens filling everything, with a close mark on top.",
+ allowSnapshotting:"Whether the old picture is kept during the change.",
+ barrierDismissible:"Whether tapping outside closes it.",
+ barrierColor:"The colour that dims what is behind.",
+ useSafeArea:"Whether space is left to avoid the notch and status bar.",
+ isScrollControlled:"How tall the sheet is allowed to go.",
+ enableDrag:"Whether the sheet can be dragged shut with a finger.",
+ showDragHandle:"Whether the small grab bar on top of the sheet is shown.",
+ constraints:"The size limits — at least and at most how big.",
+ flex:"How much of the leftover space this part gets.",
+ fitFlex:"Whether the part fills all the space or only as much as it needs.",
+ direction:"Which way items are placed — across or down.",
+ spacing:"The space between items.",
+ runSpacing:"The space between rows.",
+ wrapAlignment:"Which side items stick to inside the row.",
+ textBaseline:"The letters' bottom line stays in one straight line.",
+ baseline:"How far from the line it is kept.",
+ baselineType:"Which line's rule applies.",
+ left:"How far from the left edge.",
+ right:"How far from the right edge.",
+ top:"How far from the top edge.",
+ bottomPos:"How far from the bottom edge.",
+ widthFactor:"How many times wider than the real size.",
+ heightFactor:"How many times taller than the real size.",
+ alignmentFactor:"Which side the part sticks to inside its space.",
+ size:"How big it will be.",
+ preferBelow:"First choice: shown above or below.",
+ verticalOffset:"How much it is shifted up or down.",
+ marginTooltip:"How much space is left from the edges.",
+ message:"The message that is shown.",
+ waitDuration:"How long you wait before the hint shows.",
+ showDuration:"How long the hint stays visible.",
+ triggerMode:"When the hint shows — on long press or on tap.",
+ enableFeedback:"Whether a tap gives a light vibration or sound.",
+ splashColor:"The splash of colour that spreads on tap.",
+ highlightColor:"The colour shown while pressed and held.",
+ hoverColor:"The colour shown when the mouse moves over it.",
+ focusColor:"The colour shown when keyboard focus arrives.",
+ autofocus:"Whether focus comes here as soon as the screen opens.",
+ canRequestFocus:"Whether focus can come here.",
+ skipTraversal:"Whether Tab skips over this.",
+ descendantsAreFocusable:"Whether the items inside can receive focus.",
+ descendantsAreTraversable:"Whether Tab can reach the items inside.",
 };
 function tdPropFallback(name){
   if(TD_PROP_FALLBACK[name])return TD_PROP_FALLBACK[name];
   var words=name.replace(/([a-z0-9])([A-Z])/g,"$1 $2").toLowerCase();
-  return "Ye setting tay karti hai: "+words+" kaisa rahega.";
+  return "This setting decides how the "+words+" behaves.";
 }
 /* Tree row ki pehchan: Text '...', Icon naam, tasveer ka naam — taaki
    'Text, Text, Text' me har row alag pehchani jaye. */
@@ -2818,8 +2818,8 @@ function tdCrumbHtml(names){
 }
 /* Panel ke teen hisse: Samjho / Code / Tree. */
 function tdPanelTabsHtml(){
-  var tabs=[["samjho","Samjho"],["code","Code"],["tree","Tree"]];
-  return '<div class="td-panel-tabs" role="tablist" aria-label="Detail ke hisse">'+
+  var tabs=[["understand","Understand"],["code","Code"],["tree","Tree"]];
+  return '<div class="td-panel-tabs" role="tablist" aria-label="Detail sections">'+
    tabs.map(function(t){
      return '<button type="button" role="tab" data-td-panel-tab="'+t[0]+'"'+
       ' aria-selected="'+(state.tdTab===t[0])+'"'+
@@ -2866,9 +2866,9 @@ function tdPanelHtml(app,key){
   var props=tdPropsHtml(node);
   return tdPartHeadHtml()+
    "<h2>"+esc(node.name)+"</h2>"+tdCrumbHtml(names)+tdPanelTabsHtml()+
-   tdPane("samjho","<h3>Where you will use it</h3><p>"+esc(use)+"</p>"+
-     (props||'<p class="td-note">Is hisse ki koi khaas setting nahi hai — '+
-       "Code tab me poora code dekho.</p>"))+
+   tdPane("understand","<h3>Where you will use it</h3><p>"+esc(use)+"</p>"+
+     (props||'<p class="td-note">This part has no special settings — '+
+       "see the full code in the Code tab.</p>"))+
    tdPane("code",'<pre class="code-block">'+highlightDart(node.code||"")+"</pre>")+
    tdPane("tree",tdTreeHtml(key,node.id));
 }
@@ -2878,7 +2878,7 @@ function viewTeardown(app){
   var screens=TD_SCREENS[app];
   if(state.tdApp!==app){
     state.tdApp=app;state.tdScreen=screens[0][0];state.tdNode=null;state.tdSheet=false;
-    state.tdSelected="appbar";state.tdInstance="";state.tdTab="samjho";
+    state.tdSelected="appbar";state.tdInstance="";state.tdTab="understand";
     if(window.FF_TD){FF_TD.setGallery(false);FF_TD.setNetflixTab("episodes")}
   }
   if(!screens.some(function(s){return s[0]===state.tdScreen}))
@@ -2900,7 +2900,7 @@ function viewTeardown(app){
      tdPartHeadHtml()+
      "<h2>"+esc(c.title)+'</h2><div class="widget-name">'+esc(c.widget)+"</div>"+
      tdCrumbHtml(c.tree.split(" > "))+tdPanelTabsHtml()+
-     tdPane("samjho","<h3>Where you will use it</h3><p>"+esc(c.use)+"</p>")+
+     tdPane("understand","<h3>Where you will use it</h3><p>"+esc(c.use)+"</p>")+
      tdPane("code",'<pre class="code-block">'+highlightDart(c.code)+"</pre>")+
      tdPane("tree",tdWaTreeHtml(c))+
      "</div></div></div>";
@@ -2921,7 +2921,7 @@ function viewTeardown(app){
 }
 function tdMobileHintHtml(){
   return '<p class="td-mobile-hint"><span class="td-hint-dot" aria-hidden="true"></span>'+
-   "Kisi hisse par tap karo</p>";
+   "Tap any part to explore it</p>";
 }
 function tdApplyOutline(){
   var scr=$("#td-live-screen");if(!scr||!window.FF_TD)return;
@@ -3092,7 +3092,7 @@ function bindTeardowns(){
       if(state.tdScreen===b.getAttribute("data-td-screen"))return;
       capturePill(b);_tdScreenNext=true;_tdPanelNext=true;
       state.tdScreen=b.getAttribute("data-td-screen");
-      state.tdNode=null;state.tdSheet=false;state.tdTab="samjho";
+      state.tdNode=null;state.tdSheet=false;state.tdTab="understand";
       state.tdSelected="appbar";state.tdInstance="";
       if(window.FF_TD){FF_TD.setGallery(false);FF_TD.setNetflixTab("episodes")}
       render();

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flutterforward.wasmer.app/sitemap.xml
