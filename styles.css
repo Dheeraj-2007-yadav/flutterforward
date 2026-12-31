@@ -4367,3 +4367,166 @@ a.mini-card:hover .mini-arrow{background:var(--tint);color:var(--ink);
   .td-prev-part,.td-next-part,.modal-actions .btn{
     height:34px;min-height:34px}
 }
+
+/* ===== Teardown audit fixes 1798360000 (18 issues) =====
+   Desktop invisible split, phone fixed complete, description scrolls
+   alone — waisa hi. Mobile mool roop: hint, aadhi sheet, barabar tab. */
+
+/* 7. List card: chhoti phone jhalak + kaam ki baat */
+.td-card{flex-direction:row;gap:16px;align-items:stretch}
+.td-thumb{width:58px;flex:none;border:1.5px solid var(--line-strong);
+  border-radius:12px;padding:6px 6px 8px;display:flex;flex-direction:column;
+  gap:5px;background:var(--surface);overflow:hidden}
+.td-thumb-bar{height:14px;border-radius:5px;background:var(--td-accent);opacity:.88}
+.td-thumb-initial{width:22px;height:22px;border-radius:50%;background:var(--tint);
+  color:var(--ink);display:grid;place-items:center;font-size:11px;font-weight:800}
+.td-thumb-line{height:5px;border-radius:99px;background:var(--tint);
+  border:1px solid var(--line)}
+.td-thumb-line.w70{width:70%}.td-thumb-line.w50{width:50%}
+.td-thumb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.td-thumb-grid i{aspect-ratio:1;border-radius:3px;background:var(--td-accent);opacity:.30}
+.td-thumb-grid i:nth-child(2n){opacity:.16}
+.td-thumb-grid i:nth-child(3n){opacity:.42}
+.td-card-body{display:flex;flex-direction:column;min-width:0;flex:1}
+.td-card-cat{font-size:11.5px;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.td-card .mini-foot b{color:var(--green);font-weight:700}
+@media(max-width:760px){.td-thumb{width:52px}.td-card{gap:13px}}
+
+/* 8. Teardown filter: ek line, side scroll (baaki filter rows waisi hi) */
+.filter-row.td-filter-row{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+  height:auto;width:fit-content;max-width:100%;
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);
+  mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)}
+.filter-row.td-filter-row .filter-btn{flex:none;height:34px;min-height:34px}
+
+/* 17+14. Upar patti teeno size ek jaisi: sirf teer wala back button,
+   title, barabar chaudi screen tab ek hi dabbe me */
+.td-slimbar .td-back{width:34px;height:34px;min-height:34px;padding:0;
+  justify-content:center;flex:none}
+.td-slimbar .td-back-label{display:none}
+.td-screen-tabs{display:flex;flex-wrap:nowrap;gap:2px;height:auto;
+  border:1px solid var(--line);border-radius:8px;padding:2px;
+  background:var(--surface);overflow:hidden}
+.td-screen-tabs .td-tab-btn{flex:1 1 0;min-width:0;height:34px;min-height:34px;
+  padding:0 10px;justify-content:center;text-align:center;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;border-radius:6px}
+@media(max-width:860px){
+  .td-slimbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .td-slimbar .p-headrow{margin:0;flex:1 1 auto;min-width:0;flex-wrap:nowrap}
+  .td-slimbar .p-headrow h1{font-size:19px;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis}
+  .td-slimbar .p-headrow .pill{display:none}
+  .td-slimbar .p-head-actions{display:none}
+  .td-slimbar .td-screen-tabs{order:3;flex:1 1 100%;width:100%;margin:2px 0 12px}
+  .td-screen-tabs .td-tab-btn{padding:0 6px;font-size:13px}
+}
+@media(min-width:861px) and (max-width:1080px){
+  .p-wrap .td-slimbar .back-link.td-back{width:34px;padding:0}
+  .p-wrap .td-slimbar .td-screen-tabs{flex:0 1 340px;margin-left:auto}
+}
+.p-wrap .td-slimbar .back-link.td-back{width:34px;padding:0}
+
+/* 1. Mobile hint phone ke neeche (desktop par nahi) */
+.td-mobile-hint{display:none}
+@media(max-width:860px){
+  .td-mobile-hint{display:flex;align-items:center;justify-content:center;gap:8px;
+    margin:12px 4px 2px;padding:10px 14px;border:1px solid var(--line);
+    border-radius:8px;background:var(--surface);color:var(--ink);
+    font-size:13.5px;font-weight:600;text-align:center}
+  .td-hint-dot{width:8px;height:8px;border-radius:50%;background:var(--green-btn);
+    flex:none}
+}
+
+/* 2+13. Mobile sheet aadhi unchai, chuna hissa upar dikhe;
+   Previous/Next ek line barabar, kinare par band */
+.td-prev-part,.td-next-part{height:34px;min-height:34px;min-width:118px;
+  justify-content:center}
+.td-prev-part[disabled],.td-next-part[disabled]{opacity:.38;cursor:default;
+  pointer-events:none}
+.td-close{width:34px;height:34px;min-height:34px}
+@media(max-width:860px){
+  .td-panel{max-height:52dvh;border-radius:16px 16px 0 0;
+    padding:16px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .td-sheet-veil{background:rgba(10,10,12,.16)}
+  .td-panel-head{display:grid;grid-template-columns:auto 1fr 1fr 34px;
+    gap:8px;align-items:center;flex-wrap:nowrap}
+  .td-panel-head .td-part-count{justify-self:start;height:34px}
+  .td-panel-head .td-prev-part,.td-panel-head .td-next-part{
+    margin-left:0;width:100%;min-width:0;padding:0 6px;font-size:13px;
+    justify-content:center}
+  .td-panel-head .td-close{justify-self:end;margin-left:0;display:grid;
+    place-items:center}
+}
+@media(max-width:400px){
+  .td-panel-head{grid-template-columns:auto 1fr 1fr 34px;gap:6px}
+  .td-panel-head .td-part-count{padding:0 8px;font-size:11.5px}
+}
+
+/* 6. Panel ke andar teen hisse: Samjho / Code / Tree (34px) */
+.td-panel-tabs{display:flex;gap:2px;border:1px solid var(--line);
+  border-radius:8px;padding:2px;background:var(--surface);margin:14px 0 4px;
+  max-width:760px}
+.td-panel-tabs button{flex:1 1 0;height:34px;min-height:34px;padding:0 10px;
+  border:1px solid transparent;border-radius:6px;background:none;
+  color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer}
+.td-panel-tabs button.active{background:var(--tint);border-color:var(--line);
+  color:var(--ink)}
+.td-tabpane[hidden]{display:none}
+.td-tabpane h3:first-child{margin-top:16px}
+.td-note{margin-top:14px}
+.td-panel .td-tabpane .code-block{margin-top:14px}
+
+/* 5. Breadcrumb: shabd na toote, lambi raah chhoti, zarurat par scroll */
+.td-crumb{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  overflow-x:auto;scrollbar-width:none;white-space:nowrap;line-height:1.5;
+  padding-bottom:2px}
+.td-crumb::-webkit-scrollbar{display:none}
+.td-crumb-item{flex:none;white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.td-crumb-sep{flex:none;color:var(--line-strong);margin:0}
+
+/* 4. Widget tree: guide line + har row ki pehchan */
+.td-tree-list{overflow-x:auto}
+.td-tree-list button,.td-tree-row{display:flex;align-items:baseline;gap:8px;
+  width:100%;text-align:left;min-height:28px;padding:4px 10px 4px calc(12px + var(--d,0)*16px);
+  border-radius:6px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+  line-height:1.55;color:var(--muted);white-space:nowrap;
+  background-image:repeating-linear-gradient(to right,
+    var(--line) 0,var(--line) 1px,transparent 1px,transparent 16px);
+  background-size:calc(var(--d,0)*16px) 100%;
+  background-position:12px 0;background-repeat:no-repeat}
+.td-tree-list button:hover{background-color:var(--surface);color:var(--ink)}
+.td-tree-list button.on,.td-tree-row.on{background-color:var(--green-soft);
+  color:var(--green);font-weight:700}
+.td-tree-name{flex:none}
+.td-tree-id{color:var(--faint);font-size:11.5px;overflow:hidden;
+  text-overflow:ellipsis}
+.td-tree-list button.on .td-tree-id{color:var(--green);opacity:.75}
+
+/* 3. Chuna hissa: saaf hari outline + naam tag (WA phone bhi) */
+.td-tap.selected,.wa-avatar.selected,.wa-name-wrap.selected{
+  outline:3px solid var(--green-btn);outline-offset:-2px;border-radius:8px}
+.wa-avatar.selected{border-radius:50%;outline-offset:2px}
+.td-sel-tag{position:absolute;top:calc(100% + 4px);left:4px;z-index:30;pointer-events:none;
+  max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;background:var(--green-btn);color:#fff;font-size:11px;
+  font-weight:700;line-height:1.4;padding:2px 8px;border-radius:6px;
+  font-family:"IBM Plex Sans",sans-serif;letter-spacing:.01em}
+.wa-avatar .td-sel-tag,.wa-name-wrap .td-sel-tag{top:calc(100% + 4px);left:0}
+
+/* 10. Dark me phone chillata safed kam, kinara site se mel */
+[data-theme="dark"] .phone{border-color:var(--line-strong);background:#161B22}
+[data-theme="dark"] .phone-screen{filter:brightness(.90) saturate(.92)}
+
+/* 18. Mobile code: shabd na toote, side scroll + chhota font */
+@media(max-width:860px){
+  .td-panel .code-block{white-space:pre;overflow-x:auto;overflow-y:hidden;
+    overflow-wrap:normal;font-size:12.5px;line-height:1.6}
+}
+
+/* 9. Tablet khaali grey patti: phone unchai ka hisaab — scale chaudi
+   se bhi bandha, phone column se bahar nahi, andar ki screen poori */
+@media(min-width:861px) and (max-width:1080px){
+  .td-detail .td-cols{--td-scale:min(1.05,calc(var(--td-avail) / 614px))}
+}
+.wa-composer .td-sel-tag{top:-26px}

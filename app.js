@@ -6,7 +6,7 @@
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from data-teardowns.js/.css;
    data-core.js and Firebase also lazy-load off the first paint. Resources UI lives in this file. */
-var FF_V='1798350000';
+var FF_V='1798360000';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 /* Quiz meta inline so home/list/search render without data-core.js;
@@ -140,7 +140,7 @@ var state={
   lang:(_uiPrefs.lang==="hi"?"hi":"en"),
   theme:(_uiPrefs.theme==="dark"||_uiPrefs.theme==="light")?_uiPrefs.theme:
     ((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"),
-  lessonPage:0, tdSelected:"bubble-out", tdInstance:"out1", tdSheet:false, tdFilter:"All", resFilter:"All", resQuery:"",
+  lessonPage:0, tdSelected:"appbar", tdInstance:"", tdSheet:false, tdFilter:"All", tdTab:"samjho", resFilter:"All", resQuery:"",
   tdApp:null, tdScreen:null, tdNode:null,
   quiz:null, authMode:"login", authError:"", authOk:""
 };
@@ -2394,23 +2394,42 @@ function bindQuiz(kind){
 
 /* ---------- teardowns ---------- */
 function tdApps(){return Object.keys(TEARDOWN_APPS)}
-function tdWidgetTotal(app){return TEARDOWN_APPS[app].reduce(function(a,s){return a+s[1]},0)}
+/* Har app ke kul inspectable hisse (sab screens ke hotspots; WhatsApp
+   chat ke 8 WA_COMPONENTS + status ke 5). List card par yahi kaam ki
+   baat hai, widgets ki ginati nahi. */
+var TD_PART_COUNTS={"WhatsApp":13,"Instagram":13,"Swiggy-style":11,"Settings":14,
+ "Login":11,"YouTube":16,"Spotify":22,"Amazon":17,"Gmail":16,"Netflix":12,
+ "Calculator":5,"Notes":6,"Tasks":5};
+var TD_ACCENTS={"WhatsApp":"#008069","Instagram":"#c13584","Swiggy-style":"#fc8019",
+ "Settings":"#5b5bd6","Login":"#02569B","YouTube":"#c00","Spotify":"#1a9e4b",
+ "Amazon":"#e47911","Gmail":"#c5221f","Netflix":"#b00610","Calculator":"#1a73e8",
+ "Notes":"#b8860b","Tasks":"#1a73e8"};
+function tdThumbHtml(app){
+  return '<span class="td-thumb" style="--td-accent:'+(TD_ACCENTS[app]||"#555")+
+   '" aria-hidden="true"><span class="td-thumb-bar"></span>'+
+   '<span class="td-thumb-initial">'+esc(app.charAt(0))+"</span>"+
+   '<span class="td-thumb-line w70"></span><span class="td-thumb-line"></span>'+
+   '<span class="td-thumb-grid"><i></i><i></i><i></i><i></i><i></i><i></i></span>'+
+   '<span class="td-thumb-line w50"></span></span>';
+}
 function viewTeardowns(){
   var cats=["All","Chat","Social","Food","Shopping","Media","Utility"];
-  var filters='<div class="filter-row" role="group" aria-label="Filter by category">'+
+  var filters='<div class="filter-row td-filter-row" role="group" aria-label="Filter by category">'+
     cats.map(function(c){return '<button class="filter-btn'+(state.tdFilter===c?" active":"")+
       '" data-td-filter="'+c+'">'+c+"</button>"}).join("")+"</div>";
   var apps=tdApps().filter(function(a){
     return state.tdFilter==="All"||TD_CATEGORIES[a]===state.tdFilter});
   var rows=apps.map(function(app){
     var screens=TEARDOWN_APPS[app];
-    return '<a class="mini-card" href="#/teardown/'+encodeURIComponent(app)+'">'+
-     '<span class="mini-top"><span class="pill">'+esc(TD_CATEGORIES[app]||"App")+"</span>"+
-     '<span class="mini-num">'+tdWidgetTotal(app)+" widgets</span></span>"+
+    return '<a class="mini-card td-card" href="#/teardown/'+encodeURIComponent(app)+'">'+
+     tdThumbHtml(app)+
+     '<span class="td-card-body"><span class="td-card-cat">'+
+     esc(TD_CATEGORIES[app]||"App")+"</span>"+
      "<h3>"+esc(app)+"</h3>"+
      "<p>"+screens.map(function(s){return esc(s[0])}).join(", ")+"</p>"+
-     '<span class="mini-foot"><span>'+screens.length+(screens.length===1?" screen":" screens")+
-     '</span><span class="mini-arrow" aria-hidden="true">→</span></span></a>';
+     '<span class="mini-foot"><span><b>'+(TD_PART_COUNTS[app]||screens.length)+
+     " hisse seekhoge</b> · "+screens.length+(screens.length===1?" screen":" screens")+
+     '</span><span class="mini-arrow" aria-hidden="true">→</span></span></span></a>';
   }).join("");
   var totalScreens=tdApps().reduce(function(a,app){return a+TEARDOWN_APPS[app].length},0);
   var shownScreens=apps.reduce(function(a,app){return a+TEARDOWN_APPS[app].length},0);
@@ -2470,18 +2489,22 @@ function highlightDart(code){
 }
 function waPhone(){
   function tap(id,inner,cls,style,inst){
-    return '<button type="button" class="td-tap '+(cls||"")+
-      (state.tdSelected===id&&(!inst||state.tdInstance===inst)?" selected":"")+
+    var on=state.tdSelected===id&&(!inst||state.tdInstance===inst);
+    return '<button type="button" class="td-tap '+(cls||"")+(on?" selected":"")+
       '" data-td="'+id+'"'+(inst?' data-td-inst="'+inst+'"':"")+
-      (style?' style="'+style+'"':"")+' aria-label="Inspect: '+WA_COMPONENTS[id].title+'">'+inner+"</button>";
+      (style?' style="'+style+'"':"")+' aria-label="Inspect: '+WA_COMPONENTS[id].title+'">'+
+      inner+(on?'<span class="td-sel-tag">'+esc(WA_COMPONENTS[id].widget.split(" ")[0])+"</span>":"")+
+      "</button>";
   }
   function innerSel(id){return state.tdSelected===id?" selected":""}
+  function innerTag(id){return state.tdSelected===id?
+    '<span class="td-sel-tag">'+esc(WA_COMPONENTS[id].widget.split(" ")[0])+"</span>":""}
   return '<div class="phone"><div class="phone-screen">'+
    tap("appbar",'<span class="wa-bar" style="display:flex">'+
-     '<span data-td-inner="avatar" class="wa-avatar'+innerSel("avatar")+'">A</span>'+
+     '<span data-td-inner="avatar" class="wa-avatar'+innerSel("avatar")+'">A'+innerTag("avatar")+"</span>"+
      '<span data-td-inner="name" class="wa-name-wrap'+innerSel("name")+
      '" style="display:block;min-width:0"><span class="wa-name" style="display:block">Alex</span>'+
-     '<span class="wa-status">online</span></span></span>',"wa-bar-wrap")+
+     '<span class="wa-status">online</span>'+innerTag("name")+'</span></span>',"wa-bar-wrap")+
    '<div class="wa-body">'+
    tap("date",'<span class="wa-date">Today</span>',"","align-self:center;width:auto")+
    tap("bubble-in",'<span class="wa-bubble wa-in">Bhai, kal ka plan pakka hai?'+
@@ -2549,26 +2572,268 @@ function tdPropsHtml(node){
   props=props.slice(0,8);
   if(!props.length)return "";
   return "<h3>Properties</h3><div class=\"td-props\">"+props.map(function(p){
-    var d=FF_TD.TD_PROP_DESCS[node.name+"."+p.name]||FF_TD.TD_PROP_DESCS[p.name]||"";
+    var d=FF_TD.TD_PROP_DESCS[node.name+"."+p.name]||FF_TD.TD_PROP_DESCS[p.name]||
+      tdPropFallback(p.name);
     var v=esc(p.value).replace(/([(\[{,.:)\]}])/g,"$1<wbr>");
     return '<div class="td-prop"><span class="td-prop-name">'+esc(phaseName(p))+
      ': <span class="td-val">'+v+"</span></span>"+
      (d?'<span class="td-prop-desc">'+esc(d)+"</span>":"")+"</div>";
   }).join("")+"</div>";
 }
+/* Property ki asaan line jab data me na ho: aam naam pehle, phir
+   camelCase tod kar seedhi baat. Beginner ko koi shabd bina samjhaaye
+   nahi chhodna. */
+var TD_PROP_FALLBACK={
+ controller:"Is box me likha text padhne aur badalne ka remote control.",
+ keyboardType:"Phone par kis type ka keyboard khulega — number, email ya aam.",
+ obscureText:"Password ke akshar chhupata hai, taaki koi padh na sake.",
+ textInputAction:"Keyboard ke neeche wale button ka kaam — Next, Done ya Search.",
+ onChanged:"Har akshar likhne par ye code chalta hai.",
+ onSubmitted:"Enter/Done dabane par ye code chalta hai.",
+ validator:"Form bhejne se pehle galti pakadta hai, jaise khaali email.",
+ autovalidateMode:"Galti kab dikhani hai — likhte hi ya submit par.",
+ focusNode:"Is box ko keyboard ka dhyaan (focus) dene-lene ka control.",
+ maxLines:"Kitni line tak text badh sakta hai.",
+ minLines:"Kam se kam kitni line ki jagah hamesha rahegi.",
+ maxLength:"Zyada se zyada kitne akshar likh sakte ho.",
+ hintText:"Khaali box me halka sa ishara, jaise 'Email likho'.",
+ labelText:"Box ke upar chhota naam jo batata hai kya likhna hai.",
+ prefixIcon:"Box ke andar shuru me dikhne wala chhota icon.",
+ suffixIcon:"Box ke andar aakhir me dikhne wala chhota icon, jaise aankh.",
+ border:"Box ke chaaron taraf ki rekha kaisi dikhegi.",
+ filled:"Box ke peeche halka rang bharna hai ya nahi.",
+ fillColor:"Box ke peeche bhara jaane wala rang.",
+ contentPadding:"Box ke andar text ke chaaron taraf ki khaali jagah.",
+ backgroundColor:"Peeche ka rang.",
+ foregroundColor:"Upar dikhne wale text/icon ka rang.",
+ elevation:"Widget kitna utha hua lagega — parchaai kitni gehri hogi.",
+ shape:"Widget ki aakriti — gol kone, chaukor ya gol.",
+ side:"Kinare ki rekha ka rang aur motai.",
+ minimumSize:"Button kam se kam kitna bada hoga, taaki ungli se dab sake.",
+ tapTargetSize:"Ungli se dabane ki jagah kitni badi rakhi jaye.",
+ visualDensity:"Cheezein kitni paas-paas ya door-door dikhengi.",
+ itemCount:"List me kul kitni cheezein hain.",
+ itemBuilder:"Har number par kaunsi cheez banegi, ye batane wala code.",
+ gridDelegate:"Grid me kitne column honge aur beech me kitni jagah hogi.",
+ crossAxisCount:"Ek line me kitni cheezein aayengi.",
+ mainAxisSpacing:"Upar-neeche ki lineon ke beech ki jagah.",
+ crossAxisSpacing:"Side-by-side cheezon ke beech ki jagah.",
+ childAspectRatio:"Har dabbe ki chaudi aur unchai ka hisaab.",
+ scrollDirection:"Scroll kis disha me hoga — upar-neeche ya side me.",
+ physics:"Scroll rukne par kaisa mehsoos hoga — uchhalega ya seedha rukega.",
+ shrinkWrap:"List sirf utni jagah le jitni uske andar ki cheezon ko chahiye.",
+ reverse:"List ulti disha se shuru hogi, aakhri cheez pehle.",
+ slivers:"Scroll hone wale hisse, ek ke baad ek.",
+ delegate:"Upar chipke rehne wale hisse ka aakar aur bartav tay karta hai.",
+ extent:"Is hisse ki lambai/unchai kitni hogi.",
+ center:"Beech me kaunsi cheez rakhi jayegi.",
+ leadingWidth:"Shuru wale hisse (back button) ke liye kitni chaudi jagah.",
+ toolbarHeight:"Upar wali patti ki unchai.",
+ bottom:"Patti ke neeche chipka hissa, jaise tab wali line.",
+ flexibleSpace:"Patti ke peeche failne wala hissa, aksar badi tasveer.",
+ stretch:"Neeche kheenchne par ye hissa failta hai ya nahi.",
+ snap:"Scroll chhodte hi patti poori khul ya band ho jati hai.",
+ collapsedHeight:"Band haalat me patti kitni unchi rahegi.",
+ image:"Dikhai jaane wali tasveer.",
+ imageUrl:"Internet se tasveer laane ka pata.",
+ placeholder:"Asli tasveer aane tak dikhne wali halki jagah.",
+ errorWidget:"Tasveer na mile to uski jagah kya dikhega.",
+ fit:"Tasveer dabbe me kaise bharegi — kategi, failegi ya poori dikhegi.",
+ repeat:"Tasveer dohraai jayegi ya ek hi baar dikhegi.",
+ opacity:"Kitna saaf ya kitna halka (dhundhla) dikhega.",
+ duration:"Badlaav kitni der me poora hoga.",
+ curve:"Badlaav ki raftaar — shuru me tez, aakhir me dheere, aisa hisaab.",
+ transform:"Widget ko ghumana, bada-chhota karna ya khiskana.",
+ clipBehavior:"Kinare se bahar nikla hissa katega ya dikhega.",
+ overflow:"Jagah kam padne par bahar nikla hissa kya karega.",
+ softWrap:"Lambi line agli line me toote gi ya ek hi line me rahegi.",
+ maxLinesText:"Text zyada se zyada kitni line lega.",
+ textAlign:"Text kis taraf chipkega — baayein, beech me ya daayein.",
+ overflowText:"Jagah kam pade to text katega, dots aayenge ya chhota hoga.",
+ fontSize:"Aksharon ka aakar.",
+ fontWeight:"Akshar kitne mote (bold) honge.",
+ letterSpacing:"Aksharon ke beech ki jagah.",
+ heightText:"Line ki unchai ka hisaab.",
+ value:"Abhi ki keemat/haalat jo dikh rahi hai.",
+ groupValue:"Poore group me abhi chuni hui keemat.",
+ onChangedValue:"Keemat badalne par chalne wala code.",
+ activeColor:"Chuni hui haalat ka rang.",
+ inactiveColor:"Na chuni haalat ka rang.",
+ thumbColor:"Ghundi (gol hisse) ka rang.",
+ trackColor:"Ghundi ke peeche wali patti ka rang.",
+ min:"Sabse chhoti keemat.",
+ max:"Sabse badi keemat.",
+ divisions:"Slider kitne kadmon me ruk-ruk kar chalega.",
+ label:"Upar dikhne wala chhota naam.",
+ selected:"Ye chuna hua hai ya nahi.",
+ onTap:"Tap karne par chalne wala code.",
+ onLongPress:"Der tak dabaye rakhne par chalne wala code.",
+ trailing:"Line ke aakhir me dikhne wali cheez, jaise teer ya switch.",
+ subtitle:"Naam ke neeche wali chhoti line.",
+ dense:"Line thodi si patli (kam unchi) ho jayegi.",
+ isThreeLine:"Teen line ki jagah rakhi jaye ya nahi.",
+ contentPaddingTile:"Line ke andar chaaron taraf ki jagah.",
+ tileColor:"Line ke peeche ka rang.",
+ selectedTileColor:"Chuni hui line ke peeche ka rang.",
+ heroTag:"Ek screen se dusri screen jaate waqt is cheez ki pehchan.",
+ tag:"Is cheez ki pehchan wala naam.",
+ key:"Widget ki pehchan, taaki Flutter use sahi jagah rakhe.",
+ routes:"Kaunsi screen kis naam se khulegi, uski list.",
+ initialRoute:"App khulte hi sabse pehle kaunsi screen dikhegi.",
+ theme:"Poore app ke rang aur style ek jagah se.",
+ darkTheme:"Dark mode ke rang aur style.",
+ themeMode:"Light chalega, dark chalega, ya phone ki setting chalegi.",
+ debugShowCheckedModeBanner:"Upar kone wala 'DEBUG' wala nishan dikhana hai ya nahi.",
+ home:"App ki pehli screen.",
+ body:"Screen ka beech wala bada hissa.",
+ appBar:"Upar wali patti.",
+ bottomNavigationBar:"Neeche chipki patti, aksar tab wale button.",
+ floatingActionButton:"Tairta hua gol button, aksar neeche kone me.",
+ drawer:"Side se khisak kar aane wala menu.",
+ endDrawer:"Dusri side se khisak kar aane wala menu.",
+ bottomSheet:"Neeche se upar aane wali sheet.",
+ backgroundColorScaffold:"Screen ke peeche ka rang.",
+ resizeToAvoidBottomInset:"Keyboard khulne par screen sikudegi ya nahi.",
+ extendBody:"Body neeche wali patti ke peeche tak failegi ya nahi.",
+ extendBodyBehindAppBar:"Body upar wali patti ke peeche tak failegi ya nahi.",
+ primary:"Ye scroll hissa screen ka mukhya scroll hai ya nahi.",
+ textDirection:"Padhne ki disha — baayein se daayein ya ulti.",
+ locale:"Bhasha aur ilaake ki setting.",
+ supportedLocales:"App kin bhashaon me chal sakta hai.",
+ localizationsDelegates:"Bhasha ke shabd laane wale hisse.",
+ builder:"Ye hissa kaise banega, woh code.",
+ transitionBuilder:"Screen badalte waqt kaisa badlaav dikhega.",
+ pageBuilder:"Nayi screen kaise banegi, woh code.",
+ maintainState:"Screen peeche jaane par uski haalat yaad rahegi ya nahi.",
+ fullscreenDialog:"Screen poori bhar kar khulegi, band karne ka nishan upar.",
+ allowSnapshotting:"Badlaav ke waqt purani tasveer rakhi jaye ya nahi.",
+ barrierDismissible:"Bahar tap karne se band hoga ya nahi.",
+ barrierColor:"Peeche dhundhla karne wala rang.",
+ useSafeArea:"Notch/status bar se bach kar jagah chhodi jaye ya nahi.",
+ isScrollControlled:"Sheet kitni unchi ja sakti hai, iski chhoot.",
+ enableDrag:"Sheet ko ungli se kheench kar band kar sakte ho ya nahi.",
+ showDragHandle:"Sheet ke upar pakadne wali chhoti patti dikhegi ya nahi.",
+ constraints:"Aakar ki seema — kam se kam aur zyada se zyada kitna bada.",
+ flex:"Bachi hui jagah me is hisse ka hissa kitna hoga.",
+ fitFlex:"Hissa poori jagah bharega ya sirf utni jitni chahiye.",
+ direction:"Cheezein kis disha me lagengi — aade ya khade.",
+ spacing:"Cheezon ke beech ki jagah.",
+ runSpacing:"Lineon ke beech ki jagah.",
+ wrapAlignment:"Line ke andar cheezein kis taraf chipkengi.",
+ textBaseline:"Aksharon ki neeche wali rekha ek seedh me rahegi.",
+ baseline:"Rekha se kitni door rakha jaye.",
+ baselineType:"Kaunsi rekha ka hisaab chalega.",
+ left:"Baayein kinare se kitni door.",
+ right:"Daayein kinare se kitni door.",
+ top:"Upar ke kinare se kitni door.",
+ bottomPos:"Neeche ke kinare se kitni door.",
+ widthFactor:"Chaudi asal se kitni guna hogi.",
+ heightFactor:"Unchai asal se kitni guna hogi.",
+ alignmentFactor:"Hissa apni jagah ke andar kis taraf chipkega.",
+ size:"Aakar kitna hoga.",
+ preferBelow:"Upar dikhega ya neeche, pehli pasand.",
+ verticalOffset:"Upar-neeche kitna khiskaya jaye.",
+ marginTooltip:"Kinaron se kitni jagah chhodi jaye.",
+ message:"Dikhaya jaane wala sandesh.",
+ waitDuration:"Kitni der rukne par ishara dikhega.",
+ showDuration:"Ishara kitni der dikhta rahega.",
+ triggerMode:"Ishara kab dikhega — der tak dabane par ya tap par.",
+ enableFeedback:"Tap par halki si thartharahat/awaaz hogi ya nahi.",
+ splashColor:"Tap karne par failne wale rang ki jhalak.",
+ highlightColor:"Dabaye rakhne par dikhne wala rang.",
+ hoverColor:"Mouse upar laane par dikhne wala rang.",
+ focusColor:"Keyboard ka dhyaan aane par dikhne wala rang.",
+ autofocus:"Screen khulte hi ispar dhyaan (focus) aa jaye ya nahi.",
+ canRequestFocus:"Ispar dhyaan ja sakta hai ya nahi.",
+ skipTraversal:"Tab dabane par ye chhod diya jaye ya nahi.",
+ descendantsAreFocusable:"Iske andar ki cheezon par dhyaan ja sakta hai ya nahi.",
+ descendantsAreTraversable:"Tab se andar ki cheezon tak pahuncha ja sakta hai ya nahi.",
+};
+function tdPropFallback(name){
+  if(TD_PROP_FALLBACK[name])return TD_PROP_FALLBACK[name];
+  var words=name.replace(/([a-z0-9])([A-Z])/g,"$1 $2").toLowerCase();
+  return "Ye setting tay karti hai: "+words+" kaisa rahega.";
+}
+/* Tree row ki pehchan: Text '...', Icon naam, tasveer ka naam — taaki
+   'Text, Text, Text' me har row alag pehchani jaye. */
+function tdNodeIdentity(node){
+  var code=String(node.code||"");
+  var m;
+  if(node.name==="Text"){
+    m=code.match(/Text\(\s*'([^']{1,26})'/);if(m)return "'"+m[1]+"'";
+    m=code.match(/Text\(\s*([A-Za-z_][\w.]*)/);if(m)return m[1];
+    return "";
+  }
+  if(node.name==="Icon"||node.name==="IconButton"){
+    m=code.match(/Icons\.([a-z_0-9]+)/);return m?"Icons."+m[1]:"";
+  }
+  if(node.name==="Image"||node.name==="CircleAvatar"){
+    m=code.match(/'([\w./-]{2,30}\.(?:jpg|png|jpeg|webp))'/);
+    if(m)return m[1].split("/").pop();
+    m=code.match(/Text\(\s*'([^']{1,10})'/);return m?"'"+m[1]+"'":"";
+  }
+  if(/TextField|TextFormField|SearchBar/.test(node.name)){
+    m=code.match(/hintText:\s*'([^']{1,26})'/);return m?"hint '"+m[1]+"'":"";
+  }
+  if(/AppBar|ListTile|ElevatedButton|OutlinedButton|TextButton|FilledButton|Tab$|Chip/.test(node.name)){
+    m=code.match(/Text\(\s*'([^']{1,26})'/);return m?"'"+m[1]+"'":"";
+  }
+  return "";
+}
 function tdTreeHtml(key,selectedId){
   var rows=[];
   (function walk(node,depth){
+    var idn=tdNodeIdentity(node);
     rows.push('<button type="button" data-td-node="'+esc(node.id)+'"'+
      (node.id===selectedId?' class="on"':"")+
-     ' style="padding-left:'+(10+Math.min(depth,9)*14)+'px">'+esc(node.name)+'</button>');
+     ' style="--d:'+Math.min(depth,9)+'"><span class="td-tree-name">'+
+     esc(node.name)+"</span>"+
+     (idn?'<span class="td-tree-id">'+esc(idn)+"</span>":"")+"</button>");
     (node.children||[]).forEach(function(ch){walk(ch,depth+1)});
   })(FF_TD.TEARDOWNS[key].root,0);
   return '<div class="td-tree-list" id="td-tree-list">'+rows.join("")+"</div>";
 }
+function tdWaTreeHtml(c){
+  var rows=WA_TREE.map(function(line){
+    var depth=Math.floor((line.length-line.trimStart().length)/2);
+    var on=line.trim().toLowerCase().indexOf(c.widget.split(" ")[0].toLowerCase())===0||
+      (state.tdSelected==="bubble-in"&&line.indexOf("incoming")>=0)||
+      (state.tdSelected==="bubble-out"&&line.indexOf("your bubble")>=0)||
+      (state.tdSelected==="date"&&line.indexOf("date chip")>=0)||
+      (state.tdSelected==="name"&&line.indexOf("Column (name")>=0)||
+      (state.tdSelected==="composer"&&line.indexOf("TextField")>=0)||
+      (state.tdSelected==="send"&&line.indexOf("FloatingActionButton")>=0);
+    return '<div class="td-tree-row'+(on?" on":"")+'" style="--d:'+depth+
+     '"><span class="td-tree-name">'+esc(line.trim())+"</span></div>";
+  }).join("");
+  return '<div class="td-tree-list">'+rows+"</div>";
+}
+/* Upar wali raah: shabd kabhi na toote, lambi raah beech se chhoti. */
+function tdCrumbHtml(names){
+  var items=names.slice();
+  if(items.length>3)items=[items[0],"…"].concat(items.slice(-2));
+  return '<p class="td-crumb">'+items.map(function(n){
+    return '<span class="td-crumb-item">'+esc(n)+"</span>";
+  }).join('<span class="td-crumb-sep" aria-hidden="true">›</span>')+"</p>";
+}
+/* Panel ke teen hisse: Samjho / Code / Tree. */
+function tdPanelTabsHtml(){
+  var tabs=[["samjho","Samjho"],["code","Code"],["tree","Tree"]];
+  return '<div class="td-panel-tabs" role="tablist" aria-label="Detail ke hisse">'+
+   tabs.map(function(t){
+     return '<button type="button" role="tab" data-td-panel-tab="'+t[0]+'"'+
+      ' aria-selected="'+(state.tdTab===t[0])+'"'+
+      (state.tdTab===t[0]?' class="active"':"")+">"+t[1]+"</button>";
+   }).join("")+"</div>";
+}
+function tdPane(name,inner){
+  return '<div class="td-tabpane" data-td-pane="'+name+'"'+
+   (state.tdTab===name?"":" hidden")+">"+inner+"</div>";
+}
 
-/* Part navigation: Previous / Next cycle the same inspectable parts,
-   with a visible "Part x of y" count in the panel head. */
+/* Part navigation: Previous / Next inspectable parts ke beech chalte
+   hain, panel head me "Part x of y" dikhta hai. Part 1 par Previous
+   band, aakhri par Next band — gol-gol nahi ghoomta. */
 function tdPartInfo(){
   if(state.tdApp==="WhatsApp"&&state.tdScreen==="whatsapp"){
     var keys=Object.keys(WA_COMPONENTS);
@@ -2586,24 +2851,26 @@ function tdPartHeadHtml(){
   var info=tdPartInfo();
   var count=info?'<span class="td-part-count">Part '+(info.idx+1)+
     " of "+info.parts.length+"</span>":"";
+  var prevOff=!info||info.idx<=0, nextOff=!info||info.idx>=info.parts.length-1;
   return '<div class="td-panel-head">'+count+
    '<button type="button" class="td-prev-part" id="td-prev-part" '+
-   'aria-label="Previous part">\u2190 Previous</button>'+
+   (prevOff?"disabled ":"")+'aria-label="Previous part">\u2190 Previous</button>'+
    '<button type="button" class="td-next-part" id="td-next-part" '+
-   'aria-label="Next part">Next part \u2192</button>'+
+   (nextOff?"disabled ":"")+'aria-label="Next part">Next part \u2192</button>'+
    '<button type="button" class="td-close" id="td-close" aria-label="Close panel">✕</button></div>';
 }
 function tdPanelHtml(app,key){
   var item=FF_TD.TEARDOWNS[key],node=tdLiveNode(key);
-  var crumbs=FF_TD.tdPath(key,node.id).map(function(p){return esc(phaseName(p))})
-    .join("<span>›</span>");
+  var names=FF_TD.tdPath(key,node.id).map(function(p){return p.name});
   var use=[node.what,node.why].filter(Boolean).join(" ");
+  var props=tdPropsHtml(node);
   return tdPartHeadHtml()+
-   "<h2>"+esc(node.name)+'</h2><p class="td-crumb">'+crumbs+"</p>"+
-   "<h3>Where you will use it</h3><p>"+esc(use)+"</p>"+
-   tdPropsHtml(node)+
-   '<h3>Dart code</h3><pre class="code-block">'+highlightDart(node.code||"")+"</pre>"+
-   "<h3>Widget tree</h3>"+tdTreeHtml(key,node.id);
+   "<h2>"+esc(node.name)+"</h2>"+tdCrumbHtml(names)+tdPanelTabsHtml()+
+   tdPane("samjho","<h3>Where you will use it</h3><p>"+esc(use)+"</p>"+
+     (props||'<p class="td-note">Is hisse ki koi khaas setting nahi hai — '+
+       "Code tab me poora code dekho.</p>"))+
+   tdPane("code",'<pre class="code-block">'+highlightDart(node.code||"")+"</pre>")+
+   tdPane("tree",tdTreeHtml(key,node.id));
 }
 function viewTeardown(app){
   if(!TD_SCREENS[app])return '<div class="page-head"><h1>Teardown not found</h1></div>'+
@@ -2611,6 +2878,7 @@ function viewTeardown(app){
   var screens=TD_SCREENS[app];
   if(state.tdApp!==app){
     state.tdApp=app;state.tdScreen=screens[0][0];state.tdNode=null;state.tdSheet=false;
+    state.tdSelected="appbar";state.tdInstance="";state.tdTab="samjho";
     if(window.FF_TD){FF_TD.setGallery(false);FF_TD.setNetflixTab("episodes")}
   }
   if(!screens.some(function(s){return s[0]===state.tdScreen}))
@@ -2620,31 +2888,21 @@ function viewTeardown(app){
   var head='<div class="td-slimbar"><a class="back-link td-back" href="#/teardowns" aria-label="Back to all teardowns" title="All teardowns"><span aria-hidden="true">←</span><span class="td-back-label">All teardowns</span></a>'+
    '<div class="p-headrow"><h1>'+esc(app)+' teardown</h1>'+
    '<span class="pill">'+esc(TD_CATEGORIES[app]||"App")+"</span>"+
-   (screens.length<2?'<span class="pill neutral">'+esc(meta[1])+" · "+meta[2]+" widgets</span>":"")+
+   (screens.length<2?'<span class="pill neutral">'+esc(meta[1])+"</span>":"")+
    '<div class="p-head-actions"><span class="td-hint" style="margin:0">'+
    "Tap any part of the phone</span></div></div>"+tdScreenTabs(app)+"</div>";
   if(app==="WhatsApp"&&key==="whatsapp"){
     var c=WA_COMPONENTS[state.tdSelected];
-    var tree=WA_TREE.map(function(line){
-      var on=line.trim().toLowerCase().indexOf(c.widget.split(" ")[0].toLowerCase())===0||
-        (state.tdSelected==="bubble-in"&&line.indexOf("incoming")>=0)||
-        (state.tdSelected==="bubble-out"&&line.indexOf("your bubble")>=0)||
-        (state.tdSelected==="date"&&line.indexOf("date chip")>=0)||
-        (state.tdSelected==="name"&&line.indexOf("Column (name")>=0)||
-        (state.tdSelected==="composer"&&line.indexOf("TextField")>=0)||
-        (state.tdSelected==="send"&&line.indexOf("FloatingActionButton")>=0);
-      return on?'<span class="on">'+esc(line)+"</span>":esc(line);
-    }).join("\n");
     return '<div class="p-wrap td-detail">'+head+
-     '<div class="td-cols"><div class="phone-wrap">'+waPhone()+"</div>"+
+     '<div class="td-cols"><div class="phone-wrap">'+waPhone()+tdMobileHintHtml()+"</div>"+
      '<div class="td-sheet-veil'+(state.tdSheet?" show":"")+'" id="td-sheet-veil" aria-hidden="true"></div>'+
      '<div class="td-panel'+(state.tdSheet?" sheet-open":"")+'" id="td-panel">'+
      tdPartHeadHtml()+
      "<h2>"+esc(c.title)+'</h2><div class="widget-name">'+esc(c.widget)+"</div>"+
-     "<h3>Where you will use it</h3><p>"+esc(c.use)+"</p>"+
-     '<h3>Dart code</h3><pre class="code-block">'+highlightDart(c.code)+"</pre>"+
-     '<h3>Widget tree</h3><div class="tree">'+tree+"</div>"+
-     '<p class="note" style="margin-top:12px">Path: '+esc(c.tree)+"</p>"+
+     tdCrumbHtml(c.tree.split(" > "))+tdPanelTabsHtml()+
+     tdPane("samjho","<h3>Where you will use it</h3><p>"+esc(c.use)+"</p>")+
+     tdPane("code",'<pre class="code-block">'+highlightDart(c.code)+"</pre>")+
+     tdPane("tree",tdWaTreeHtml(c))+
      "</div></div></div>";
   }
   if(!window.FF_TD){
@@ -2656,19 +2914,51 @@ function viewTeardown(app){
   return '<div class="p-wrap td-detail">'+head+
    '<div class="td-cols"><div class="phone-wrap">'+
    '<div class="phone td-live-phone"><div class="phone-screen td-live" id="td-live-screen">'+
-   FF_TD.tdPhone(key)+"</div></div></div>"+
+   FF_TD.tdPhone(key)+"</div></div>"+tdMobileHintHtml()+"</div>"+
    '<div class="td-sheet-veil'+(state.tdSheet?" show":"")+'" id="td-sheet-veil" aria-hidden="true"></div>'+
    '<div class="td-panel'+(state.tdSheet?" sheet-open":"")+'" id="td-panel">'+
    tdPanelHtml(app,key)+"</div></div></div>";
 }
+function tdMobileHintHtml(){
+  return '<p class="td-mobile-hint"><span class="td-hint-dot" aria-hidden="true"></span>'+
+   "Kisi hisse par tap karo</p>";
+}
 function tdApplyOutline(){
   var scr=$("#td-live-screen");if(!scr||!window.FF_TD)return;
   var node=tdLiveNode(state.tdScreen);
+  Array.prototype.forEach.call(scr.querySelectorAll(".td-sel-tag"),function(el){
+    el.remove()});
   Array.prototype.forEach.call(scr.querySelectorAll(".td-selected"),function(el){
     el.classList.remove("td-selected")});
-  Array.prototype.forEach.call(
-    scr.querySelectorAll('[data-node="'+node.id+'"]'),function(el){
-      el.classList.add("td-selected")});
+  var els=scr.querySelectorAll('[data-node="'+node.id+'"]');
+  Array.prototype.forEach.call(els,function(el){
+    el.classList.add("td-selected")});
+  /* Naam ka tag: bade hisse (Scaffold) par bhi saaf pata chale kya chuna. */
+  if(els.length){
+    var tag=document.createElement("span");
+    tag.className="td-sel-tag";tag.textContent=node.name;
+    /* Tag outline ke neeche chipka (upar scroll se kat jata tha);
+       neeche jagah na ho to upar, dono na ho to andar. */
+    var er=els[0].getBoundingClientRect(),sr=scr.getBoundingClientRect();
+    if(sr.bottom-er.bottom<30)
+      tag.style.top=(er.top-sr.top>46?"-11px":"4px");
+    els[0].appendChild(tag);
+  }
+}
+/* Mobile sheet aadhi unchai par rukti hai; chuna hissa uske upar
+   dikhta rahe, isliye page ko utna khiskaya jata hai. */
+function tdScrollSelectedIntoView(){
+  if(window.innerWidth>860||!state.tdSheet)return;
+  setTimeout(function(){
+    var el=document.querySelector(".td-live .td-selected,.td-tap.selected");
+    var panel=$("#td-panel");
+    if(!el||!panel)return;
+    var r=el.getBoundingClientRect();
+    var sheetTop=panel.getBoundingClientRect().top;
+    var want=Math.max(70,(sheetTop-r.height)/2);
+    if(r.top<64||r.bottom>sheetTop-8)
+      window.scrollBy({top:r.top-want,behavior:reducedMotion()?"auto":"smooth"});
+  },320);
 }
 function tdRefreshPanel(){
   var panel=$("#td-panel");
@@ -2702,6 +2992,7 @@ function tdSelectNode(id){
   }
   tdApplyOutline();
   tdRefreshPanel();
+  tdScrollSelectedIntoView();
 }
 function closeTdSheet(){
   var panel=$("#td-panel");
@@ -2713,16 +3004,19 @@ function closeTdSheet(){
     setTimeout(function(){if(!state.tdSheet)render()},280);
   return true;
 }
-/* B6: cycle inspectable parts (WhatsApp components / live hotspots). */
+/* Previous / Next inspectable parts ke beech chalte hain. Kinare par
+   ruk jate hain — Part 1 se aakhri par chhalang nahi. */
 function tdNextPart(dir){
   dir=dir<0?-1:1;
   if(state.tdApp==="WhatsApp"&&state.tdScreen==="whatsapp"){
     var keys=Object.keys(WA_COMPONENTS);
     var i=keys.indexOf(state.tdSelected);
-    state.tdSelected=keys[(i+dir+keys.length)%keys.length];
+    var ni=i+dir;
+    if(ni<0||ni>=keys.length)return;
+    state.tdSelected=keys[ni];
     state.tdInstance="";state.tdSheet=true;
     _tdSheetWasOpen=true;_tdPanelNext=true;
-    render();return;
+    render();tdScrollSelectedIntoView();return;
   }
   if(!window.FF_TD||!FF_TD.TEARDOWNS[state.tdScreen])return;
   var item=FF_TD.TEARDOWNS[state.tdScreen];
@@ -2731,7 +3025,9 @@ function tdNextPart(dir){
   if(!parts.length)return;
   var cur=tdLiveNode(state.tdScreen).id;
   var j=parts.indexOf(cur);
-  tdSelectNode(parts[(j+dir+parts.length)%parts.length]);
+  var nj=(j<0?0:j)+dir;
+  if(nj<0||nj>=parts.length)return;
+  tdSelectNode(parts[nj]);
 }
 function bindTdPanel(){
   var nextPart=$("#td-next-part");
@@ -2767,6 +3063,16 @@ function bindTdPanel(){
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-td-node]"),function(b){
     b.onclick=function(){tdSelectNode(b.getAttribute("data-td-node"))}});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-td-panel-tab]"),function(b){
+    b.onclick=function(){
+      state.tdTab=b.getAttribute("data-td-panel-tab");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-td-panel-tab]"),
+        function(x){var on=x===b;x.classList.toggle("active",on);
+          x.setAttribute("aria-selected",on?"true":"false")});
+      Array.prototype.forEach.call(document.querySelectorAll("[data-td-pane]"),
+        function(x){x.hidden=x.getAttribute("data-td-pane")!==state.tdTab});
+      if(state.tdTab==="tree")tdScrollTree();
+    }});
 }
 function bindTdRegions(){
   var scr=$("#td-live-screen");if(!scr)return;
@@ -2786,7 +3092,8 @@ function bindTeardowns(){
       if(state.tdScreen===b.getAttribute("data-td-screen"))return;
       capturePill(b);_tdScreenNext=true;_tdPanelNext=true;
       state.tdScreen=b.getAttribute("data-td-screen");
-      state.tdNode=null;state.tdSheet=false;
+      state.tdNode=null;state.tdSheet=false;state.tdTab="samjho";
+      state.tdSelected="appbar";state.tdInstance="";
       if(window.FF_TD){FF_TD.setGallery(false);FF_TD.setNetflixTab("episodes")}
       render();
     }});
@@ -2798,7 +3105,7 @@ function bindTeardowns(){
       state.tdInstance=b.getAttribute("data-td-inst")||"";
       _tdSheetWasOpen=!!state.tdSheet;
       state.tdSheet=true;_tdPanelNext=true;
-      render();
+      render();tdScrollSelectedIntoView();
     }});
   if($("#td-loading")){
     ensureTeardowns().then(function(){

@@ -988,3 +988,40 @@
 .td-live .wa-dialog-delete,.td-live .wa-dialog-delete-me{ color: #d32f2f; }
 .td-live .sw-refresh{ display: flex; align-items: center; justify-content: center; height: 44px; flex: none; }
 .td-live .sw-refresh-spinner{ display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bg-elev); color: #fc8019; font-size: 16px; font-weight: 800; box-shadow: 0 2px 8px rgba(0, 0, 0, .2); }
+
+/* ===== Teardown audit fixes 1798360000 (phone mock ke andar) ===== */
+/* 3. Saaf hari outline + naam tag, bade hisse par bhi dikhe */
+.td-live .td-region.td-selected{outline:3px solid #1F883D;outline-offset:-3px;z-index:9}
+[data-theme="dark"] .td-live .td-region.td-selected{outline-color:#3FB950}
+.td-live .td-sel-tag{position:absolute;top:4px;left:4px;z-index:30;
+  pointer-events:none;max-width:calc(100% - 8px);overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;background:#1F883D;color:#fff;
+  font-size:11px;font-weight:700;line-height:1.4;padding:2px 8px;
+  border-radius:6px;font-family:"IBM Plex Sans",sans-serif;letter-spacing:.01em}
+/* 15. Calculator: display upar, keys poori bachi jagah, khaali aadha phone nahi */
+.td-live .calc-display{flex:none;padding:24px 4px 16px;justify-content:flex-start}
+.td-live .calc-keys{flex:1;min-height:0;grid-template-rows:repeat(5,1fr)}
+.td-live .calc-key{aspect-ratio:auto;min-height:0}
+.td-live .calc-keybtn{border-radius:26px}
+/* 16. Instagram grid shaant rang, asal-jaisi halki tasveer feeling */
+.td-live .ig-scroll{background:#fff}
+.td-live .ig-grid{gap:2px;padding:2px;background:#fff}
+.td-live .ig-photo{border-radius:0}
+.td-live .ig-photo::before{inset:16% 18%;background:rgba(255,255,255,.10)}
+.td-live .ig-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;
+  height:38%;background:linear-gradient(transparent,rgba(0,0,0,.14))}
+.td-live .ig-ring{background:linear-gradient(145deg,#d9a05b,#c96f8a 57%,#8a7bb8)}
+.td-live .ig-story i{border-color:#d8a7b8;
+  background:linear-gradient(135deg,#e9d8c3,#d9a7b8,#a79bc4)}
+/* 9. Tablet grey patti ka jadd: ig-scroll ka grey rang header ke upar
+   dikhta tha jab screen unchai zyada mili — scroll safed, bar chipka */
+.td-live .ig-bar{position:sticky;top:0;z-index:5}
+/* 9 asli jadd: page wala main{padding:54px} phone ke andar wale
+   <main> (ig-scroll waghera) par bhi lag raha tha, tablet par wahi
+   khaali grey patti thi. Phone mock ke andar page padding kabhi nahi. */
+.td-live main{padding:0!important;margin:0!important}
+/* Tap ki jadd: reduced-motion wala .td-region::after poori screen
+   dhak kar har tap sabse bade hisse (Scaffold) ko de deta tha. */
+.td-live .td-region:not(.ig-photo)::after{content:none!important}
+.td-live .td-sel-tag{top:-11px}
+.td-live .td-sel-tag{top:calc(100% + 4px)}
