@@ -18,22 +18,29 @@
 /* FF self-update: heals stale CDN/browser copies of this page.
    BUILT is stamped at build time; version.json always carries the newest. */
 (function(){
-  var BUILT='1798450000';
+  var BUILT='1798460000';
   try{
     var q=new URLSearchParams(location.search);
-    if(q.has('_v')) history.replaceState(null,'',location.pathname+location.hash);
+    if(q.has('_v')||q.has('_t')) history.replaceState(null,'',location.pathname+location.hash);
     fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-      if(!j||!j.v||String(j.v)===BUILT) return;
+      if(!j||!j.v) return;
       var v=String(j.v);
-      if(sessionStorage.getItem('ff_try')===v){
+      if(v===BUILT){ sessionStorage.removeItem('ff_try'); return; }
+      /* Retry up to 3 times, each on a never-cached URL. One try is not
+         enough: the first redirect can still land on a stale edge/browser
+         copy, and giving up there left users stuck on the old page. */
+      var parts=(sessionStorage.getItem('ff_try')||'').split(':');
+      var tries=(parts[0]===v)?(parseInt(parts[1],10)||0):0;
+      if(tries>=3){
         var d=document.createElement('div');
         d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#0a1828;color:#fff;padding:12px 16px;border-radius:6px;font:600 14px system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)';
         d.textContent='A new version of FlutterForward is available — please refresh this page.';
         document.body.appendChild(d);
         return;
       }
-      sessionStorage.setItem('ff_try',v);
-      var u=new URL(location.href); u.searchParams.set('_v',v); location.replace(u.toString());
+      sessionStorage.setItem('ff_try',v+':'+(tries+1));
+      var u=new URL(location.href); u.searchParams.set('_v',v);
+      u.searchParams.set('_t',Date.now()); location.replace(u.toString());
     }).catch(function(){});
   }catch(e){}
 })();
@@ -69,7 +76,7 @@ html{background:#F6F8FA}body{margin:0;font-family:"IBM Plex Sans",-apple-system,
 html[data-theme="dark"]{background:#0D1117}html[data-theme="dark"] body{color:#eceef2}
 html[data-theme="light"]{background:#F6F8FA}html[data-theme="light"] body{color:#17191e}
 </style>
-<link rel="stylesheet" href="styles.css?v=1798450000">
+<link rel="stylesheet" href="styles.css?v=1798460000">
 <script>
 /* Font gate: page stays blank until IBM Plex is ready, so text never
    paints in a fallback font and then swaps. Max wait 1.5s. */
@@ -128,6 +135,6 @@ html[data-theme="light"]{background:#F6F8FA}html[data-theme="light"] body{color:
 <div class="modal-veil" id="modal-veil"><div class="modal" id="modal-box" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <noscript><div style="min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif"><div style="text-align:center;padding:32px;max-width:420px"><div style="font-size:17px;font-weight:700;margin-bottom:10px">JavaScript is disabled</div><div style="font-size:14px;line-height:1.6">FlutterForward needs JavaScript to run. Please open this site in a browser like Chrome with JavaScript enabled.</div></div></div></noscript>
-<script defer src="app.js?v=1798450000"></script>
+<script defer src="app.js?v=1798460000"></script>
 </body>
 </html>
