@@ -4756,3 +4756,8 @@ html[data-theme="dark"] .gh-closing-in{background:#161b22;border-color:var(--lin
   .gh-hero{padding-top:24px}
   .gh-stage{margin:0 -16px}
 }
+
+/* Launch audit 1798440000: teardown screen-tab labels were clipped on
+   desktop (equal flex basis 0 shrank long labels like "Now Playing").
+   Content-sized basis keeps every label whole; tabs still share extra. */
+.td-screen-tabs .td-tab-btn{min-width:max-content}
