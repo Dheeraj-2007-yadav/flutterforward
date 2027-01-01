@@ -4702,7 +4702,9 @@ html[data-theme="dark"] .gh-closing-in{background:#161b22;border-color:var(--lin
   .gh-stage{padding:26px 0 10px;margin:0 -24px}
   .gh-phones{
     justify-content:flex-start;gap:14px;overflow-x:auto;overflow-y:hidden;
-    padding:18px 16px 22px;scroll-snap-type:x mandatory;
+    /* end padding = half the row minus half a phone (178px), so the
+       first and last screens can also sit exactly in the centre */
+    padding:18px calc(50% - 89px) 22px;scroll-snap-type:x mandatory;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
     mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
