@@ -6,7 +6,7 @@
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from data-teardowns.js/.css;
    data-core.js and Firebase also lazy-load off the first paint. Resources UI lives in this file. */
-var FF_V='1798460000';
+var FF_V='1798480000';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 /* Quiz meta inline so home/list/search render without data-core.js;
@@ -140,7 +140,7 @@ var state={
   lang:(_uiPrefs.lang==="hi"?"hi":"en"),
   theme:(_uiPrefs.theme==="dark"||_uiPrefs.theme==="light")?_uiPrefs.theme:
     ((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"),
-  lessonPage:0, tdSelected:"appbar", tdInstance:"", tdSheet:false, tdFilter:"All", tdTab:"understand", resFilter:"All", resQuery:"",
+  lessonPage:0, tdSelected:"appbar", tdInstance:"", tdSheet:false, tdFilter:"All", resFilter:"All", resQuery:"",
   tdApp:null, tdScreen:null, tdNode:null,
   quiz:null, authMode:"login", authError:"", authOk:""
 };
@@ -2400,28 +2400,36 @@ function viewTeardowns(){
 }
 var WA_COMPONENTS={
  "appbar":{title:"Top bar",widget:"AppBar inside Scaffold",tree:"Scaffold > AppBar",
-   use:"The bar at the top of almost every screen. In WhatsApp it holds the back arrow, photo, name and call buttons. Scaffold gives you this slot for free — you only fill it.",
+   what:"The bar at the top of almost every screen. In WhatsApp it holds the back arrow, photo, name and call buttons.",
+   why:"Scaffold gives you this slot for free — you only fill it.",
    code:"Scaffold(\n  appBar: AppBar(\n    title: Text('Alex'),\n    actions: [\n      IconButton(\n        icon: Icon(Icons.call),\n        onPressed: () {},\n      ),\n    ],\n  ),\n)"},
  "avatar":{title:"Contact photo",widget:"CircleAvatar",tree:"AppBar > Row > CircleAvatar",
-   use:"A round photo or initials. CircleAvatar is made for exactly this — profile pictures in chat lists, comments and headers. No manual clipping needed.",
+   what:"A round photo or initials.",
+   why:"CircleAvatar is made for exactly this — profile pictures in chat lists, comments and headers. No manual clipping needed.",
    code:"CircleAvatar(\n  radius: 19,\n  backgroundImage:\n      NetworkImage(photoUrl),\n)"},
  "name":{title:"Name and status",widget:"Column with two Text widgets",tree:"AppBar > Row > Column",
-   use:"Name on top, 'online' below it. Column stacks widgets vertically — this small two-line stack is the most common layout in real apps.",
+   what:"Name on top, 'online' below it.",
+   why:"Column stacks widgets vertically — this small two-line stack is the most common layout in real apps.",
    code:"Column(\n  crossAxisAlignment:\n      CrossAxisAlignment.start,\n  children: [\n    Text('Alex',\n        style: TextStyle(\n            fontWeight:\n                FontWeight.w600)),\n    Text('online',\n        style: TextStyle(fontSize: 12)),\n  ],\n)"},
  "date":{title:"Date chip",widget:"Container with rounded corners",tree:"Scaffold > body > Column > Container",
-   use:"The small 'Today' label between messages. A Container with padding, a background colour and rounded corners — the basic building block for chips, badges and cards.",
+   what:"The small 'Today' label between messages.",
+   why:"A Container with padding, a background colour and rounded corners — the basic building block for chips, badges and cards.",
    code:"Container(\n  padding: EdgeInsets.symmetric(\n      horizontal: 10, vertical: 4),\n  decoration: BoxDecoration(\n    color: Color(0xFFFDF3C6),\n    borderRadius:\n        BorderRadius.circular(8),\n  ),\n  child: Text('Today'),\n)"},
  "bubble-in":{title:"Incoming message",widget:"Align + Container",tree:"Scaffold > body > Column > Align (left)",
-   use:"Messages from the other person sit on the left in white. Align pushes the bubble to one side; the Container gives it colour, padding and the rounded shape.",
+   what:"Messages from the other person sit on the left in white.",
+   why:"Align pushes the bubble to one side; the Container gives it colour, padding and the rounded shape.",
    code:"Align(\n  alignment: Alignment.centerLeft,\n  child: Container(\n    padding: EdgeInsets.all(10),\n    decoration: BoxDecoration(\n      color: Colors.white,\n      borderRadius:\n          BorderRadius.circular(10),\n    ),\n    child: Text('See you tomorrow?'),\n  ),\n)"},
  "bubble-out":{title:"Your message",widget:"Align + Container",tree:"Scaffold > body > Column > Align (right)",
-   use:"Your messages sit on the right in green. Same widgets as the incoming bubble — only the alignment and colour change. One small widget, reused with different settings.",
+   what:"Your messages sit on the right in green.",
+   why:"Same widgets as the incoming bubble — only the alignment and colour change. One small widget, reused with different settings.",
    code:"Align(\n  alignment: Alignment.centerRight,\n  child: Container(\n    padding: EdgeInsets.all(10),\n    decoration: BoxDecoration(\n      color: Color(0xFFD9FDD3),\n      borderRadius:\n          BorderRadius.circular(10),\n    ),\n    child: Text('Yes, for sure.'),\n  ),\n)"},
  "composer":{title:"Message box",widget:"TextField inside a rounded Container",tree:"Scaffold > bottomNavigationBar > Row > TextField",
-   use:"Where you type. A TextField with no border, inside a white rounded box. Forms, search bars and comment boxes all start from this same widget.",
+   what:"Where you type. A TextField with no border, inside a white rounded box.",
+   why:"Forms, search bars and comment boxes all start from this same widget.",
    code:"Expanded(\n  child: TextField(\n    decoration: InputDecoration(\n      hintText: 'Message',\n      border: InputBorder.none,\n    ),\n  ),\n)"},
  "send":{title:"Send button",widget:"FloatingActionButton (small)",tree:"Scaffold > bottomNavigationBar > Row > FloatingActionButton",
-   use:"The round green button. FloatingActionButton is normally the big round button in a corner — here a smaller version sits beside the message box. Same widget, different size.",
+   what:"The round green button.",
+   why:"FloatingActionButton is normally the big round button in a corner — here a smaller version sits beside the message box. Same widget, different size.",
    code:"FloatingActionButton.small(\n  backgroundColor:\n      Color(0xFF00A884),\n  onPressed: sendMessage,\n  child: Icon(Icons.send),\n)"}
 };
 var WA_TREE=["MaterialApp","  Scaffold","    AppBar","      Row","        CircleAvatar","        Column (name, status)",
@@ -2523,12 +2531,12 @@ function tdPropsHtml(node){
   }catch(e){}
   props=props.slice(0,8);
   if(!props.length)return "";
-  return "<h3>Properties</h3><div class=\"td-props\">"+props.map(function(p){
-    var d=FF_TD.TD_PROP_DESCS[node.name+"."+p.name]||FF_TD.TD_PROP_DESCS[p.name]||
-      tdPropFallback(p.name);
+  return '<div class="td-props">'+props.map(function(p){
+    var d=(window.FF_TD&&FF_TD.TD_PROP_DESCS[node.name+"."+p.name])||
+      (window.FF_TD&&FF_TD.TD_PROP_DESCS[p.name])||tdPropFallback(p.name);
     var v=esc(p.value).replace(/([(\[{,.:)\]}])/g,"$1<wbr>");
-    return '<div class="td-prop"><span class="td-prop-name">'+esc(phaseName(p))+
-     ': <span class="td-val">'+v+"</span></span>"+
+    return '<div class="td-prop"><span class="td-prop-name"><b>'+
+     esc(p.name)+'</b>: <span class="td-val">'+v+"</span></span>"+
      (d?'<span class="td-prop-desc">'+esc(d)+"</span>":"")+"</div>";
   }).join("")+"</div>";
 }
@@ -2732,55 +2740,415 @@ function tdNodeIdentity(node){
   }
   return "";
 }
-function tdTreeHtml(key,selectedId){
-  var rows=[];
-  (function walk(node,depth){
-    var idn=tdNodeIdentity(node);
-    rows.push('<button type="button" data-td-node="'+esc(node.id)+'"'+
-     (node.id===selectedId?' class="on"':"")+
-     ' style="--d:'+Math.min(depth,9)+'"><span class="td-tree-name">'+
-     esc(node.name)+"</span>"+
-     (idn?'<span class="td-tree-id">'+esc(idn)+"</span>":"")+"</button>");
-    (node.children||[]).forEach(function(ch){walk(ch,depth+1)});
-  })(FF_TD.TEARDOWNS[key].root,0);
-  return '<div class="td-tree-list" id="td-tree-list">'+rows.join("")+"</div>";
+/* ---------- description box: ek flat panel, tabs nahi ----------
+   Demo ditto (flutterforward-teardown-description-demo.html):
+   GitHub-B language — 6px corners, hairline sections, label-left
+   jawab-right rows. Inside breadcrumb line NAHI hai (user ne
+   hatwayi). Kram: What it does -> Why it is used here ->
+   Properties -> Code -> Widget tree. Content purana hi hai. */
+function tdSec(title,inner,wide,count){
+  return '<section class="td-sec'+(wide?" td-sec-wide":"")+'"><h3>'+
+   title+(count?'<span class="td-sec-count">'+count+"</span>":"")+
+   "</h3><div>"+inner+"</div></section>";
 }
-function tdWaTreeHtml(c){
-  var rows=WA_TREE.map(function(line){
-    var depth=Math.floor((line.length-line.trimStart().length)/2);
-    var on=line.trim().toLowerCase().indexOf(c.widget.split(" ")[0].toLowerCase())===0||
-      (state.tdSelected==="bubble-in"&&line.indexOf("incoming")>=0)||
-      (state.tdSelected==="bubble-out"&&line.indexOf("your bubble")>=0)||
-      (state.tdSelected==="date"&&line.indexOf("date chip")>=0)||
-      (state.tdSelected==="name"&&line.indexOf("Column (name")>=0)||
-      (state.tdSelected==="composer"&&line.indexOf("TextField")>=0)||
-      (state.tdSelected==="send"&&line.indexOf("FloatingActionButton")>=0);
-    return '<div class="td-tree-row'+(on?" on":"")+'" style="--d:'+depth+
-     '"><span class="td-tree-name">'+esc(line.trim())+"</span></div>";
-  }).join("");
-  return '<div class="td-tree-list">'+rows+"</div>";
+function tdDescHtml(o){
+  var nProps=o.propsHtml
+    ?(o.propsHtml.match(/class="td-prop"/g)||[]).length:0;
+  return '<div class="td-title-row"><h2>'+esc(o.plain)+"</h2>"+
+   (o.widget&&o.widget!==o.plain
+     ?'<span class="td-widget-chip">'+esc(o.widget)+"</span>":"")+"</div>"+
+   tdSec("What it does",'<p class="td-what">'+esc(o.what)+"</p>")+
+   (o.why?tdSec("Why it is used here",
+     '<p class="td-why">'+esc(o.why)+"</p>"):"")+
+   tdSec("Properties",o.propsHtml||
+     '<p class="td-noprops">This part has no special settings \u2014 '+
+     "see the full code below.</p>",false,
+     nProps?nProps+(nProps===1?" setting":" settings"):"no settings")+
+   tdSec("Code",'<pre class="code-block">'+
+     highlightDart(o.code||"")+"</pre>",true)+
+   tdSec("Widget tree",
+     '<p class="td-treehint">How this screen is built, as a flowchart. '+
+     "<b>Follow the arrows down</b> \u2014 every box sits <b>inside</b> "+
+     "the box above it. Tap a box with <b>+</b> to open what is "+
+     "inside it. Pinch, or use <b>+</b> / <b>\u2212</b>, to zoom.</p>"+
+     '<div class="td-chart-wrap"><div class="td-chart" id="td-chart">'+
+     tdFlowChartHtml()+"</div>"+
+     '<div class="td-zoom" role="group" aria-label="Flowchart zoom">'+
+     '<button type="button" id="td-zoom-out" '+
+     'aria-label="Zoom out">\u2212</button>'+
+     '<button type="button" id="td-zoom-reset" class="td-zoom-pct" '+
+     'aria-label="Reset zoom to 100 percent">100%</button>'+
+     '<button type="button" id="td-zoom-in" '+
+     'aria-label="Zoom in">+</button></div></div>'+
+     '<div class="td-treefoot"><p id="td-tree-count"></p>'+
+     '<span class="td-treefoot-sp"></span>'+
+     '<button type="button" class="td-tree-all" id="td-tree-all">'+
+     "Show full tree</button></div>",true);
 }
-/* Upar wali raah: shabd kabhi na toote, lambi raah beech se chhoti. */
-function tdCrumbHtml(names){
-  var items=names.slice();
-  if(items.length>3)items=[items[0],"…"].concat(items.slice(-2));
-  return '<p class="td-crumb">'+items.map(function(n){
-    return '<span class="td-crumb-item">'+esc(n)+"</span>";
-  }).join('<span class="td-crumb-sep" aria-hidden="true">›</span>')+"</p>";
+
+/* ---------- widget tree as a flowchart ----------
+   Boxes upar se neeche, teer (arrow) neeche ki ore; har box apne
+   upar wale box ke andar hai. Default me sirf chune hisse tak ki
+   raah khuli hai, baaki branches "+N more inside" chip se band —
+   bheed nahi. "Show full tree" sab khol deta hai. Box tap = woh
+   hissa khulta hai (purana tree-tap behaviour); chip tap = sirf
+   branch khulti/band hoti hai, selection nahi badalta. */
+var _tdFlow=null; /* {sig,root,map,sel,total,expanded,opened,full} */
+function tdFlowNode(id,plain,widget,comp,children){
+  return {id:id,plain:plain,widget:widget,comp:comp||"",
+          children:children||[],parent:null,count:0};
 }
-/* Panel ke teen hisse: Samjho / Code / Tree. */
-function tdPanelTabsHtml(){
-  var tabs=[["understand","Understand"],["code","Code"],["tree","Tree"]];
-  return '<div class="td-panel-tabs" role="tablist" aria-label="Detail sections">'+
-   tabs.map(function(t){
-     return '<button type="button" role="tab" data-td-panel-tab="'+t[0]+'"'+
-      ' aria-selected="'+(state.tdTab===t[0])+'"'+
-      (state.tdTab===t[0]?' class="active"':"")+">"+t[1]+"</button>";
-   }).join("")+"</div>";
+function tdFlowFinish(root,selId,sig){
+  var map={},total=0;
+  (function walk(n,parent){
+    n.parent=parent;map[n.id]=n;total++;
+    n.count=n.children.reduce(function(a,c){return a+1+walk(c,n)},0);
+    return n.count;
+  })(root,null);
+  var expanded=new Set(),n=map[selId]||root;
+  var sel=n.id;
+  while(n){if(n.children.length)expanded.add(n.id);n=n.parent}
+  _tdFlow={sig:sig,root:root,map:map,sel:sel,total:total,
+           expanded:expanded,opened:new Set(),full:false,zoom:1,
+           flowW:0,flowH:0};
+  return _tdFlow;
 }
-function tdPane(name,inner){
-  return '<div class="td-tabpane" data-td-pane="'+name+'"'+
-   (state.tdTab===name?"":" hidden")+">"+inner+"</div>";
+function tdFlowForScreen(key,selId){
+  var sig="td:"+key+":"+selId;
+  if(_tdFlow&&_tdFlow.sig===sig)return _tdFlow;
+  function conv(node){
+    return tdFlowNode(node.id,tdPlainName(node),node.name,"",
+      (node.children||[]).map(conv));
+  }
+  return tdFlowFinish(conv(FF_TD.TEARDOWNS[key].root),selId,sig);
+}
+/* WhatsApp chat ka tree (WA_TREE wala hi content, flowchart roop me) */
+var WA_FLOW=["wa-scaffold","Whole screen","Scaffold","",[
+ ["wa-appbar","Top bar","AppBar","appbar",[
+  ["wa-row","Header row","Row","",[
+   ["wa-avatar","Contact photo","CircleAvatar","avatar",[]],
+   ["wa-name","Name and status","Column","name",[]]]]]],
+ ["wa-body","Screen body","Column","",[
+  ["wa-date","Date chip","Container","date",[]],
+  ["wa-bubble-in","Incoming message","Align","bubble-in",[]],
+  ["wa-bubble-out","Your message","Align","bubble-out",[]]]],
+ ["wa-bottom","Bottom bar","Row","",[
+  ["wa-composer","Message box","TextField","composer",[]],
+  ["wa-send","Send button","FloatingActionButton","send",[]]]]]];
+function tdFlowForWa(selComp){
+  var sig="wa:"+selComp;
+  if(_tdFlow&&_tdFlow.sig===sig)return _tdFlow;
+  function conv(r){
+    return tdFlowNode(r[0],r[1],r[2],r[3],(r[4]||[]).map(conv));
+  }
+  var root=conv(WA_FLOW),selId=root.id;
+  (function find(n){
+    if(n.comp===selComp)selId=n.id;
+    n.children.forEach(find);
+  })(root);
+  return tdFlowFinish(root,selId,sig);
+}
+function tdFlowVisibleKids(n){
+  var f=_tdFlow;
+  if(!f.expanded.has(n.id))return [];
+  if(f.full||f.opened.has(n.id))return n.children;
+  var path=[],x=f.map[f.sel];
+  while(x){path.push(x.id);x=x.parent}
+  return n.children.filter(function(c){return path.indexOf(c.id)>=0});
+}
+function tdFlowHiddenCount(n){
+  var vis=tdFlowVisibleKids(n);
+  return n.children.filter(function(c){return vis.indexOf(c)<0})
+    .reduce(function(a,c){return a+1+c.count},0);
+}
+function tdFlowIsAnc(id){
+  var x=_tdFlow.map[_tdFlow.sel];
+  while(x){if(x.id===id)return true;x=x.parent}
+  return false;
+}
+var TD_FLOW_BW=188,TD_FLOW_LEVEL=136,TD_FLOW_TOP=30,TD_FLOW_BOXH=86;
+function tdFlowChartHtml(){
+  var f=_tdFlow;if(!f)return "";
+  var anc=new Set(),n=f.map[f.sel];
+  while(n&&n.parent){anc.add(n.parent.id);n=n.parent}
+  var pos={};
+  (function layout(node,depth,left){
+    var kids=tdFlowVisibleKids(node),w;
+    if(!kids.length)w=TD_FLOW_BW;
+    else{
+      var x=left;w=0;
+      kids.forEach(function(c){var cw=layout(c,depth+1,x);x+=cw;w+=cw});
+    }
+    pos[node.id]={x:left+w/2,y:TD_FLOW_TOP+depth*TD_FLOW_LEVEL,depth:depth};
+    return w;
+  })(f.root,0,0);
+  var totalW=0,maxDepth=0;
+  Object.keys(pos).forEach(function(id){
+    totalW=Math.max(totalW,pos[id].x+TD_FLOW_BW/2);
+    maxDepth=Math.max(maxDepth,pos[id].depth);
+  });
+  var H=TD_FLOW_TOP+maxDepth*TD_FLOW_LEVEL+TD_FLOW_BOXH+34;
+  var wires="",boxes="";
+  (function walk(node){
+    var p=pos[node.id],kids=tdFlowVisibleKids(node);
+    if(kids.length){
+      var busY=p.y+TD_FLOW_BOXH+24;
+      var onPath=anc.has(node.id)||node.id===f.sel;
+      kids.forEach(function(c){
+        var cp=pos[c.id];
+        var on=onPath&&(anc.has(c.id)||c.id===f.sel);
+        var cls=on?" onpath":"";
+        if(kids.length===1)
+          wires+='<path class="td-wire'+cls+'" d="M'+p.x+" "+
+            (p.y+TD_FLOW_BOXH)+" V"+(cp.y-7)+'"/>';
+        else
+          wires+='<path class="td-wire'+cls+'" d="M'+cp.x+" "+busY+
+            " V"+(cp.y-7)+'"/>';
+        wires+='<path class="td-ahead'+cls+'" d="M'+(cp.x-5)+" "+
+          (cp.y-8)+" L"+(cp.x+5)+" "+(cp.y-8)+" L"+cp.x+" "+cp.y+' Z"/>';
+      });
+      if(kids.length>1){
+        var first=pos[kids[0].id].x,last=pos[kids[kids.length-1].id].x;
+        wires+='<path class="td-wire'+(onPath?" onpath":"")+'" d="M'+p.x+
+          " "+(p.y+TD_FLOW_BOXH)+" V"+busY+" M"+first+" "+busY+
+          " H"+last+'"/>';
+      }
+    }
+    var isSel=node.id===f.sel,isAnc=anc.has(node.id);
+    var has=node.children.length>0,open=f.expanded.has(node.id);
+    boxes+='<div class="td-fbox'+(isSel?" on":isAnc?" anc":"")+
+      (node===f.root?" root":"")+'" role="button" tabindex="0"'+
+      ' data-td-box="'+esc(node.id)+'"'+
+      (node.comp?' data-td-comp="'+esc(node.comp)+'"':"")+
+      ' aria-label="'+esc(node.plain)+", "+esc(node.widget)+
+      (isSel?", selected part":"")+'"'+
+      ' style="left:'+p.x+"px;top:"+p.y+'px">';
+    if(isSel)boxes+='<span class="td-here">You are here</span>';
+    boxes+='<span class="td-fp">'+esc(node.plain)+"</span>"+
+      '<span class="td-fw">'+esc(node.widget)+"</span>";
+    if(has){
+      var hid=tdFlowHiddenCount(node);
+      var chip=hid>0?hid+" more inside +"
+        :f.opened.has(node.id)?"\u2212 close"
+        :!open?node.count+" inside +":null;
+      if(chip)boxes+='<span class="td-fcount" data-td-chip="'+
+        esc(node.id)+'">'+chip+"</span>";
+    }
+    boxes+="</div>";
+    kids.forEach(walk);
+  })(f.root);
+  f.flowW=totalW;f.flowH=H;
+  var z=f.zoom||1;
+  return '<div class="td-flow-scale" style="width:'+(totalW*z)+
+    "px;height:"+(H*z)+'px">'+
+    '<div class="td-flow" style="width:'+totalW+"px;height:"+H+
+    "px;transform:scale("+z+')">'+
+    '<svg width="'+totalW+'" height="'+H+'" aria-hidden="true">'+
+    wires+"</svg>"+boxes+"</div></div>";
+}
+function tdFlowScrollToSel(){
+  var chart=$("#td-chart");if(!chart||!_tdFlow)return;
+  var on=chart.querySelector(".td-fbox.on");if(!on)return;
+  var z=_tdFlow.zoom||1;
+  var offX=Math.max(0,(chart.clientWidth-_tdFlow.flowW*z)/2);
+  chart.scrollLeft=Math.max(0,
+    offX+(on.offsetLeft+on.offsetWidth/2)*z-chart.clientWidth/2);
+  chart.scrollTop=Math.max(0,
+    (on.offsetTop+on.offsetHeight/2)*z-chart.clientHeight/2);
+}
+function tdFlowPaint(keepScroll){
+  var chart=$("#td-chart");if(!chart||!_tdFlow)return;
+  var sl=chart.scrollLeft,st=chart.scrollTop;
+  chart.innerHTML=tdFlowChartHtml();
+  bindTdFlow(chart);
+  var cnt=$("#td-tree-count"),btn=$("#td-tree-all");
+  if(cnt)cnt.textContent=_tdFlow.full
+    ?"Full tree \u2014 all "+_tdFlow.total+" widgets open."
+    :"Showing the path to this part \u2014 tap a box to open the rest inside it.";
+  if(btn)btn.textContent=_tdFlow.full
+    ?"Back to focused flowchart":"Show full tree";
+  bindTdZoom(chart);
+  tdZoomLabel();
+  if(keepScroll){chart.scrollLeft=sl;chart.scrollTop=st}
+  else tdFlowScrollToSel();
+}
+
+/* ---------- flowchart zoom: pinch + buttons + ctrl-wheel ----------
+   Zoom transform scale se hai — box/text hamesha saaf (vector),
+   kata/dhundla nahi. Drag se pan (mouse + ungli), kinare par
+   sheet/panel scroll aage badhta hai taaki scroll fase nahi.
+   % button = 100% reset + chune hisse par wapas. */
+var TD_ZOOM_MIN=0.4,TD_ZOOM_MAX=2.5;
+function tdZoomLabel(){
+  var f=_tdFlow;if(!f)return;
+  var z=f.zoom||1,pct=$("#td-zoom-reset"),
+      zin=$("#td-zoom-in"),zout=$("#td-zoom-out");
+  if(pct)pct.textContent=Math.round(z*100)+"%";
+  if(zin)zin.disabled=z>=TD_ZOOM_MAX-0.001;
+  if(zout)zout.disabled=z<=TD_ZOOM_MIN+0.001;
+}
+/* anchor: chart ke andar screen point (px) jo zoom ke baad wahi
+   jagah par rahe. Na diya ho to chart ka centre. */
+function tdZoomApply(z,anchorX,anchorY){
+  var f=_tdFlow,chart=$("#td-chart");
+  if(!f||!chart)return;
+  z=Math.max(TD_ZOOM_MIN,Math.min(TD_ZOOM_MAX,z));
+  var old=f.zoom||1;
+  if(Math.abs(z-old)<0.0005){tdZoomLabel();return}
+  if(anchorX==null){anchorX=chart.clientWidth/2;anchorY=chart.clientHeight/2}
+  var offOld=Math.max(0,(chart.clientWidth-f.flowW*old)/2);
+  var cx=(chart.scrollLeft+anchorX-offOld)/old;
+  var cy=(chart.scrollTop+anchorY)/old;
+  f.zoom=z;
+  var scale=chart.querySelector(".td-flow-scale"),
+      flow=chart.querySelector(".td-flow");
+  if(scale){scale.style.width=(f.flowW*z)+"px";
+            scale.style.height=(f.flowH*z)+"px"}
+  if(flow)flow.style.transform="scale("+z+")";
+  var offNew=Math.max(0,(chart.clientWidth-f.flowW*z)/2);
+  chart.scrollLeft=Math.max(0,offNew+cx*z-anchorX);
+  chart.scrollTop=Math.max(0,cy*z-anchorY);
+  tdZoomLabel();
+}
+function bindTdZoom(chart){
+  var zin=$("#td-zoom-in"),zout=$("#td-zoom-out"),pct=$("#td-zoom-reset");
+  if(zin)zin.onclick=function(){tdZoomApply((_tdFlow.zoom||1)*1.25)};
+  if(zout)zout.onclick=function(){tdZoomApply((_tdFlow.zoom||1)/1.25)};
+  if(pct)pct.onclick=function(){tdZoomApply(1);tdFlowScrollToSel()};
+  if(chart.dataset.zoomBound)return;
+  chart.dataset.zoomBound="1";
+  chart.addEventListener("wheel",function(e){
+    if(!e.ctrlKey&&!e.metaKey)return; /* aam wheel = scroll hi rahe */
+    e.preventDefault();
+    var r=chart.getBoundingClientRect();
+    tdZoomApply((_tdFlow.zoom||1)*Math.exp(-e.deltaY*0.01),
+      e.clientX-r.left,e.clientY-r.top);
+  },{passive:false});
+  var pts=new Map(),drag=null,pinch=null,moved=false;
+  chart.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY,type:e.pointerType});
+    try{(e.target||chart).setPointerCapture(e.pointerId)}catch(err){} /* capture target par: box/chip click chart par na jaye */
+    if(pts.size===1){
+      drag={x:e.clientX,y:e.clientY,type:e.pointerType};
+      moved=false;
+    }else if(pts.size===2){
+      var a=Array.from(pts.values());
+      var r=chart.getBoundingClientRect();
+      pinch={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),
+             z:_tdFlow.zoom||1,
+             mx:(a[0].x+a[1].x)/2-r.left,my:(a[0].y+a[1].y)/2-r.top};
+      drag=null;moved=true; /* pinch ke baad click na chale */
+    }
+    chart.classList.add("td-dragging");
+  });
+  chart.addEventListener("pointermove",function(e){
+    if(!pts.has(e.pointerId))return;
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY,type:e.pointerType});
+    if(pinch&&pts.size>=2){
+      var a=Array.from(pts.values());
+      var d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+      if(pinch.d>0)tdZoomApply(pinch.z*d/pinch.d,pinch.mx,pinch.my);
+      return;
+    }
+    if(!drag)return;
+    var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(Math.abs(dx)+Math.abs(dy)>2){
+      if(Math.hypot(e.clientX-(drag.sx==null?drag.x:drag.sx),
+                    e.clientY-(drag.sy==null?drag.y:drag.sy))>6)
+        moved=true;
+      var before=chart.scrollTop;
+      chart.scrollLeft-=dx;chart.scrollTop-=dy;
+      /* chart kinare par hai to sheet/panel scroll aage badhe
+         (sirf ungli/pen — mouse drag sirf chart ghumaye) */
+      if(drag.type!=="mouse"){
+        var rem=(-dy)-(chart.scrollTop-before);
+        if(rem){
+          var panel=chart.closest?chart.closest(".td-panel"):null;
+          if(panel)panel.scrollTop+=rem;
+        }
+      }
+      if(drag.sx==null){drag.sx=drag.x;drag.sy=drag.y}
+      drag.x=e.clientX;drag.y=e.clientY;
+    }
+  });
+  function endPt(e){
+    pts.delete(e.pointerId);
+    if(pts.size<2)pinch=null;
+    if(pts.size===0){drag=null;chart.classList.remove("td-dragging")}
+    else if(pts.size===1){
+      var a=Array.from(pts.values())[0];
+      drag={x:a.x,y:a.y,sx:a.x,sy:a.y,type:a.type};
+    }
+  }
+  chart.addEventListener("pointerup",endPt);
+  chart.addEventListener("pointercancel",endPt);
+  /* drag/pinch ke baad box click na khule */
+  chart.addEventListener("click",function(e){
+    if(moved){moved=false;e.preventDefault();e.stopPropagation()}
+  },true);
+  chart.addEventListener("dblclick",function(e){
+    if(e.target.closest&&e.target.closest(".td-fbox"))return;
+    var r=chart.getBoundingClientRect();
+    tdZoomApply((_tdFlow.zoom||1)>1.05?1:1.6,
+      e.clientX-r.left,e.clientY-r.top);
+  });
+}
+function tdFlowToggle(id){
+  var f=_tdFlow;if(!f||!f.map[id])return;
+  if(f.opened.has(id)){
+    f.opened.delete(id);
+    if(id!==f.sel&&!tdFlowIsAnc(id))f.expanded.delete(id);
+  }else{f.opened.add(id);f.expanded.add(id)}
+  tdFlowPaint(true);
+}
+function bindTdFlow(root){
+  Array.prototype.forEach.call(root.querySelectorAll("[data-td-chip]"),
+    function(c){
+      c.onclick=function(e){
+        e.stopPropagation();tdFlowToggle(c.getAttribute("data-td-chip"));
+      };
+    });
+  Array.prototype.forEach.call(root.querySelectorAll("[data-td-box]"),
+    function(b){
+      function go(){
+        var comp=b.getAttribute("data-td-comp");
+        if(comp){
+          if(comp===state.tdSelected)return;
+          state.tdSelected=comp;
+          state.tdInstance=comp==="bubble-in"?"in1":
+            comp==="bubble-out"?"out1":"";
+          _tdSheetWasOpen=!!state.tdSheet;
+          state.tdSheet=true;_tdPanelNext=true;
+          render();tdScrollSelectedIntoView();return;
+        }
+        var id=b.getAttribute("data-td-box");
+        if(_tdFlow&&_tdFlow.sig.indexOf("wa:")===0){tdFlowToggle(id);return}
+        if(id!==state.tdNode)tdSelectNode(id);
+      }
+      b.onclick=function(e){
+        if(e.target.closest&&e.target.closest("[data-td-chip]"))return;
+        go();
+      };
+      b.onkeydown=function(e){
+        if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}
+      };
+    });
+  var all=$("#td-tree-all");
+  if(all)all.onclick=function(){
+    var f=_tdFlow;if(!f)return;
+    if(f.full){
+      var sig=f.sig,z=f.zoom||1;_tdFlow=null;
+      if(sig.indexOf("wa:")===0)tdFlowForWa(state.tdSelected);
+      else tdFlowForScreen(state.tdScreen,state.tdNode||f.sel);
+      if(_tdFlow)_tdFlow.zoom=z;
+    }else{
+      f.full=true;
+      f.expanded=new Set(Object.keys(f.map).filter(function(id){
+        return f.map[id].children.length}));
+    }
+    tdFlowPaint(false);
+  };
 }
 
 /* Part navigation: Previous / Next inspectable parts ke beech chalte
@@ -2812,17 +3180,12 @@ function tdPartHeadHtml(){
    '<button type="button" class="td-close" id="td-close" aria-label="Close panel">✕</button></div>';
 }
 function tdPanelHtml(app,key){
-  var item=FF_TD.TEARDOWNS[key],node=tdLiveNode(key);
-  var names=FF_TD.tdPath(key,node.id).map(function(p){return p.name});
-  var use=[node.what,node.why].filter(Boolean).join(" ");
-  var props=tdPropsHtml(node);
-  return tdPartHeadHtml()+
-   "<h2>"+esc(node.name)+"</h2>"+tdCrumbHtml(names)+tdPanelTabsHtml()+
-   tdPane("understand","<h3>Where you will use it</h3><p>"+esc(use)+"</p>"+
-     (props||'<p class="td-note">This part has no special settings — '+
-       "see the full code in the Code tab.</p>"))+
-   tdPane("code",'<pre class="code-block">'+highlightDart(node.code||"")+"</pre>")+
-   tdPane("tree",tdTreeHtml(key,node.id));
+  var node=tdLiveNode(key);
+  tdFlowForScreen(key,node.id);
+  return tdPartHeadHtml()+tdDescHtml({
+    plain:tdPlainName(node),widget:node.name,
+    what:node.what||"",why:node.why||"",
+    propsHtml:tdPropsHtml(node),code:node.code||""});
 }
 function viewTeardown(app){
   if(!TD_SCREENS[app])return '<div class="page-head"><h1>Teardown not found</h1></div>'+
@@ -2830,7 +3193,7 @@ function viewTeardown(app){
   var screens=TD_SCREENS[app];
   if(state.tdApp!==app){
     state.tdApp=app;state.tdScreen=screens[0][0];state.tdNode=null;state.tdSheet=false;
-    state.tdSelected="appbar";state.tdInstance="";state.tdTab="understand";
+    state.tdSelected="appbar";state.tdInstance="";
     if(window.FF_TD){FF_TD.setGallery(false);FF_TD.setNetflixTab("episodes")}
   }
   if(!screens.some(function(s){return s[0]===state.tdScreen}))
@@ -2845,16 +3208,16 @@ function viewTeardown(app){
    "Tap any part of the phone</span></div></div>"+tdScreenTabs(app)+"</div>";
   if(app==="WhatsApp"&&key==="whatsapp"){
     var c=WA_COMPONENTS[state.tdSelected];
+    tdFlowForWa(state.tdSelected);
     return '<div class="p-wrap td-detail">'+head+
      '<div class="td-cols"><div class="phone-wrap">'+waPhone()+tdMobileHintHtml()+"</div>"+
      '<div class="td-sheet-veil'+(state.tdSheet?" show":"")+'" id="td-sheet-veil" aria-hidden="true"></div>'+
      '<div class="td-panel'+(state.tdSheet?" sheet-open":"")+'" id="td-panel">'+
-     tdPartHeadHtml()+
-     "<h2>"+esc(c.title)+'</h2><div class="widget-name">'+esc(c.widget)+"</div>"+
-     tdCrumbHtml(c.tree.split(" > "))+tdPanelTabsHtml()+
-     tdPane("understand","<h3>Where you will use it</h3><p>"+esc(c.use)+"</p>")+
-     tdPane("code",'<pre class="code-block">'+highlightDart(c.code)+"</pre>")+
-     tdPane("tree",tdWaTreeHtml(c))+
+     tdPartHeadHtml()+tdDescHtml({
+       plain:c.title,widget:c.widget,
+       what:c.what,why:c.why,
+       propsHtml:tdPropsHtml({name:c.widget.split(" ")[0],code:c.code}),
+       code:c.code})+
      "</div></div></div>";
   }
   if(!window.FF_TD){
@@ -3236,11 +3599,6 @@ function tdRefreshPanel(){
   var veil=$("#td-sheet-veil");
   if(veil)veil.classList.toggle("show",!!state.tdSheet);
   bindTdPanel();
-  tdScrollTree();
-}
-function tdScrollTree(){
-  var list=$("#td-tree-list"),on=list?list.querySelector(".on"):null;
-  if(list&&on)list.scrollTop=Math.max(0,on.offsetTop-list.offsetTop-list.clientHeight/2+14);
 }
 function tdSelectNode(id){
   state.tdNode=id;state.tdSheet=true;
@@ -3328,18 +3686,8 @@ function bindTdPanel(){
     panel.addEventListener("pointerup",endDrag);
     panel.addEventListener("pointercancel",endDrag);
   }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-td-node]"),function(b){
-    b.onclick=function(){tdSelectNode(b.getAttribute("data-td-node"))}});
-  Array.prototype.forEach.call(document.querySelectorAll("[data-td-panel-tab]"),function(b){
-    b.onclick=function(){
-      state.tdTab=b.getAttribute("data-td-panel-tab");
-      Array.prototype.forEach.call(document.querySelectorAll("[data-td-panel-tab]"),
-        function(x){var on=x===b;x.classList.toggle("active",on);
-          x.setAttribute("aria-selected",on?"true":"false")});
-      Array.prototype.forEach.call(document.querySelectorAll("[data-td-pane]"),
-        function(x){x.hidden=x.getAttribute("data-td-pane")!==state.tdTab});
-      if(state.tdTab==="tree")tdScrollTree();
-    }});
+  var chart=$("#td-chart");
+  if(chart)tdFlowPaint(false);
 }
 function bindTdRegions(){
   var scr=$("#td-live-screen");if(!scr)return;
@@ -3359,7 +3707,7 @@ function bindTeardowns(){
       if(state.tdScreen===b.getAttribute("data-td-screen"))return;
       capturePill(b);_tdScreenNext=true;_tdPanelNext=true;
       state.tdScreen=b.getAttribute("data-td-screen");
-      state.tdNode=null;state.tdSheet=false;state.tdTab="understand";
+      state.tdNode=null;state.tdSheet=false;
       state.tdSelected="appbar";state.tdInstance="";
       if(window.FF_TD){FF_TD.setGallery(false);FF_TD.setNetflixTab("episodes")}
       render();
@@ -3414,7 +3762,6 @@ function bindTeardowns(){
       }
     });
     bindTdPanel();
-    tdScrollTree();
   }else{
     bindTdPanel();
     var waScr2=tdCalloutScreen();

@@ -4827,3 +4827,174 @@ html[data-theme="dark"] .gh-closing-in{background:#161b22;border-color:var(--lin
     phone ka chuna hissa sheet ke upar laaya ja sake. */
  .td-detail:has(.td-panel.sheet-open){padding-bottom:54dvh}
 }
+
+/* ============================================================
+   1798480000: teardown description box — naya demo ditto
+   (flutterforward-teardown-description-demo.html): ek flat panel,
+   GitHub-B language, label-left sections, Inside line nahi,
+   flowchart 6px boxes + zoom controls. Tokens demo ke, site
+   vars par mapped (--row-line = demo --line2).
+   ============================================================ */
+/* panel + head */
+@media(min-width:861px){
+  .td-detail .td-panel{padding:0 20px 18px;border-radius:6px;
+    max-width:680px}
+  .td-detail .td-panel-head{position:sticky;top:0;z-index:3;
+    background:var(--surface);padding:14px 0 13px;margin:0;
+    border-bottom:1px solid var(--row-line);gap:8px;flex-wrap:nowrap}
+}
+.td-part-count{height:34px;padding:0 8px;font-size:12px;
+  font-weight:650;border-radius:6px}
+.td-prev-part,.td-next-part{min-width:0;padding:0 14px;
+  font-size:13.5px;font-weight:600;border-radius:6px}
+.td-prev-part{background:var(--surface)}
+.td-next-part{background:var(--green-btn);border-color:var(--green-btn)}
+.td-prev-part[disabled],.td-next-part[disabled]{opacity:.45}
+.td-close{border-radius:6px;background:var(--surface);
+  border:1px solid var(--line)}
+/* title */
+.td-title-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  margin-top:15px}
+.td-panel .td-title-row h2{margin:0;font-size:22px;line-height:1.25;
+  letter-spacing:-.01em}
+.td-widget-chip{font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+  font-weight:600;color:var(--green);background:var(--green-soft);
+  padding:3px 8px;border-radius:6px;overflow-wrap:anywhere}
+/* sections: label-left, jawab-right, hairline */
+.td-sec{display:grid;grid-template-columns:148px minmax(0,1fr);
+  gap:20px;padding:15px 0 16px;border-top:1px solid var(--row-line);
+  margin-top:15px}
+.td-sec>div{min-width:0}
+.td-sec-wide{display:block}
+.td-panel .td-sec h3{font-size:12px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+  margin:2px 0 0;line-height:1.45}
+.td-sec-wide h3{margin:0 0 10px}
+.td-sec-count{display:block;margin-top:5px;font-size:12px;
+  font-weight:500;letter-spacing:0;text-transform:none;
+  color:var(--faint)}
+.td-panel p.td-what{font-size:15.5px;line-height:1.55;margin:0;
+  font-weight:550;color:var(--ink);max-width:none}
+.td-panel p.td-why{font-size:14px;line-height:1.6;margin:0;
+  color:var(--muted);max-width:none}
+/* properties: flat rows, koi card/chip nahi */
+.td-panel .td-sec .td-props{display:flex;flex-direction:column;gap:0}
+.td-panel .td-sec .td-prop{background:none;border:0;border-radius:0;
+  padding:9px 0;border-top:1px solid var(--row-line)}
+.td-panel .td-sec .td-prop:first-child{border-top:0;padding-top:1px}
+.td-panel .td-sec .td-prop:last-child{padding-bottom:1px}
+.td-sec .td-prop-name{font-family:"IBM Plex Mono",monospace;
+  font-size:13px;line-height:1.55;font-weight:400;color:var(--ink);
+  overflow-wrap:anywhere}
+.td-sec .td-prop-name b{font-weight:650}
+.td-sec .td-prop-name .td-val{color:var(--green);font-weight:500}
+.td-sec .td-prop-desc{display:block;color:var(--muted);
+  font-size:13.5px;margin-top:2px;line-height:1.55}
+.td-panel p.td-noprops{color:var(--muted);font-size:14px;margin:0;
+  line-height:1.6;max-width:none}
+/* code: full-width flat dark block */
+.td-panel .td-sec .code-block{background:var(--code-bg);
+  border:1px solid var(--line);border-radius:6px;padding:13px 15px;
+  font-size:12.5px;line-height:1.7;margin:0;max-height:none;
+  max-width:100%;white-space:pre;overflow-x:auto;overflow-y:hidden}
+/* widget tree flowchart */
+.td-panel p.td-treehint{color:var(--muted);font-size:13px;
+  line-height:1.6;margin:0 0 11px;max-width:none}
+.td-treehint b{color:var(--ink)}
+.td-chart-wrap{position:relative}
+.td-chart{border:1px solid var(--line);border-radius:6px;
+  background:var(--bg);max-height:560px;overflow:auto;padding:0;
+  touch-action:none;cursor:grab;user-select:none;
+  -webkit-user-select:none;
+  scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
+.td-chart.td-dragging{cursor:grabbing}
+.td-chart::-webkit-scrollbar{width:8px;height:8px}
+.td-chart::-webkit-scrollbar-thumb{background:var(--muted);
+  border-radius:99px}
+.td-flow-scale{position:relative;margin:0 auto}
+.td-flow{position:absolute;left:0;top:0;transform-origin:0 0}
+.td-flow svg{position:absolute;left:0;top:0;overflow:visible}
+.td-flow .td-wire{fill:none;stroke:var(--faint);stroke-width:1.6}
+.td-flow .td-wire.onpath{stroke:var(--green-btn);stroke-width:2.2}
+.td-flow .td-ahead{fill:var(--faint)}
+.td-flow .td-ahead.onpath{fill:var(--green-btn)}
+.td-fbox{position:absolute;transform:translateX(-50%);width:168px;
+  height:86px;background:var(--surface);border:1px solid var(--line);
+  border-radius:6px;padding:8px 10px 7px;text-align:center;
+  cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1px;
+  user-select:none;-webkit-user-select:none}
+.td-fbox:hover{border-color:var(--faint)}
+.td-fbox:focus-visible{outline:2px solid var(--green-btn);
+  outline-offset:2px}
+.td-fbox .td-fp{font-weight:650;font-size:13.5px;line-height:1.25;
+  color:var(--ink);overflow-wrap:anywhere}
+.td-fbox .td-fw{font-family:"IBM Plex Mono",monospace;
+  font-size:10.5px;color:var(--faint);line-height:1.3;
+  overflow-wrap:anywhere}
+.td-fbox .td-fcount{margin-top:4px;font-size:11px;font-weight:650;
+  color:var(--muted);background:var(--tint);
+  border:1px solid var(--row-line);border-radius:6px;padding:1px 8px;
+  white-space:nowrap;cursor:pointer}
+.td-fbox .td-fcount:hover{border-color:var(--faint);color:var(--ink)}
+.td-fbox.anc{border-color:var(--green-btn)}
+.td-fbox.on{border:2px solid var(--green-btn);
+  background:var(--green-soft)}
+.td-fbox.on .td-fp{color:var(--green)}
+.td-fbox .td-here{position:absolute;top:-11px;left:50%;
+  transform:translateX(-50%);font-size:10.5px;font-weight:700;
+  color:#fff;background:var(--green-btn);border-radius:6px;
+  padding:2px 8px;white-space:nowrap}
+.td-fbox.root{border-radius:999px}
+.td-treefoot{display:flex;align-items:center;gap:10px;margin-top:11px;
+  flex-wrap:wrap}
+.td-treefoot-sp{flex:1}
+.td-panel .td-treefoot p{margin:0;color:var(--faint);font-size:12.5px;
+  max-width:none}
+.td-tree-all{height:34px;min-height:34px;padding:0 14px;
+  border:1px solid var(--line);border-radius:6px;
+  background:var(--surface);font-weight:600;font-size:13.5px;
+  color:var(--ink);cursor:pointer}
+.td-tree-all:hover{border-color:var(--faint)}
+/* zoom controls: chart ke upar-right, 34px, 6px, flat */
+.td-zoom{position:absolute;top:8px;right:8px;z-index:2;display:flex;
+  border:1px solid var(--line);border-radius:6px;
+  background:var(--surface);overflow:hidden}
+.td-zoom button{height:34px;min-height:34px;min-width:34px;
+  padding:0 8px;font-size:16px;font-weight:600;color:var(--ink);
+  background:var(--surface);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center}
+.td-zoom button+button{border-left:1px solid var(--row-line)}
+.td-zoom button:hover{background:var(--tint)}
+.td-zoom button:active{background:var(--tint)}
+.td-zoom button[disabled]{opacity:.38;cursor:default}
+.td-zoom .td-zoom-pct{min-width:56px;font-size:12.5px;
+  font-variant-numeric:tabular-nums}
+/* mobile: sheet + ek column sections (demo <=900) */
+@media(max-width:900px){
+  .td-sec{grid-template-columns:1fr;gap:7px;padding:14px 0 15px;
+    margin-top:14px}
+  .td-sec-count{display:inline;margin:0 0 0 7px}
+  .td-panel .td-title-row h2{font-size:20px}
+  .td-panel p.td-what{font-size:15px}
+  .td-chart{max-height:500px}
+  .td-fbox{width:150px}
+  .td-panel .td-sec .code-block{font-size:11.5px;padding:12px 13px}
+}
+@media(max-width:860px){
+  .td-panel{padding:0 16px
+    calc(16px + max(env(safe-area-inset-bottom,0px),
+      var(--bottom-padding,0px)))}
+  .td-panel-head{position:sticky;top:0;z-index:3;
+    background:var(--surface);padding:14px 0 13px;
+    border-bottom:1px solid var(--row-line)}
+  .td-panel-head .td-prev-part,.td-panel-head .td-next-part{
+    width:100%;padding:0 6px;font-size:12.5px;white-space:nowrap}
+}
+@media(max-width:400px){
+  .td-panel{padding-left:14px;padding-right:14px}
+  .td-panel-head{gap:6px}
+  .td-panel-head .td-prev-part,.td-panel-head .td-next-part{
+    font-size:11.5px;padding:0 3px}
+  .td-part-count{font-size:11px;padding:0 6px}
+}
