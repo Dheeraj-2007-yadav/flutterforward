@@ -4761,3 +4761,69 @@ html[data-theme="dark"] .gh-closing-in{background:#161b22;border-color:var(--lin
    desktop (equal flex basis 0 shrank long labels like "Now Playing").
    Content-sized basis keeps every label whole; tabs still share extra. */
 .td-screen-tabs .td-tab-btn{min-width:max-content}
+
+/* ============================================================
+   1798450000: teardown selection design B (user-picked demo
+   ditto) — callout pill + dotted leader line. Purani outline/tag
+   ki jagah overlay frame; tokens demo ke exact. Phone ke andar
+   ki app UI untouched; pill dono theme me kaala (demo jaisa).
+   ============================================================ */
+.td-detail .phone-screen{position:relative}
+.td-callout-overlay{position:absolute;inset:0;pointer-events:none;z-index:40;
+ --td-sel:#1f883d}
+[data-theme="dark"] .td-callout-overlay{--td-sel:#3fb950}
+.td-callout-overlay .td-dim{position:absolute;background:rgba(20,28,20,.07);
+ opacity:0;transition:opacity .2s ease}
+.td-callout-overlay.has-sel .td-dim{opacity:1}
+.td-callout-overlay .td-frame{position:absolute;border:2px solid var(--td-sel);
+ border-radius:7px;box-sizing:border-box;
+ box-shadow:0 0 0 1.5px rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.55);
+ opacity:0;transition:left .22s ease,top .22s ease,width .22s ease,
+ height .22s ease,opacity .15s ease}
+.td-callout-overlay .td-frame.show{opacity:1}
+.td-callout-overlay .td-leader{position:absolute;inset:0;width:100%;
+ height:100%;z-index:41;pointer-events:none;opacity:0;
+ transition:opacity .15s ease}
+.td-callout-overlay .td-leader.show{opacity:1}
+.td-callout-overlay .td-leader-line{stroke:var(--td-sel);stroke-width:2}
+.td-callout-overlay .td-leader-dot{fill:var(--td-sel);stroke:#fff;
+ stroke-width:2}
+.td-callout-overlay .td-callout{position:absolute;z-index:42;
+ transform:translateY(-3px);background:#1f2328;color:#fff;
+ border-radius:999px;padding:8px 14px 8px 11px;display:flex;
+ align-items:center;gap:8px;white-space:nowrap;font-size:12.5px;
+ font-weight:700;line-height:1.25;
+ font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",
+ Roboto,Helvetica,Arial,sans-serif;
+ box-shadow:0 6px 18px rgba(10,20,10,.30);opacity:0;pointer-events:none;
+ transition:left .22s ease,top .22s ease,opacity .15s ease,
+ transform .22s ease;max-width:calc(100% - 16px)}
+.td-callout-overlay .td-callout.show{opacity:1;transform:none}
+.td-callout-overlay .td-cdot{width:8px;height:8px;border-radius:50%;
+ background:#3fb950;flex:none}
+.td-callout-overlay .td-cwidget{font-family:"IBM Plex Mono",ui-monospace,
+ Menlo,monospace;font-size:11.5px;color:#b7c0c9;font-weight:600}
+/* Bahut lambe naam par pill thoda compact — naam phir bhi pura. */
+.td-callout-overlay .td-callout-compact{font-size:11.5px;
+ padding:7px 11px 7px 9px;gap:6px}
+.td-callout-overlay .td-callout-compact .td-cwidget{font-size:10.5px}
+.td-callout-overlay.td-no-anim .td-frame,
+.td-callout-overlay.td-no-anim .td-callout,
+.td-callout-overlay.td-no-anim .td-dim,
+.td-callout-overlay.td-no-anim .td-leader{transition:none}
+/* Purani selection outline/tag ab nahi — B frame hi selection hai.
+   .selected/.td-selected class sirf pehchan/scroll ke liye rehti hai. */
+#td-live-screen .td-selected{outline:none;animation:none}
+.td-tap.selected,.wa-avatar.selected,.wa-name-wrap.selected{
+ outline:none;animation:none}
+.td-sel-tag{display:none}
+@media (prefers-reduced-motion:reduce){
+ .td-callout-overlay .td-frame,.td-callout-overlay .td-callout,
+ .td-callout-overlay .td-dim,.td-callout-overlay .td-leader{
+  transition:none}
+}
+@media(max-width:860px){
+ /* Sheet aadhi unchai ki hai; page ko utni scroll jagah do taaki
+    phone ka chuna hissa sheet ke upar laaya ja sake. */
+ .td-detail:has(.td-panel.sheet-open){padding-bottom:54dvh}
+}
