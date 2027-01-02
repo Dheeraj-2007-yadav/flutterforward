@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(20.5 20.5) scale(0.92)" fill="none" stroke-linecap="butt" stroke-linejoin="round">
+    <style>
+      .main{stroke:#1F2328;stroke-width:54} .arr{fill:#1A7F37}
+      @media (prefers-color-scheme: dark){ .main{stroke:#E6EDF3} .arr{fill:#3ECF7A} }
+    </style>
+    <polygon class="arr" points="352,170 456,256 352,342 390,256"/>
+    <path class="main" d="M212 92 H182 C148 92 134 116 134 152 V198 C134 230 116 246 88 256 C116 266 134 282 134 314 V360 C134 396 148 420 182 420 H212"/>
+    <path class="main" d="M258 420 V338 C258 282 292 252 352 252"/>
+  </g>
+</svg>

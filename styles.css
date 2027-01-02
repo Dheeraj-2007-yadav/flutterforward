@@ -5187,3 +5187,14 @@ html[data-theme="dark"] .gh-closing-in{background:#161b22;border-color:var(--lin
 @media(max-width:400px){
  .td-detail .td-sheet-wrap{padding-left:14px;padding-right:14px}
 }
+
+/* Logo mark (background removed): transparent OG mark before wordmark.
+   Brace/stem follow ink via currentColor, arrow site green — both themes. */
+.ff-mark{width:25px;height:25px;flex:none;display:block;margin-right:-1px}
+.ff-mark-main{stroke:currentColor;stroke-width:54}
+.ff-mark-arr{fill:var(--green)}
+.wordmark{display:inline-flex;align-items:center;gap:3px}
+.topbar .wordmark{width:206px;justify-content:center}
+@media(max-width:760px){.topbar .wordmark{width:186px}.ff-mark{width:21px;height:21px}}
+@media(max-width:400px){.topbar .wordmark{width:164px}}
+.wordmark>span.wm-text{color:inherit}

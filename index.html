@@ -18,7 +18,7 @@
 /* FF self-update: heals stale CDN/browser copies of this page.
    BUILT is stamped at build time; version.json always carries the newest. */
 (function(){
-  var BUILT='1798510000';
+  var BUILT='1798530000';
   try{
     var q=new URLSearchParams(location.search);
     if(q.has('_v')||q.has('_t')) history.replaceState(null,'',location.pathname+location.hash);
@@ -60,8 +60,9 @@
 <meta name="twitter:title" content="FlutterForward — Learn Flutter from Zero">
 <meta name="twitter:description" content="40 free lessons, 40 quizzes and real app teardowns. Learn Flutter step by step, beginner friendly.">
 <meta name="twitter:image" content="https://flutterforward.wasmer.app/og-image.jpg">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1798530000">
+<link rel="icon" type="image/png" href="favicon.png?v=1798530000">
+<link rel="apple-touch-icon" href="favicon.png?v=1798530000">
 <link rel="preload" href="plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <style>
@@ -76,7 +77,7 @@ html{background:#F6F8FA}body{margin:0;font-family:"IBM Plex Sans",-apple-system,
 html[data-theme="dark"]{background:#0D1117}html[data-theme="dark"] body{color:#eceef2}
 html[data-theme="light"]{background:#F6F8FA}html[data-theme="light"] body{color:#17191e}
 </style>
-<link rel="stylesheet" href="styles.css?v=1798510000">
+<link rel="stylesheet" href="styles.css?v=1798530000">
 <script>
 /* Font gate: page stays blank until IBM Plex is ready, so text never
    paints in a fallback font and then swaps. Max wait 1.5s. */
@@ -93,7 +94,7 @@ html[data-theme="light"]{background:#F6F8FA}html[data-theme="light"] body{color:
     <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-haspopup="dialog" aria-controls="slide-menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <a class="wordmark" href="#/home">Flutter<span>Forward</span></a>
+    <a class="wordmark" href="#/home" aria-label="FlutterForward home"><svg class="ff-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(20.5 20.5) scale(0.92)" fill="none" stroke-linecap="butt" stroke-linejoin="round"><polygon class="ff-mark-arr" points="352,170 456,256 352,342 390,256"/><path class="ff-mark-main" d="M212 92 H182 C148 92 134 116 134 152 V198 C134 230 116 246 88 256 C116 266 134 282 134 314 V360 C134 396 148 420 182 420 H212"/><path class="ff-mark-main" d="M258 420 V338 C258 282 292 252 352 252"/></g></svg><span class="wm-text">Flutter<span>Forward</span></span></a>
     <nav class="nav-links" id="nav-links" aria-label="Main"></nav>
     <div class="top-actions">
       <button class="search-btn" id="search-btn" aria-label="Search">
@@ -108,7 +109,7 @@ html[data-theme="light"]{background:#F6F8FA}html[data-theme="light"] body{color:
 <div class="veil" id="menu-veil"></div>
 <aside class="slide-menu" id="slide-menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="slide-head">
-    <a class="wordmark" href="#/home">Flutter<span>Forward</span></a>
+    <a class="wordmark" href="#/home" aria-label="FlutterForward home"><svg class="ff-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(20.5 20.5) scale(0.92)" fill="none" stroke-linecap="butt" stroke-linejoin="round"><polygon class="ff-mark-arr" points="352,170 456,256 352,342 390,256"/><path class="ff-mark-main" d="M212 92 H182 C148 92 134 116 134 152 V198 C134 230 116 246 88 256 C116 266 134 282 134 314 V360 C134 396 148 420 182 420 H212"/><path class="ff-mark-main" d="M258 420 V338 C258 282 292 252 352 252"/></g></svg><span class="wm-text">Flutter<span>Forward</span></span></a>
     <button class="icon-btn slide-close" id="menu-close" aria-label="Close menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -135,6 +136,6 @@ html[data-theme="light"]{background:#F6F8FA}html[data-theme="light"] body{color:
 <div class="modal-veil" id="modal-veil"><div class="modal" id="modal-box" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <noscript><div style="min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif"><div style="text-align:center;padding:32px;max-width:420px"><div style="font-size:17px;font-weight:700;margin-bottom:10px">JavaScript is disabled</div><div style="font-size:14px;line-height:1.6">FlutterForward needs JavaScript to run. Please open this site in a browser like Chrome with JavaScript enabled.</div></div></div></noscript>
-<script defer src="app.js?v=1798510000"></script>
+<script defer src="app.js?v=1798530000"></script>
 </body>
 </html>
