@@ -4829,7 +4829,7 @@ html[data-theme="dark"] .gh-closing-in{background:#161b22;border-color:var(--lin
 }
 
 /* ============================================================
-   1798480000: teardown description box — naya demo ditto
+   Teardown description box — naya demo ditto
    (flutterforward-teardown-description-demo.html): ek flat panel,
    GitHub-B language, label-left sections, Inside line nahi,
    flowchart 6px boxes + zoom controls. Tokens demo ke, site
@@ -4997,4 +4997,43 @@ html[data-theme="dark"] .gh-closing-in{background:#161b22;border-color:var(--lin
   .td-panel-head .td-prev-part,.td-panel-head .td-next-part{
     font-size:11.5px;padding:0 3px}
   .td-part-count{font-size:11px;padding:0 6px}
+}
+
+/* Teardown filter box (fade fix, carried into 1798500000) poora dikhe har screen size par —
+   right fade (mask) hataya, side-scroll band. Jagah kam ho to buttons
+   box ke andar dusri line me aa jaate hain, box kata/fade nahi hota. */
+.filter-row.td-filter-row{flex-wrap:wrap;overflow:visible;
+  width:fit-content;max-width:100%;height:auto;
+  -webkit-mask-image:none;mask-image:none}
+.filter-row.td-filter-row .filter-btn{flex:1 0 auto;justify-content:center}
+
+/* 1798500000: teardown filter option B (user pick "B implement krde",
+   sirf mobile screen ke liye — jaha space ho vaha abhi wala box).
+   Box natural width 436px hai, page padding 32px ke saath 468px
+   viewport se ek line me fit hota hai (measured); usse neeche outer
+   box hat jaata hai, har category apna bordered chip natural width
+   par left se wrap hoti hai. Demo B ditto tokens: chip 34px, 6px
+   corner, padding 0 14px, gap 8px, border var(--line) on
+   var(--surface), active var(--tint) + var(--line-strong) border.
+   Glider mobile chips par band (demo me direct active state hai);
+   468px se upar box + glider bilkul pehle jaisa. */
+@media(max-width:467px){
+ .filter-row.td-filter-row{display:flex;flex-wrap:wrap;gap:8px;
+  width:100%;max-width:100%;height:auto;padding:0;border:0;
+  border-radius:0;background:transparent;box-shadow:none;
+  overflow:visible;-webkit-mask-image:none;mask-image:none}
+ .filter-row.td-filter-row .pill-glider{display:none}
+ .filter-row.td-filter-row .filter-btn{flex:none!important;
+  height:34px;min-height:34px;padding:0 14px;display:inline-flex;
+  align-items:center;justify-content:center;font-size:13.5px;
+  font-weight:500;color:var(--muted);white-space:nowrap;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:6px;box-shadow:none}
+ .filter-row.td-filter-row .filter-btn:hover:not(.active){
+  background:var(--surface);border-color:var(--line-strong);
+  color:var(--ink)}
+ .filter-row.td-filter-row .filter-btn.active{background:var(--tint);
+  border-color:var(--line-strong);color:var(--ink);font-weight:600}
+ .filter-row.td-filter-row .filter-btn:focus-visible{
+  outline-offset:2px}
 }
