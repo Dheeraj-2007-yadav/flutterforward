@@ -4999,7 +4999,7 @@ html[data-theme="dark"] .gh-closing-in{background:#161b22;border-color:var(--lin
   .td-part-count{font-size:11px;padding:0 6px}
 }
 
-/* Teardown filter box (fade fix, carried into 1798500000) poora dikhe har screen size par —
+/* Teardown filter box (fade fix, carried into 1798510000) poora dikhe har screen size par —
    right fade (mask) hataya, side-scroll band. Jagah kam ho to buttons
    box ke andar dusri line me aa jaate hain, box kata/fade nahi hota. */
 .filter-row.td-filter-row{flex-wrap:wrap;overflow:visible;
@@ -5007,7 +5007,7 @@ html[data-theme="dark"] .gh-closing-in{background:#161b22;border-color:var(--lin
   -webkit-mask-image:none;mask-image:none}
 .filter-row.td-filter-row .filter-btn{flex:1 0 auto;justify-content:center}
 
-/* 1798500000: teardown filter option B (user pick "B implement krde",
+/* Teardown filter option B (carried into 1798510000) (user pick "B implement krde",
    sirf mobile screen ke liye — jaha space ho vaha abhi wala box).
    Box natural width 436px hai, page padding 32px ke saath 468px
    viewport se ek line me fit hota hai (measured); usse neeche outer
@@ -5036,4 +5036,154 @@ html[data-theme="dark"] .gh-closing-in{background:#161b22;border-color:var(--lin
   border-color:var(--line-strong);color:var(--ink);font-weight:600}
  .filter-row.td-filter-row .filter-btn:focus-visible{
   outline-offset:2px}
+}
+
+
+/* ============================================================
+   1798510000: teardown teen-column layout (user pick: demo
+   screenshot "this looks clean" -> "Implement krde").
+   Demo ditto: desktop phone | description | widget tree,
+   poora layout centered max 1540px, teeno column phone
+   unchai barabar, description section poori unchai me
+   bante hain, tree box chart unchai me phailte hain.
+   Tablet: phone left, description+tree right upar-neeche
+   (right side scroll). Mobile sheet bilkul purani jaisi —
+   wrapper #td-panel hi sheet hai, andar desc + tree.
+   Content/theme/selection-B/zoom sab purana hi.
+   ============================================================ */
+/* panel-swap animation wrapper ke andar ke panels par */
+.td-sheet-wrap.panel-swap .td-panel>*{animation:pageIn .24s var(--ease) backwards}
+.td-sheet-wrap.panel-swap .td-desc-panel>*:nth-child(2){animation-delay:.03s}
+.td-sheet-wrap.panel-swap .td-desc-panel>*:nth-child(3){animation-delay:.06s}
+.td-sheet-wrap.panel-swap .td-desc-panel>*:nth-child(n+4),
+.td-sheet-wrap.panel-swap .td-tree-panel>*{animation-delay:.09s}
+
+/* ---------- desktop: teen column ---------- */
+@media(min-width:1200px){
+ body:has(.td-detail) .wrap{max-width:none;padding:0}
+ .td-detail .td-cols{max-width:1540px;margin:0 auto;width:100%;
+  height:calc(100dvh - 54px);padding:18px;gap:18px;
+  grid-template-columns:352px minmax(400px,1fr) 400px;
+  grid-auto-rows:min(808px,calc(100dvh - 90px));
+  align-content:center;align-items:stretch}
+ .td-detail .td-sheet-wrap{display:contents}
+ .td-detail .phone-wrap{grid-column:1;grid-row:1;height:100%;
+  display:flex;flex-direction:column;align-items:center;overflow:visible}
+ .td-detail .phone{width:100%;height:100%;max-height:808px;
+  min-height:0;margin:0;transform:none;padding:10px;
+  border-radius:38px}
+ .td-detail .phone-screen{height:100%;border-radius:30px}
+ .td-detail .td-desc-panel{grid-column:2;grid-row:1;height:100%;
+  min-height:0;max-width:none;padding:0 22px 20px;overflow-y:auto;
+  display:flex;flex-direction:column;scrollbar-width:thin;
+  scrollbar-color:var(--muted) transparent}
+ .td-detail .td-desc-panel .td-sec{flex:1 0 auto;align-content:start}
+ .td-detail .td-tree-panel{grid-column:3;grid-row:1;height:100%;
+  min-height:0;max-width:none;padding:0 22px 20px;overflow:hidden;
+  display:flex;flex-direction:column;position:relative}
+ .td-detail .td-fbox{width:228px}
+}
+@media(min-width:1440px){
+ .td-detail .td-cols{grid-template-columns:368px minmax(480px,1fr) 432px;
+  gap:20px;padding:20px 22px}
+}
+@media(min-width:1600px){
+ .td-detail .td-cols{grid-template-columns:380px minmax(520px,1fr) 460px;
+  gap:22px;padding:20px 24px}
+}
+/* description label column demo jaisa chhoti desktop par */
+@media(min-width:861px) and (max-width:1399px){
+ .td-detail .td-sec{grid-template-columns:118px minmax(0,1fr);gap:16px}
+}
+
+/* ---------- tree panel (desktop + tablet) ---------- */
+@media(min-width:761px){
+ .td-detail .td-tree-head{display:flex;align-items:center;gap:10px;
+  padding:14px 140px 13px 0;border-bottom:1px solid var(--row-line)}
+ .td-detail .td-tree-head h2{margin:0;font-size:16px;line-height:1.3}
+ .td-detail .td-tree-panel p.td-treehint{margin:12px 0 11px}
+ .td-detail .td-tree-panel .td-chart-wrap{flex:1;min-height:0;
+  display:flex;margin-top:12px}
+ .td-detail .td-tree-panel .td-chart{flex:1;min-height:0;
+  max-height:none;height:auto}
+ .td-detail .td-tree-panel .td-chart-wrap{position:static}
+ .td-detail .td-tree-panel .td-zoom{top:14px;right:22px}
+ .td-detail .td-tree-panel .td-treefoot{margin-top:0;padding-top:12px;
+  flex-wrap:nowrap}
+ .td-detail .td-tree-panel .td-treefoot p{font-size:12.5px}
+}
+@media(min-width:761px) and (max-width:1399px){
+ .td-detail .td-tree-panel p.td-treehint{margin:9px 0 8px;
+  font-size:12.5px;line-height:1.5}
+ .td-detail .td-tree-panel .td-treefoot p{font-size:11.5px}
+ .td-detail .td-tree-panel .td-tree-all{padding:0 10px}
+}
+
+/* ---------- tablet: phone left, desc+tree right stack ---------- */
+@media(min-width:761px) and (max-width:1199px){
+ .td-detail .td-cols{grid-template-columns:min(360px,calc((100dvh - 180px)*0.47)) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+  max-width:1020px;margin-left:auto;margin-right:auto;gap:22px;
+  align-items:stretch}
+ .td-detail .td-slimbar .td-screen-tabs{flex:none;margin-left:auto}
+ .td-detail .td-slimbar .td-tab-btn{flex:none}
+ .td-detail .phone-wrap{grid-column:1;grid-row:1;height:100%;
+  display:flex;flex-direction:column;align-items:center;overflow:visible}
+ .td-detail .td-mobile-hint{display:none}
+ .td-detail .phone{width:100%;height:100%;max-height:808px;
+  min-height:0;margin:0;transform:none;padding:10px;
+  border-radius:38px}
+ .td-detail .phone-screen{height:100%;border-radius:30px}
+ .td-detail .td-sheet-wrap{grid-column:2;grid-row:1;min-height:0;
+  height:100%;display:flex;flex-direction:column;gap:22px;
+  overflow-y:auto;overscroll-behavior:contain;padding-right:2px;
+  scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
+ .td-detail .td-sheet-wrap::-webkit-scrollbar{width:10px}
+ .td-detail .td-sheet-wrap::-webkit-scrollbar-thumb{background:var(--muted);
+  border-radius:99px;border:2px solid var(--bg)}
+ .td-detail .td-desc-panel{flex:none;height:auto;min-height:0;
+  max-width:none;padding:0 22px 20px;overflow:visible}
+ .td-detail .td-tree-panel{flex:none;height:560px;min-height:520px;
+  max-width:none;padding:0 22px 20px;overflow:hidden;
+  display:flex;flex-direction:column;position:relative}
+ .td-detail .td-close{display:none}
+}
+@media(min-width:861px) and (max-width:1199px){
+ .td-detail .td-cols{padding:20px 24px 24px}
+}
+@media(min-width:761px) and (max-width:860px){
+ .td-detail .td-cols{grid-template-columns:min(320px,calc((100dvh - 156px)*0.47)) minmax(0,1fr);
+  gap:16px;padding:4px 0 16px}
+ .td-detail .td-sheet-wrap{gap:16px}
+ .td-detail .td-desc-panel,.td-detail .td-tree-panel{padding:0 18px 18px}
+}
+
+/* ---------- mobile: sheet purani jaisi ---------- */
+@media(max-width:760px){
+ .td-detail .td-sheet-wrap{position:fixed;left:0;right:0;bottom:0;
+  z-index:65;background:var(--surface);border-radius:24px 24px 0 0;
+  max-height:64dvh;overflow-y:auto;transform:translateY(105%);
+  visibility:hidden;transition:transform .24s ease,visibility 0s .24s;
+  padding:0 16px calc(16px + max(env(safe-area-inset-bottom,0px),
+   var(--bottom-padding,0px)));
+  box-shadow:0 -12px 40px rgba(10,10,12,.25);touch-action:pan-y}
+ .td-detail .td-sheet-wrap.sheet-open{transform:none;visibility:visible;
+  transition:transform .24s ease}
+ .td-detail .td-desc-panel,.td-detail .td-tree-panel{background:transparent;
+  border:0;border-radius:0;box-shadow:none;padding:0;max-width:none;
+  height:auto;max-height:none;overflow:visible;position:static;
+  transform:none;visibility:visible}
+ .td-detail .td-tree-panel{margin-top:14px;padding:14px 0 2px;
+  border-top:1px solid var(--row-line)}
+ .td-detail .td-tree-head{padding:0;margin:0 0 10px;border:0}
+ .td-detail .td-tree-head h2{font-size:12px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+  margin:0;line-height:1.45}
+ .td-detail .td-tree-panel p.td-treehint{margin:0 0 11px}
+ .td-detail .td-tree-panel .td-chart{max-height:500px}
+ .td-detail .td-close{display:grid;place-items:center}
+ .td-detail:has(.td-sheet-wrap.sheet-open){padding-bottom:54dvh}
+}
+@media(max-width:400px){
+ .td-detail .td-sheet-wrap{padding-left:14px;padding-right:14px}
 }

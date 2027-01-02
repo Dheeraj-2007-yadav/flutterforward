@@ -6,7 +6,7 @@
    file is unchanged); lessons 2-40 lazy-load data-lesson-N.js?v=FF_V and
    push into DATA.lessons; teardown mocks lazy-load from data-teardowns.js/.css;
    data-core.js and Firebase also lazy-load off the first paint. Resources UI lives in this file. */
-var FF_V='1798500000';
+var FF_V='1798510000';
 var LESSONS = [{"id": "lesson-01-setup", "num": 1, "quizId": "quiz-01-setup", "title": "Setup & Your First App", "description": "Install Flutter, create your first project, and run it on your own phone \u2014 main(), runApp(), MaterialApp, Scaffold, and hot reload."}, {"id": "lesson-02-dart-basics", "num": 2, "quizId": "quiz-02-dart-basics", "title": "Dart Basics", "description": "The Dart you need for Flutter: variables, functions, conditions, loops, lists, maps, and strings."}, {"id": "lesson-03-dart-oop", "num": 3, "quizId": "quiz-03-dart-oop", "title": "Dart OOP + Null Safety", "description": "Model real things as Dart objects with classes, constructors, and inheritance \u2014 and write null-safe code that avoids crashes."}, {"id": "lesson-04-widgets", "num": 4, "quizId": "quiz-04-widgets", "title": "Everything Is a Widget", "description": "The core mental model: every screen is a tree of widgets. Build StatelessWidgets and compose small widgets into big screens."}, {"id": "lesson-05-layout", "num": 5, "quizId": "quiz-05-layout", "title": "Layout: Row, Column & Container", "description": "Arrange UI with Row, Column, and Container \u2014 axes, alignment, padding, overflow fixes, Expanded, and Flexible."}, {"id": "lesson-06-stack-scroll-responsive", "num": 6, "quizId": "quiz-06-stack-scroll-responsive", "title": "Stack, Scroll & Responsive UI", "description": "Layer widgets with Stack, scroll with SingleChildScrollView and Slivers, and make layouts fit phones and tablets."}, {"id": "lesson-07-app-structure", "num": 7, "quizId": "quiz-07-app-structure", "title": "App Structure: Bars, Tabs & Drawers", "description": "Build a complete app shell: AppBar, Drawer, bottom navigation, tabs, and floating action buttons."}, {"id": "lesson-08-navigation", "num": 8, "quizId": "quiz-08-navigation", "title": "Navigation & Routes", "description": "Move between screens with Navigator, pass data along, use named routes and go_router, and understand deep links."}, {"id": "lesson-09-theming", "num": 9, "quizId": "quiz-09-theming", "title": "Theming Your App", "description": "One theme, changed in one place: ThemeData, colors, fonts, light and dark modes, assets, and icons."}, {"id": "lesson-10-figma", "num": 10, "quizId": "quiz-10-figma", "title": "Design to Code: Figma Basics", "description": "Read a Figma file, pull out spacing, color, and type, and turn a design into Flutter widgets without guessing."}, {"id": "lesson-11-lists-grids", "num": 11, "quizId": "quiz-11-lists-grids", "title": "Lists & Grids", "description": "Show any amount of data with ListView, ListView.builder, GridView, separators, and pull to refresh."}, {"id": "lesson-12-forms", "num": 12, "quizId": "quiz-12-forms", "title": "Forms & User Input", "description": "Build login and signup screens that validate input, manage focus and keyboards, and show clear errors."}, {"id": "lesson-13-state", "num": 13, "quizId": "quiz-13-state", "title": "State & Interactivity", "description": "Make UI respond to taps with StatefulWidget and setState \u2014 and avoid the classic setState mistakes."}, {"id": "lesson-14-state-at-scale", "num": 14, "quizId": "quiz-14-state-at-scale", "title": "Managing State at Scale", "description": "Share state across widgets by lifting it up, see where prop drilling breaks, and pick state with a decision diagram."}, {"id": "lesson-15-provider", "num": 15, "quizId": "quiz-15-provider", "title": "Provider Essentials", "description": "Shared state the simple way: ChangeNotifier, Provider, Consumer, and MultiProvider, with the notifyListeners flow."}, {"id": "lesson-16-riverpod", "num": 16, "quizId": "quiz-16-riverpod", "title": "Riverpod", "description": "Provider\u2019s modern successor: safer, more testable providers that don\u2019t depend on context, including async providers."}, {"id": "lesson-17-bloc", "num": 17, "quizId": "quiz-17-bloc", "title": "BLoC / Cubit", "description": "Separate business logic from UI with events and states \u2014 Cubit first, then full Bloc, for big apps and teams."}, {"id": "lesson-18-getx", "num": 18, "quizId": "quiz-18-getx", "title": "GetX", "description": "State, navigation, and dependency injection in one package \u2014 plus an honest look at when GetX helps and when it doesn\u2019t."}, {"id": "lesson-19-async", "num": 19, "quizId": "quiz-19-async", "title": "Async in Dart", "description": "Wait for slow work without freezing the app: Futures, async/await, error handling, and the async flow."}, {"id": "lesson-20-json", "num": 20, "quizId": "quiz-20-json", "title": "Working with JSON Data", "description": "Turn raw JSON text into typed Dart models with fromJson/toJson, and show it safely with FutureBuilder."}, {"id": "lesson-21-apis", "num": 21, "quizId": "quiz-21-apis", "title": "Fetching from APIs", "description": "Get real data from the internet with http: GET and POST, loading and error states, Dio interceptors, and safe API keys."}, {"id": "lesson-22-streams", "num": 22, "quizId": "quiz-22-streams", "title": "Streams & Real-time Data", "description": "Listen to data that keeps changing: Streams, StreamBuilder, broadcast streams, and real-time UI."}, {"id": "lesson-23-local-save", "num": 23, "quizId": "quiz-23-local-save", "title": "Saving Data Locally", "description": "Make small data survive restarts with SharedPreferences \u2014 settings screens, save/read flow, and fallbacks."}, {"id": "lesson-24-local-database", "num": 24, "quizId": "quiz-24-local-database", "title": "Local Database", "description": "When key-value storage isn\u2019t enough: sqflite tables and CRUD, Hive as an alternative, and offline-first thinking."}, {"id": "lesson-25-firebase", "num": 25, "quizId": "quiz-25-firebase", "title": "Firebase Integration", "description": "Real login and a real cloud database without your own server: Firebase setup, Auth, Firestore CRUD, and security rules."}, {"id": "lesson-26-storage-push", "num": 26, "quizId": "quiz-26-storage-push", "title": "Firebase Storage & Push Notifications", "description": "Store photos in the cloud with Storage rules, and reach users with FCM push notifications and tokens."}, {"id": "lesson-27-backend-choices", "num": 27, "quizId": "quiz-27-backend-choices", "title": "Backend Choices: Supabase & REST", "description": "Pick the right backend for your app: Firebase vs Supabase vs your own REST server, with a decision diagram."}, {"id": "lesson-28-animations", "num": 28, "quizId": "quiz-28-animations", "title": "Animations", "description": "Make UI feel alive without overdoing it: implicit animations, AnimatedContainer, and Hero transitions."}, {"id": "lesson-29-explicit-animations", "num": 29, "quizId": "quiz-29-explicit-animations", "title": "Explicit Animations", "description": "Full control over motion: AnimationController, Tweens, Curves, staggered animations \u2014 and why dispose matters."}, {"id": "lesson-30-custom-ui", "num": 30, "quizId": "quiz-30-custom-ui", "title": "Custom UI: Painters & Clippers", "description": "Draw or cut the last 5% of UI yourself with CustomPainter and ClipPath \u2014 and know when not to."}, {"id": "lesson-31-performance", "num": 31, "quizId": "quiz-31-performance", "title": "Performance", "description": "Measure first, then fix: DevTools profiling, rebuild causes, const, list performance, isolates, and a 60fps checklist."}, {"id": "lesson-32-testing", "num": 32, "quizId": "quiz-32-testing", "title": "Testing", "description": "Write promises the computer checks forever: unit tests, widget tests, integration tests, and testable code."}, {"id": "lesson-33-device-features", "num": 33, "quizId": "quiz-33-device-features", "title": "Device Features", "description": "Bridge Flutter UI to phone hardware: camera, location and permissions, platform channels, and picking packages on pub.dev."}, {"id": "lesson-34-production-essentials", "num": 34, "quizId": "quiz-34-production-essentials", "title": "Production Essentials", "description": "Shipping is more than a build: security basics, analytics, accessibility, multiple languages, icon, and splash."}, {"id": "lesson-35-beyond-mobile", "num": 35, "quizId": "quiz-35-beyond-mobile", "title": "Beyond Mobile: Web & Desktop", "description": "One codebase, more screens: web and desktop builds, responsive to adaptive, and platform differences."}, {"id": "lesson-36-architecture", "num": 36, "quizId": "quiz-36-architecture", "title": "App Architecture", "description": "Structure apps that survive growth: Clean Architecture layers, MVVM, Repository pattern, GetIt, and folder structure."}, {"id": "lesson-37-ship-it", "num": 37, "quizId": "quiz-37-ship-it", "title": "Ship It", "description": "From your laptop to the stores: debug like a pro, release builds, APK vs AAB, store listings, and versioning."}, {"id": "lesson-38-release-engineering", "num": 38, "quizId": "quiz-38-release-engineering", "title": "Release Engineering", "description": "Automate the boring parts: flavors, signing, Fastlane, CI/CD with GitHub Actions or Codemagic, and a release checklist."}, {"id": "lesson-39-monetization", "num": 39, "quizId": "quiz-39-monetization", "title": "Monetization", "description": "Earn without annoying users: ads, in-app purchases, subscriptions, pricing, and store policy traps."}, {"id": "lesson-40-job-ready", "num": 40, "quizId": "quiz-40-job-ready", "title": "Job-Ready: Portfolio & Interviews", "description": "Turn what you built into proof that gets you hired: portfolio polish, GitHub, resume, and interview prep."}];
 var LESSON_META=LESSONS;
 /* Quiz meta inline so home/list/search render without data-core.js;
@@ -569,6 +569,8 @@ function enhanceMotion(routeChanged,routeEntered){
     var panel=$("#td-panel");
     if(panel){
       panel.scrollTop=0;
+      var desc=panel.querySelector(".td-desc-panel");
+      if(desc)desc.scrollTop=0;
       panel.classList.add("panel-swap");
       /* WA mobile: panel was recreated already-open, so replay the sheet slide */
       if(panel.classList.contains("sheet-open")&&!_tdSheetWasOpen&&
@@ -2765,25 +2767,37 @@ function tdDescHtml(o){
      "see the full code below.</p>",false,
      nProps?nProps+(nProps===1?" setting":" settings"):"no settings")+
    tdSec("Code",'<pre class="code-block">'+
-     highlightDart(o.code||"")+"</pre>",true)+
-   tdSec("Widget tree",
-     '<p class="td-treehint">How this screen is built, as a flowchart. '+
-     "<b>Follow the arrows down</b> \u2014 every box sits <b>inside</b> "+
-     "the box above it. Tap a box with <b>+</b> to open what is "+
-     "inside it. Pinch, or use <b>+</b> / <b>\u2212</b>, to zoom.</p>"+
-     '<div class="td-chart-wrap"><div class="td-chart" id="td-chart">'+
-     tdFlowChartHtml()+"</div>"+
-     '<div class="td-zoom" role="group" aria-label="Flowchart zoom">'+
-     '<button type="button" id="td-zoom-out" '+
-     'aria-label="Zoom out">\u2212</button>'+
-     '<button type="button" id="td-zoom-reset" class="td-zoom-pct" '+
-     'aria-label="Reset zoom to 100 percent">100%</button>'+
-     '<button type="button" id="td-zoom-in" '+
-     'aria-label="Zoom in">+</button></div></div>'+
-     '<div class="td-treefoot"><p id="td-tree-count"></p>'+
-     '<span class="td-treefoot-sp"></span>'+
-     '<button type="button" class="td-tree-all" id="td-tree-all">'+
-     "Show full tree</button></div>",true);
+     highlightDart(o.code||"")+"</pre>",true);
+}
+/* Widget tree apne panel me (teen-column demo ditto): header
+   "Widget tree" + zoom, flowchart chart, count + Show full
+   tree. Hint line nahi hai (user: "ye to mat daalna"). Zoom buttons chart-wrap me rehte hain — desktop par CSS
+   unhe header row me rakhta hai, mobile sheet me chart ke upar
+   (purani jagah). Content/kram purana hi hai. */
+function tdTreePanelHtml(){
+  return '<aside class="td-panel td-tree-panel" aria-label="Widget tree">'+
+   '<div class="td-tree-head"><h2>Widget tree</h2></div>'+
+   '<div class="td-chart-wrap"><div class="td-chart" id="td-chart">'+
+   tdFlowChartHtml()+"</div>"+
+   '<div class="td-zoom" role="group" aria-label="Flowchart zoom">'+
+   '<button type="button" id="td-zoom-out" '+
+   'aria-label="Zoom out">\u2212</button>'+
+   '<button type="button" id="td-zoom-reset" class="td-zoom-pct" '+
+   'aria-label="Reset zoom to 100 percent">100%</button>'+
+   '<button type="button" id="td-zoom-in" '+
+   'aria-label="Zoom in">+</button></div></div>'+
+   '<div class="td-treefoot"><p id="td-tree-count"></p>'+
+   '<span class="td-treefoot-sp"></span>'+
+   '<button type="button" class="td-tree-all" id="td-tree-all">'+
+   "Show full tree</button></div></aside>";
+}
+/* Description panel + tree panel ek saath. Desktop par dono
+   alag column, tablet par right side upar-neeche, mobile par
+   ek hi sheet ke andar (wrapper #td-panel hai). */
+function tdPanelsHtml(headHtml,o){
+  return '<section class="td-panel td-desc-panel" '+
+   'aria-label="Description">'+headHtml+tdDescHtml(o)+"</section>"+
+   tdTreePanelHtml();
 }
 
 /* ---------- widget tree as a flowchart ----------
@@ -2867,27 +2881,41 @@ function tdFlowIsAnc(id){
   return false;
 }
 var TD_FLOW_BW=188,TD_FLOW_LEVEL=136,TD_FLOW_TOP=30,TD_FLOW_BOXH=86;
+/* Teen-column demo: desktop par box demo jitna chauda (228px),
+   aur focused flowchart ke box chart ki poori unchai me phailte
+   hain (level spacing chart height se). Full tree / mobile par
+   purana fixed spacing hi rehta hai. */
+function tdFlowBoxW(){return window.innerWidth>=1200?248:188}
 function tdFlowChartHtml(){
   var f=_tdFlow;if(!f)return "";
   var anc=new Set(),n=f.map[f.sel];
   while(n&&n.parent){anc.add(n.parent.id);n=n.parent}
-  var pos={};
+  var BW=tdFlowBoxW(),pos={};
   (function layout(node,depth,left){
     var kids=tdFlowVisibleKids(node),w;
-    if(!kids.length)w=TD_FLOW_BW;
+    if(!kids.length)w=BW;
     else{
       var x=left;w=0;
       kids.forEach(function(c){var cw=layout(c,depth+1,x);x+=cw;w+=cw});
     }
-    pos[node.id]={x:left+w/2,y:TD_FLOW_TOP+depth*TD_FLOW_LEVEL,depth:depth};
+    pos[node.id]={x:left+w/2,y:depth,depth:depth};
     return w;
   })(f.root,0,0);
   var totalW=0,maxDepth=0;
   Object.keys(pos).forEach(function(id){
-    totalW=Math.max(totalW,pos[id].x+TD_FLOW_BW/2);
+    totalW=Math.max(totalW,pos[id].x+BW/2);
     maxDepth=Math.max(maxDepth,pos[id].depth);
   });
-  var H=TD_FLOW_TOP+maxDepth*TD_FLOW_LEVEL+TD_FLOW_BOXH+34;
+  var level=TD_FLOW_LEVEL,chartEl=$("#td-chart");
+  if(!f.full&&maxDepth>0&&chartEl&&window.innerWidth>=761&&
+     chartEl.clientHeight>0){
+    level=(chartEl.clientHeight-TD_FLOW_TOP-TD_FLOW_BOXH-34)/maxDepth;
+    level=Math.max(108,Math.min(200,level));
+  }
+  Object.keys(pos).forEach(function(id){
+    pos[id].y=TD_FLOW_TOP+pos[id].depth*level;
+  });
+  var H=TD_FLOW_TOP+maxDepth*level+TD_FLOW_BOXH+34;
   var wires="",boxes="";
   (function walk(node){
     var p=pos[node.id],kids=tdFlowVisibleKids(node);
@@ -2962,9 +2990,13 @@ function tdFlowPaint(keepScroll){
   chart.innerHTML=tdFlowChartHtml();
   bindTdFlow(chart);
   var cnt=$("#td-tree-count"),btn=$("#td-tree-all");
-  if(cnt)cnt.textContent=_tdFlow.full
-    ?"Full tree \u2014 all "+_tdFlow.total+" widgets open."
-    :"Showing the path to this part \u2014 tap a box to open the rest inside it.";
+  if(cnt){
+    var pathLen=0,x=_tdFlow.map[_tdFlow.sel];
+    while(x){pathLen++;x=x.parent}
+    cnt.textContent=_tdFlow.full
+      ?"Full tree \u00b7 all "+_tdFlow.total+" widgets open"
+      :"Path to this part \u00b7 "+pathLen+" of "+_tdFlow.total+" widgets";
+  }
   if(btn)btn.textContent=_tdFlow.full
     ?"Back to focused flowchart":"Show full tree";
   bindTdZoom(chart);
@@ -3018,10 +3050,15 @@ function bindTdZoom(chart){
   if(chart.dataset.zoomBound)return;
   chart.dataset.zoomBound="1";
   chart.addEventListener("wheel",function(e){
-    if(!e.ctrlKey&&!e.metaKey)return; /* aam wheel = scroll hi rahe */
+    /* Chart ke andar mouse scroll = seedha zoom, Ctrl bina
+       (user: "widget tree wale part me mouse se scroll krne se
+       zoom control ho"). Chart ke bahar normal page/panel
+       scroll waisa hi hai, isliye user fasta nahi. Trackpad
+       pinch bhi ctrl+wheel bhejta hai — wahi raasta. */
     e.preventDefault();
+    var dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);
     var r=chart.getBoundingClientRect();
-    tdZoomApply((_tdFlow.zoom||1)*Math.exp(-e.deltaY*0.01),
+    tdZoomApply((_tdFlow.zoom||1)*Math.exp(-dy*0.0015),
       e.clientX-r.left,e.clientY-r.top);
   },{passive:false});
   var pts=new Map(),drag=null,pinch=null,moved=false;
@@ -3064,7 +3101,8 @@ function bindTdZoom(chart){
       if(drag.type!=="mouse"){
         var rem=(-dy)-(chart.scrollTop-before);
         if(rem){
-          var panel=chart.closest?chart.closest(".td-panel"):null;
+          var panel=chart.closest
+            ?chart.closest(".td-sheet-wrap,.td-panel"):null;
           if(panel)panel.scrollTop+=rem;
         }
       }
@@ -3182,7 +3220,7 @@ function tdPartHeadHtml(){
 function tdPanelHtml(app,key){
   var node=tdLiveNode(key);
   tdFlowForScreen(key,node.id);
-  return tdPartHeadHtml()+tdDescHtml({
+  return tdPanelsHtml(tdPartHeadHtml(),{
     plain:tdPlainName(node),widget:node.name,
     what:node.what||"",why:node.why||"",
     propsHtml:tdPropsHtml(node),code:node.code||""});
@@ -3212,8 +3250,9 @@ function viewTeardown(app){
     return '<div class="p-wrap td-detail">'+head+
      '<div class="td-cols"><div class="phone-wrap">'+waPhone()+tdMobileHintHtml()+"</div>"+
      '<div class="td-sheet-veil'+(state.tdSheet?" show":"")+'" id="td-sheet-veil" aria-hidden="true"></div>'+
-     '<div class="td-panel'+(state.tdSheet?" sheet-open":"")+'" id="td-panel">'+
-     tdPartHeadHtml()+tdDescHtml({
+     '<div class="td-sheet-wrap'+(state.tdSheet?" sheet-open":"")+
+     '" id="td-panel">'+
+     tdPanelsHtml(tdPartHeadHtml(),{
        plain:c.title,widget:c.widget,
        what:c.what,why:c.why,
        propsHtml:tdPropsHtml({name:c.widget.split(" ")[0],code:c.code}),
@@ -3231,7 +3270,8 @@ function viewTeardown(app){
    '<div class="phone td-live-phone"><div class="phone-screen td-live" id="td-live-screen">'+
    FF_TD.tdPhone(key)+"</div></div>"+tdMobileHintHtml()+"</div>"+
    '<div class="td-sheet-veil'+(state.tdSheet?" show":"")+'" id="td-sheet-veil" aria-hidden="true"></div>'+
-   '<div class="td-panel'+(state.tdSheet?" sheet-open":"")+'" id="td-panel">'+
+   '<div class="td-sheet-wrap'+(state.tdSheet?" sheet-open":"")+
+   '" id="td-panel">'+
    tdPanelHtml(app,key)+"</div></div></div>";
 }
 function tdMobileHintHtml(){
@@ -3547,7 +3587,10 @@ function tdBindCalloutRepaint(scr){
     window.addEventListener("resize",function(){
       clearTimeout(t);
       t=setTimeout(function(){
-        if(document.querySelector(".td-detail"))tdPaintCallout(false);
+        if(document.querySelector(".td-detail")){
+          tdPaintCallout(false);
+          if($("#td-chart"))tdFlowPaint(true);
+        }
       },60);
     });
   }
@@ -3593,6 +3636,8 @@ function tdRefreshPanel(){
   if(!panel||!window.FF_TD)return;
   panel.innerHTML=tdPanelHtml(state.tdApp,state.tdScreen);
   panel.scrollTop=0; /* Next part / tap: naya part top se */
+  var descP=panel.querySelector(".td-desc-panel");
+  if(descP)descP.scrollTop=0;
   panel.classList.remove("panel-swap");void panel.offsetHeight;
   panel.classList.add("panel-swap");
   panel.classList.toggle("sheet-open",!!state.tdSheet);
@@ -3665,7 +3710,8 @@ function bindTdPanel(){
   if(veil&&!veil.dataset.bound){veil.dataset.bound="1";
     veil.addEventListener("click",function(){closeTdSheet()})}
   var panel=$("#td-panel");
-  if(panel&&window.innerWidth>860)panel.setAttribute("tabindex","0");
+  var descTab=panel?panel.querySelector(".td-desc-panel"):null;
+  if(descTab&&window.innerWidth>860)descTab.setAttribute("tabindex","0");
   if(panel&&!panel.dataset.sheetBound){panel.dataset.sheetBound="1";
     var drag=null;
     panel.addEventListener("pointerdown",function(e){
